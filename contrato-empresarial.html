@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contrato Respaldo Empresarial | Tessarolo Legal</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#F4F5F7;font-family:Inter,system-ui,sans-serif;color:#1E2633}
+a{color:#0F1B2D}h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;color:#0F1B2D}
+.wrap{max-width:860px;margin:0 auto;padding:40px 20px 96px;display:flex;flex-direction:column;gap:28px}
+.card{background:#fff;border:1px solid #E1E4E9;border-radius:14px;padding:28px}
+.steps{display:flex;gap:10px;flex-wrap:wrap;font-size:14px}.steps span{padding:8px 14px;border-radius:999px;border:1px solid #C9CED6;color:#4A5464}
+.steps span.on{background:#0F1B2D;color:#fff;border-color:#0F1B2D}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#4A5464}
+input[type=text],input[type=email],input[type=tel]{height:46px;border:1px solid #C9CED6;border-radius:8px;padding:0 12px;font-size:16px;color:#1E2633}
+.contrato{max-height:520px;overflow:auto;font-size:15px;line-height:1.65;color:#2E3746;padding-right:8px}
+.contrato h1{font-size:22px}.contrato h2{font-size:17px;margin:20px 0 6px}.contrato p{margin:0 0 10px}
+.contrato table{width:100%;border-collapse:collapse}.contrato td,.contrato th{padding:6px;text-align:left;vertical-align:top}
+.f{background:#FFF4D6;border-bottom:1px dashed #8A6420;padding:0 3px}
+.btn{display:inline-flex;justify-content:center;align-items:center;height:52px;padding:0 24px;border:0;border-radius:8px;background:#D9B26A;color:#0F1B2D;font-weight:600;font-size:16px;cursor:pointer;text-decoration:none}
+.btn.dark{background:#0F1B2D;color:#fff}.btn:disabled{opacity:.45;cursor:not-allowed}
+.sig{width:100%;height:180px;border:2px dashed #C9CED6;border-radius:10px;background:#fff;touch-action:none;display:block}
+.opt{display:flex;flex-direction:row;gap:10px;align-items:flex-start;font-size:15px;line-height:1.5;color:#1E2633}.opt input{margin-top:4px;flex:none}
+.err{color:#B3261E;font-size:14px;min-height:20px}
+.pago{background:#0F1B2D;color:#fff;border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.llave{font-family:'Fraunces',Georgia,serif;font-size:34px;color:#D9B26A;letter-spacing:.02em}
+@media(max-width:640px){.wrap{padding:24px 16px 72px}.llave{font-size:28px}}
+</style>
+</head>
+<body>
+<header style="background:#0F1B2D;color:#fff">
+<div style="max-width:860px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+<a href="index.html" style="color:#fff;text-decoration:none;display:flex;flex-direction:column"><span style="font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:600">Tessarolo Legal</span><span style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#D9B26A">Matteo Tessarolo Alvira · Abogado</span></a>
+<a href="index.html#respaldo" style="color:#fff;font-size:14px">← Volver a los planes</a>
+</div>
+</header>
+<div class="wrap">
+<div style="display:flex;flex-direction:column;gap:10px">
+<span style="font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#8A6420;font-weight:600">Suscripción Respaldo Legal</span>
+<h1 style="margin:0;font-size:38px;line-height:1.15">Contrato del plan Respaldo Empresarial</h1>
+<div class="steps"><span class="on" id="s1">1. Tus datos</span><span id="s2">2. Lee y firma</span><span id="s3">3. Paga</span></div>
+</div>
+
+<div class="card" id="paso1" style="display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-size:22px">1. Tus datos</h2>
+<div class="grid">
+<label>Razón social de la empresa<input type="text" id="empresa" required></label>
+<label>NIT<input type="text" id="nit" required></label>
+<label>Nombre del representante legal<input type="text" id="nombre" required></label>
+<label>Cédula del representante legal<input type="text" id="documento" inputmode="numeric" required></label>
+<label>Ciudad<input type="text" id="ciudad" required></label>
+<label>Correo electrónico<input type="email" id="correo" required></label>
+<label>Celular<input type="tel" id="celular" required></label>
+<label>Dirección para notificaciones<input type="text" id="direccion" required></label>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<span style="font-size:14px;color:#4A5464">Modalidad de pago</span>
+<label class="opt"><input type="radio" name="modalidad" value="Mensual" checked> Mensual: $650.000 al mes + $300.000 de diagnóstico inicial</label>
+<label class="opt"><input type="radio" name="modalidad" value="Anual"> Anual: $6.500.000 por 12 meses (2 meses de regalo)</label>
+</div>
+</div>
+
+<div class="card" style="display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-size:22px">2. Lee y firma el contrato</h2>
+<div class="contrato" id="contrato"><h1>CONTRATO DE PRESTACIÓN DE SERVICIOS PROFESIONALES DE ASESORÍA JURÍDICA EMPRESARIAL</h1>
+<p><strong>Plan Respaldo Empresarial — Suscripción de asesoría jurídica Respaldo Legal</strong></p>
+<p>Entre los suscritos:</p>
+<p><strong>MATTEO TESSAROLO ALVIRA</strong>, mayor de edad, domiciliado en Bogotá D.C., abogado en ejercicio con tarjeta profesional vigente expedida por el Consejo Superior de la Judicatura, cuyos datos de identificación constan en la copia firmada que EL ABOGADO entrega a EL CLIENTE, quien actúa en nombre propio y bajo la marca <strong>Tessarolo Legal</strong>, y que en adelante se denominará <strong>EL ABOGADO</strong>; y</p>
+<p><strong><span class="f" data-k="empresa">[empresa]</span></strong>, sociedad identificada con NIT <span class="f" data-k="nit">[nit]</span>, con domicilio en <span class="f" data-k="ciudad">[ciudad]</span>, representada legalmente por <strong><span class="f" data-k="nombre">[nombre]</span></strong>, identificado(a) con cédula de ciudadanía No. <span class="f" data-k="documento">[documento]</span>, correo electrónico <span class="f" data-k="correo">[correo]</span> y celular <span class="f" data-k="celular">[celular]</span>,</p>
+<p>quien en adelante se denominará <strong>EL CLIENTE</strong>, hemos acordado celebrar el presente contrato, que se regirá por las siguientes cláusulas:</p>
+<h2>CLÁUSULA PRIMERA. OBJETO</h2>
+<p>EL ABOGADO prestará a EL CLIENTE servicios de asesoría jurídica bajo la modalidad de suscripción, en el <strong>Plan Respaldo Empresarial</strong>, dirigido a emprendedores y pequeñas y medianas empresas, con el alcance que se describe en la cláusula segunda.</p>
+<h2>CLÁUSULA SEGUNDA. ALCANCE DEL PLAN</h2>
+<p>Durante cada mes de vigencia, el plan incluye:
+- Tres (3) horas de trabajo legal, que pueden usarse en consultas, revisión y redacción de contratos, actas, conceptos breves y asuntos societarios.
+- Atención a los socios y al equipo directivo designado por EL CLIENTE.
+- Un diagnóstico legal inicial de la empresa, por valor de $300.000, que se paga junto con el primer mes. Si EL CLIENTE elige la modalidad anual, el diagnóstico no tiene costo.</p>
+<p><strong>No están incluidos</strong> en el valor mensual, y se cotizan aparte: la representación en procesos judiciales, administrativos, policivos o arbitrales; la presentación de demandas, denuncias, tutelas o recursos; los conceptos jurídicos extensos; los gastos de notaría, registros, cámaras de comercio, centros de conciliación y arbitraje, peritos, copias, envíos y demás gastos a cargo de terceros; y los servicios de psicología, que se contratan por separado.</p>
+<h2>CLÁUSULA TERCERA. HORAS Y USO DEL PLAN</h2>
+<p>El plan incluye tres (3) horas de trabajo legal al mes. EL ABOGADO llevará un registro del tiempo usado y se lo enviará a EL CLIENTE cuando este lo pida. Las horas o consultas que no se usen en un mes <strong>no se acumulan</strong> para los meses siguientes ni son reembolsables. Las horas adicionales a las incluidas se cobrarán a <strong>$200.000</strong> cada una, previa aceptación de EL CLIENTE.</p>
+<h2>CLÁUSULA CUARTA. VALOR Y FORMA DE PAGO</h2>
+<p>EL CLIENTE pagará a EL ABOGADO, a su elección:
+- <strong>Modalidad mensual:</strong> <strong>$650.000</strong> al mes, pagaderos por anticipado dentro de los primeros cinco (5) días calendario de cada mes de servicio.
+- <strong>Modalidad anual:</strong> <strong>$6.500.000</strong> por doce (12) meses de servicio, pagaderos por anticipado en un solo pago.</p>
+<p>Modalidad elegida: <strong><span class="f" data-k="modalidad">[modalidad]</span></strong></p>
+<p>Los pagos se realizarán por transferencia inmediata a través de <strong>Bre-B</strong>, a la llave <strong>@ARQTESSAROLO</strong>, a nombre de Matteo Tessarolo Alvira, o por el medio que EL ABOGADO indique por escrito. EL CLIENTE enviará el comprobante de pago por WhatsApp o correo electrónico el mismo día en que pague.</p>
+<p>Los valores de este plan no incluyen IVA. Si en el futuro EL ABOGADO pasa a ser responsable de ese impuesto, lo informará a EL CLIENTE con al menos treinta (30) días de anticipación.</p>
+<h2>CLÁUSULA QUINTA. DESCUENTO EN SERVICIOS ADICIONALES</h2>
+<p>Mientras EL CLIENTE esté al día en sus pagos, tendrá un descuento del <strong>15%</strong> sobre los honorarios de los procesos judiciales, arbitrales y demás servicios no incluidos que contrate con EL ABOGADO. Cada uno de esos servicios se pactará en un contrato o cotización aparte y, cuando corresponda, con el poder respectivo.</p>
+<h2>CLÁUSULA SEXTA. VIGENCIA Y RENOVACIÓN</h2>
+<p>Este contrato inicia el día <span class="f" data-k="fecha">[fecha]</span>. En la modalidad mensual se renueva automáticamente cada mes, y en la anual cada doce (12) meses, salvo que alguna de las partes avise por escrito que no desea renovarlo con al menos cinco (5) días calendario de anticipación al siguiente período.</p>
+<h2>CLÁUSULA SÉPTIMA. PERMANENCIA Y TERMINACIÓN</h2>
+<p>EL CLIENTE se compromete a una permanencia mínima de <strong>tres (3) meses</strong> desde el primer pago. Si EL CLIENTE termina el contrato antes de cumplirse ese plazo, pagará los meses que falten para completarlo. Cualquiera de las partes puede terminar el contrato con un aviso escrito de cinco (5) días calendario antes del siguiente período de pago. Los valores de los períodos ya pagados no son reembolsables, salvo incumplimiento de EL ABOGADO. EL ABOGADO podrá terminar el contrato si EL CLIENTE incumple sus obligaciones o le pide actuar en contra de la ley o de la ética profesional.</p>
+<h2>CLÁUSULA OCTAVA. MORA Y SUSPENSIÓN</h2>
+<p>Si EL CLIENTE no paga dentro del plazo de la cláusula cuarta, EL ABOGADO podrá suspender la atención del plan hasta que se ponga al día. Si la mora supera treinta (30) días, EL ABOGADO podrá dar por terminado el contrato.</p>
+<h2>CLÁUSULA NOVENA. CANALES Y TIEMPOS DE ATENCIÓN</h2>
+<p>La atención se presta por WhatsApp, correo electrónico y videollamada, en días hábiles. EL ABOGADO responderá las solicitudes a más tardar el día hábil siguiente a su recibo. Las videollamadas se agendan con anticipación.</p>
+<h2>CLÁUSULA DÉCIMA. CONFIDENCIALIDAD Y SECRETO PROFESIONAL</h2>
+<p>EL ABOGADO guardará reserva sobre toda la información y los documentos que reciba de EL CLIENTE con ocasión de este contrato, en los términos del secreto profesional del abogado. Esta obligación continúa vigente después de terminado el contrato.</p>
+<h2>CLÁUSULA DÉCIMA PRIMERA. PROTECCIÓN DE DATOS PERSONALES</h2>
+<p>EL CLIENTE autoriza a EL ABOGADO a tratar sus datos personales con la finalidad de ejecutar este contrato, conforme a la Ley 1581 de 2012 y a la Política de Tratamiento de Datos Personales publicada en tessarololegal.com/privacidad.html. EL CLIENTE puede conocer, actualizar, rectificar y suprimir sus datos escribiendo a tessarolomatteo03@gmail.com.</p>
+<h2>CLÁUSULA DÉCIMA SEGUNDA. NATURALEZA DE LAS OBLIGACIONES</h2>
+<p>Las obligaciones de EL ABOGADO son de medio y no de resultado. EL ABOGADO se compromete a prestar sus servicios con diligencia, conocimiento y ética profesional, pero no garantiza un resultado determinado en ningún trámite, negociación o proceso.</p>
+<h2>CLÁUSULA DÉCIMA TERCERA. AUTONOMÍA E INDEPENDENCIA</h2>
+<p>EL ABOGADO presta sus servicios con autonomía técnica, administrativa y financiera. Este contrato no genera relación laboral alguna entre las partes ni con las personas que EL ABOGADO vincule para cumplirlo.</p>
+<h2>CLÁUSULA DÉCIMA CUARTA. OBLIGACIONES DE EL CLIENTE</h2>
+<p>a) Pagar oportunamente los valores pactados.
+b) Entregar información veraz, completa y a tiempo, así como los documentos que EL ABOGADO solicite.
+c) Informar a EL ABOGADO cualquier hecho nuevo que pueda afectar sus asuntos.
+d) Usar los canales de atención acordados.</p>
+<h2>CLÁUSULA DÉCIMA QUINTA. NOTIFICACIONES</h2>
+<p>Las comunicaciones entre las partes se harán por escrito a los siguientes canales:
+- EL ABOGADO: tessarolomatteo03@gmail.com · Carrera 16 # 110-20, Bogotá D.C.
+- EL CLIENTE: <span class="f" data-k="correo">[correo]</span> · <span class="f" data-k="direccion">[direccion]</span>
+Los mensajes por WhatsApp sirven para coordinar la atención, pero los avisos de terminación o reclamaciones deben enviarse por correo electrónico.</p>
+<h2>CLÁUSULA DÉCIMA SEXTA. SOLUCIÓN DE CONTROVERSIAS</h2>
+<p>Las diferencias que surjan de este contrato se intentarán resolver primero de forma directa durante quince (15) días hábiles. Si no hay acuerdo, las partes acudirán a conciliación en un centro de conciliación de Bogotá D.C. y, si esta fracasa, a la jurisdicción ordinaria.</p>
+<h2>CLÁUSULA DÉCIMA SÉPTIMA. PERFECCIONAMIENTO Y FIRMA</h2>
+<p>Este contrato se perfecciona con la firma de las partes, que puede ser manuscrita, digital o electrónica, y con el primer pago. Se firma en dos ejemplares del mismo valor, uno para cada parte.</p>
+<p>En constancia, EL CLIENTE firma electrónicamente el día <span class="f" data-k="fecha">[fecha]</span>. EL ABOGADO firmará la copia que enviará a EL CLIENTE.</p></div>
+<label class="opt"><input type="checkbox" id="acepto"> He leído el contrato y la <a href="terminos.html" target="_blank">página de términos</a>, y acepto sus condiciones. Autorizo el tratamiento de mis datos según la <a href="privacidad.html" target="_blank">política de datos</a>.</label>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:14px;color:#4A5464">Firma aquí con el dedo o el mouse</span>
+<canvas class="sig" id="firma"></canvas>
+<button type="button" id="borrar" style="align-self:flex-start;background:none;border:0;color:#4A5464;text-decoration:underline;cursor:pointer;font-size:14px;padding:0">Borrar firma</button>
+</div>
+<div class="err" id="err"></div>
+<button class="btn dark" id="firmar" type="button">Firmar contrato</button>
+</div>
+
+<div class="pago" id="paso3" style="display:none">
+<h2 style="margin:0;font-size:24px;color:#fff">3. ¡Contrato firmado! Ahora haz tu pago</h2>
+<p style="margin:0;color:#D5DAE2;line-height:1.6">Ya se descargó una copia en PDF de tu contrato firmado. Paga por transferencia inmediata <strong>Bre-B</strong> desde la app de tu banco o billetera:</p>
+<span style="font-size:14px;color:#C7CDD6">Llave Bre-B</span>
+<span class="llave">@ARQTESSAROLO</span>
+<span style="color:#D5DAE2">A nombre de Matteo Tessarolo Alvira · Valor a pagar: <strong style="color:#fff" id="valor"></strong></span>
+<p style="margin:0;color:#D5DAE2;line-height:1.6">Después de pagar, envíanos por WhatsApp el comprobante y el PDF del contrato. Activamos tu plan apenas lo recibamos y te enviamos la copia firmada por el abogado.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a class="btn" id="wa" href="#" target="_blank" rel="noopener">Enviar comprobante por WhatsApp</a>
+<button class="btn" type="button" id="redescargar" style="background:transparent;color:#fff;border:1px solid #5A6678">Descargar de nuevo el PDF</button>
+</div>
+</div>
+</div>
+
+<script src="jspdf.umd.min.js"></script>
+<script>
+(function(){
+var PLAN='Respaldo Empresarial', MENSUAL=650000, ANUAL=6500000, EXTRA=300000;
+var FIELDS=['nombre', 'documento', 'ciudad', 'correo', 'celular', 'direccion', 'empresa', 'nit'];
+var fmt=function(n){return '$'+n.toLocaleString('es-CO');};
+var hoy=new Date();
+var MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+var fecha=hoy.getDate()+' de '+MESES[hoy.getMonth()]+' de '+hoy.getFullYear();
+function val(id){var e=document.getElementById(id);return e?e.value.trim():'';}
+function modalidad(){return document.querySelector('input[name=modalidad]:checked').value;}
+function total(){return modalidad()==='Anual'?ANUAL:MENSUAL+EXTRA;}
+function pintar(){
+  var data={fecha:fecha,modalidad:modalidad()};
+  FIELDS.forEach(function(k){data[k]=val(k);});
+  document.querySelectorAll('.f').forEach(function(s){var k=s.getAttribute('data-k');s.textContent=data[k]||'['+k+']';});
+}
+document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',pintar);i.addEventListener('change',pintar);});
+pintar();
+// firma
+var c=document.getElementById('firma'),ctx=c.getContext('2d'),dib=false,hay=false;
+function size(){var r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;var img=hay?c.toDataURL():null;c.width=r.width*d;c.height=r.height*d;ctx.scale(d,d);ctx.lineWidth=2.4;ctx.lineCap='round';ctx.strokeStyle='#0F1B2D';if(img){var im=new Image();im.onload=function(){ctx.drawImage(im,0,0,r.width,r.height);};im.src=img;}}
+size();window.addEventListener('resize',size);
+function pos(e){var r=c.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];}
+c.addEventListener('pointerdown',function(e){dib=true;hay=true;var p=pos(e);ctx.beginPath();ctx.moveTo(p[0],p[1]);c.setPointerCapture(e.pointerId);});
+c.addEventListener('pointermove',function(e){if(!dib)return;var p=pos(e);ctx.lineTo(p[0],p[1]);ctx.stroke();});
+c.addEventListener('pointerup',function(){dib=false;});
+document.getElementById('borrar').addEventListener('click',function(){ctx.clearRect(0,0,c.width,c.height);hay=false;});
+var pdfBlob=null,pdfName='';
+function generarPDF(){
+  var jsPDF=window.jspdf.jsPDF,doc=new jsPDF({unit:'pt',format:'letter'});
+  var M=56,W=doc.internal.pageSize.getWidth()-M*2,H=doc.internal.pageSize.getHeight(),y=M;
+  function linea(txt,size,bold){doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(size);
+    doc.splitTextToSize(txt.replace(/[—–]/g,'-'),W).forEach(function(l){if(y>H-M){doc.addPage();y=M;}doc.text(l,M,y);y+=size*1.35;});}
+  var cont=document.getElementById('contrato');
+  cont.querySelectorAll('h1,h2,h3,p,li,tr').forEach(function(el){
+    var t=el.innerText.trim();if(!t)return;
+    if(el.tagName==='H1'){linea(t,14,true);y+=6;}
+    else if(el.tagName==='H2'||el.tagName==='H3'){y+=6;linea(t,11,true);}
+    else if(el.tagName==='LI'){linea('- '+t,10,false);}
+    else{linea(t,10,false);y+=4;}
+  });
+  y+=16;if(y>H-200){doc.addPage();y=M;}
+  linea('FIRMA DE EL CLIENTE',11,true);
+  doc.addImage(c.toDataURL('image/png'),'PNG',M,y,220,80);y+=92;
+  linea((val('empresa')?val('empresa')+' - ':'')+val('nombre')+' · C.C. '+val('documento'),10,false);
+  linea('Firmado electrónicamente en tessarololegal.com el '+hoy.toLocaleString('es-CO'),9,false);
+  pdfName='Contrato '+PLAN+' - '+val('nombre')+'.pdf';
+  pdfBlob=doc.output('blob');
+  descargar();
+}
+function descargar(){var a=document.createElement('a');a.href=URL.createObjectURL(pdfBlob);a.download=pdfName;document.body.appendChild(a);a.click();a.remove();}
+document.getElementById('redescargar').addEventListener('click',function(){if(pdfBlob)descargar();});
+document.getElementById('firmar').addEventListener('click',function(){
+  var err=document.getElementById('err');err.textContent='';
+  var falta=FIELDS.filter(function(k){return !val(k);});
+  if(falta.length){err.textContent='Completa todos tus datos en el paso 1.';document.getElementById(falta[0]).focus();return;}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('correo'))){err.textContent='Revisa tu correo electrónico.';return;}
+  if(!document.getElementById('acepto').checked){err.textContent='Debes aceptar el contrato para continuar.';return;}
+  if(!hay){err.textContent='Firma en el recuadro para continuar.';return;}
+  pintar();generarPDF();
+  document.getElementById('valor').textContent=fmt(total());
+  var msg='Hola, firmé el contrato del plan '+PLAN+' ('+modalidad().toLowerCase()+'). '+(val('empresa')?'Empresa: '+val('empresa')+'. ':'')+'Nombre: '+val('nombre')+'. Te envío el comprobante de pago por '+fmt(total())+' y el PDF del contrato.';
+  document.getElementById('wa').href='https://wa.me/573213074232?text='+encodeURIComponent(msg);
+  document.getElementById('paso3').style.display='flex';
+  document.getElementById('s2').classList.add('on');document.getElementById('s3').classList.add('on');
+  document.getElementById('paso3').scrollIntoView({behavior:'smooth'});
+});
+})();
+</script>
+</body>
+</html>
