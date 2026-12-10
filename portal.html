@@ -22,7 +22,7 @@ input[type=text],input[type=email],input[type=date],select{height:46px}textarea{
 .tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{border:1px solid #C9CED6;background:#fff;border-radius:999px;padding:9px 16px;font-size:15px;cursor:pointer;font-family:inherit;color:#1E2633}
 .tabs button.on{background:#0F1B2D;color:#fff;border-color:#0F1B2D}
 .pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:600;background:#EEF0F3;color:#1E2633}
-.pill.Activo,.pill.Respondida{background:#E3F2E8;color:#1E6B3A}.pill.Urgente{background:#FCE4E2;color:#B3261E}.pill.Pendiente,.pill.Pago{background:#FFF4D6;color:#7A5A12}.pill.Terminado,.pill.Suspendido{background:#EEF0F3;color:#4A5464}
+.pill.Activo,.pill.Respondida,.pill.Confirmada,.pill.Respondido{background:#E3F2E8;color:#1E6B3A}.pill.Urgente{background:#FCE4E2;color:#B3261E}.pill.Pendiente,.pill.Pago,.pill.Nuevo{background:#FFF4D6;color:#7A5A12}.pill.Terminado,.pill.Suspendido,.pill.Cancelada,.pill.Archivado,.pill.Realizada{background:#EEF0F3;color:#4A5464}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .m{color:#4A5464;font-size:14px}.err{color:#B3261E;font-size:14px;min-height:18px}.ok{color:#1E6B3A;font-size:14px;min-height:18px}
 .list{display:flex;flex-direction:column;gap:12px}.item{border:1px solid #E1E4E9;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;background:#fff}
@@ -143,7 +143,8 @@ function opcionesClientes(sel,soloActivos){return '<option value="">Elige un cli
 function pintarAdmin(d){
   $('quien').textContent='Administrador';
   var pend=d.preguntas.filter(function(q){return q.estado!=='Respondida';}).length, porVer=d.clientes.filter(function(c){return c.estado==='Pago por verificar';}).length;
-  var tabs=[['clientes','Clientes'+(porVer?' ('+porVer+')':'')],['procesos','Procesos'],['preguntas','Preguntas'+(pend?' ('+pend+')':'')],['documentos','Documentos']];
+  var citasP=(d.citas||[]).filter(function(c){return c.estado==='Pago por verificar';}).length, msjN=(d.mensajes||[]).filter(function(m){return m.estado==='Nuevo';}).length;
+  var tabs=[['clientes','Clientes'+(porVer?' ('+porVer+')':'')],['procesos','Procesos'],['preguntas','Preguntas'+(pend?' ('+pend+')':'')],['documentos','Documentos'],['citas','Citas'+(citasP?' ('+citasP+')':'')],['mensajes','Mensajes'+(msjN?' ('+msjN+')':'')]];
   $('app').innerHTML='<div class="card"><h1 style="font-size:30px">Panel de administración</h1><div class="grid">'+
     '<div><div class="m">Clientes activos</div><b>'+d.clientes.filter(function(c){return c.estado==='Activo';}).length+'</b></div>'+
     '<div><div class="m">Pagos por verificar</div><b>'+porVer+'</b></div><div><div class="m">Preguntas pendientes</div><b>'+pend+'</b></div></div></div>'+
@@ -172,6 +173,18 @@ function pintarAdmin(d){
       (q.respuesta?'<div class="ans">'+esc(q.respuesta)+'</div>':'')+'<textarea data-resp="'+esc(q.id)+'" placeholder="Respuesta">'+esc(q.respuesta||'')+'</textarea><div class="row"><button class="btn sm" type="button" data-gresp="'+esc(q.id)+'">'+(q.respuesta?'Actualizar respuesta':'Responder')+'</button></div></div>';}).join(''):'<p class="m">Aún no hay preguntas.</p>')+'</div>';
     document.querySelectorAll('[data-gresp]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-gresp'),t=document.querySelector('[data-resp="'+id+'"]').value.trim();if(!t){alerta('Escribe la respuesta.');return;}b.disabled=true;
       api('responder',{id:id,respuesta:t}).then(function(){return cargar();}).then(function(){alerta('Respuesta enviada. Le avisamos al cliente por correo.');}).catch(function(){b.disabled=false;alerta('No se pudo enviar.');});};});}
+  if(S.tab==='citas'){var C=(d.citas||[]).slice().sort(function(a,b){return a.inicio<b.inicio?-1:1;});
+    p.innerHTML='<div class="list">'+(C.length?C.map(function(c){var t=new Date(c.inicio);return '<div class="item"><div class="row" style="justify-content:space-between"><b>'+esc(c.nombre)+'</b>'+pill(c.estado)+'</div>'+
+      '<div>'+esc(t.toLocaleString('es-CO',{timeZone:'America/Bogota',weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'}))+'</div>'+
+      '<span class="m">'+esc(c.correo)+' · '+esc(c.celular)+'</span>'+(c.tema?'<div class="q">'+esc(c.tema)+'</div>':'')+
+      '<div class="row"><a href="'+esc(c.comprobante)+'" target="_blank" rel="noopener">Ver comprobante</a><select data-cest="'+esc(c.id)+'">'+['Pago por verificar','Confirmada','Realizada','Cancelada'].map(function(e){return '<option '+(e===c.estado?'selected':'')+'>'+e+'</option>';}).join('')+'</select>'+
+      '<button class="btn sm" type="button" data-gcita="'+esc(c.id)+'">Guardar</button></div><span class="m">Al pasarla a «Confirmada» le llega la confirmación al cliente y queda invitado al evento de tu calendario. «Cancelada» borra el evento.</span></div>';}).join(''):'<p class="m">Aún no hay citas agendadas.</p>')+'</div>';
+    document.querySelectorAll('[data-gcita]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-gcita');b.disabled=true;
+      api('estadoCita',{id:id,estado:document.querySelector('[data-cest="'+id+'"]').value}).then(function(){return cargar();}).then(function(){alerta('Cita actualizada.');}).catch(function(){b.disabled=false;alerta('No se pudo guardar.');});};});}
+  if(S.tab==='mensajes'){var M=d.mensajes||[];
+    p.innerHTML='<div class="list">'+(M.length?M.map(function(m){return '<div class="item"><div class="row" style="justify-content:space-between"><b>'+esc(m.nombre)+'</b>'+pill(m.estado)+'</div><span class="m">'+fecha(m.fecha)+' · <a href="mailto:'+esc(m.correo)+'">'+esc(m.correo)+'</a>'+(m.celular?' · '+esc(m.celular):'')+'</span><div class="q">'+esc(m.mensaje)+'</div>'+
+      '<div class="row"><button class="btn sm line" type="button" data-mest="'+esc(m.id)+'" data-v="Respondido">Marcar respondido</button><button class="btn sm line" type="button" data-mest="'+esc(m.id)+'" data-v="Archivado">Archivar</button></div></div>';}).join(''):'<p class="m">Aún no hay mensajes del formulario.</p>')+'</div>';
+    document.querySelectorAll('[data-mest]').forEach(function(b){b.onclick=function(){b.disabled=true;api('estadoMensaje',{id:b.getAttribute('data-mest'),estado:b.getAttribute('data-v')}).then(function(){return cargar();}).catch(function(){b.disabled=false;});};});}
   if(S.tab==='documentos'){p.innerHTML='<div class="card"><label>Cliente<select id="dcli">'+opcionesClientes(S.cli||'',true)+'</select></label></div>'+subidor('x')+listaDocs(S.cli?d.documentos.filter(function(x){return x.cliente===S.cli;}):d.documentos,true);
     $('dcli').onchange=function(){S.cli=this.value;pintar();};conectarSubidor('');}
   tabsClick();}

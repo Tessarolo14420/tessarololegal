@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /portal.html
+Disallow: /contrato-personal.html
+Disallow: /contrato-empresarial.html
+Sitemap: https://tessarololegal.com/sitemap.xml

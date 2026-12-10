@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda tu consulta inicial | Tessarolo Legal</title>
+<meta name="description" content="Agenda en línea tu consulta inicial de 30 minutos por videollamada con el abogado Matteo Tessarolo Alvira. $150.000 que se descuentan si contratas.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230F1B2D'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' text-anchor='middle' fill='%23D9B26A'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://tessarololegal.com/agendar.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tessarolo Legal">
+<meta property="og:title" content="Agenda tu consulta inicial | Tessarolo Legal">
+<meta property="og:description" content="Agenda en línea tu consulta inicial de 30 minutos por videollamada con el abogado Matteo Tessarolo Alvira.">
+<meta property="og:url" content="https://tessarololegal.com/agendar.html">
+<meta property="og:image" content="https://tessarololegal.com/og.jpg">
+<meta property="og:locale" content="es_CO">
+<meta name="twitter:card" content="summary_large_image">
+<script src="consent.js" defer></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#F4F5F7;font-family:Inter,system-ui,sans-serif;color:#1E2633}
+a{color:#0F1B2D}h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;color:#0F1B2D;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding:36px 20px 96px;display:flex;flex-direction:column;gap:22px}
+.card{background:#fff;border:1px solid #E1E4E9;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.dias,.horas{display:flex;flex-wrap:wrap;gap:8px}
+.dias button,.horas button{border:1px solid #C9CED6;background:#fff;border-radius:10px;padding:10px 14px;font-size:15px;cursor:pointer;font-family:inherit;color:#1E2633;min-width:92px}
+.dias button.on,.horas button.on{background:#0F1B2D;color:#fff;border-color:#0F1B2D}
+.dias button small{display:block;font-size:12px;color:inherit;opacity:.75}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#4A5464}
+input[type=text],input[type=email],input[type=tel],textarea{border:1px solid #C9CED6;border-radius:8px;padding:10px 12px;font-size:16px;font-family:inherit;color:#1E2633}
+input[type=text],input[type=email],input[type=tel]{height:46px}textarea{min-height:96px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.pago{background:#0F1B2D;color:#fff;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.llave{font-family:'Fraunces',Georgia,serif;font-size:28px;color:#D9B26A}
+.btn{display:inline-flex;justify-content:center;align-items:center;min-height:52px;padding:0 24px;border:0;border-radius:8px;background:#D9B26A;color:#0F1B2D;font-weight:600;font-size:16px;cursor:pointer;font-family:inherit}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.m{color:#4A5464;font-size:14px}.err{color:#B3261E;font-size:15px;min-height:20px}
+.opt{display:flex;flex-direction:row;gap:10px;align-items:flex-start;font-size:15px;line-height:1.5;color:#1E2633}.opt input{margin-top:4px;flex:none}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header style="background:#0F1B2D;color:#fff"><div style="max-width:860px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+<a href="index.html" style="color:#fff;text-decoration:none;display:flex;flex-direction:column"><span style="font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:600">Tessarolo Legal</span><span style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#D9B26A">Matteo Tessarolo Alvira · Abogado</span></a>
+<a href="index.html" style="color:#fff;font-size:14px">← Volver al inicio</a>
+</div></header>
+<main class="wrap">
+<div style="display:flex;flex-direction:column;gap:10px">
+<span style="font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#8A6420;font-weight:600">Consulta inicial</span>
+<h1 style="font-size:38px;line-height:1.15">Agenda tu consulta inicial</h1>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#4A5464">Videollamada de 30 minutos para entender tu caso y decirte cómo podemos ayudarte. Cuesta <strong>$150.000</strong> y, si después contratas un plan o un servicio, ese valor se te descuenta.</p>
+</div>
+
+<section class="card">
+<h2 style="font-size:22px">1. Elige el día y la hora</h2>
+<p class="m" style="margin:0">Horarios de lunes a viernes, de 5:00 a 8:00 p. m., hora de Colombia.</p>
+<div id="cargando" class="m">Buscando horarios disponibles…</div>
+<div class="dias" id="dias"></div>
+<div class="horas" id="horas"></div>
+<div id="elegido" style="font-weight:600;color:#0F1B2D"></div>
+</section>
+
+<section class="card">
+<h2 style="font-size:22px">2. Tus datos</h2>
+<div class="grid">
+<label>Nombre completo<input type="text" id="nombre" autocomplete="name"></label>
+<label>Correo electrónico<input type="email" id="correo" autocomplete="email"></label>
+<label>Celular<input type="tel" id="celular" autocomplete="tel"></label>
+</div>
+<label>¿Sobre qué quieres consultar? (opcional)<textarea id="tema" maxlength="1500"></textarea></label>
+</section>
+
+<section class="card">
+<h2 style="font-size:22px">3. Paga y sube el comprobante</h2>
+<div class="pago">
+<span style="color:#C7CDD6;font-size:14px">Transfiere $150.000 por Bre-B desde la app de tu banco o billetera a la llave</span>
+<span class="llave">@ARQTESSAROLOMATTEO</span>
+<span style="color:#D5DAE2;font-size:14px">A nombre de Matteo Tessarolo Alvira</span>
+</div>
+<label>Comprobante de pago (captura o PDF, máximo 8 MB)<input type="file" id="comp" accept="image/*,application/pdf"></label>
+<label class="opt"><input type="checkbox" id="acepto"> Autorizo el tratamiento de mis datos personales según la <a href="privacidad.html" target="_blank">política de datos</a>.</label>
+<input type="text" id="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+<div class="err" id="err"></div>
+<button class="btn" type="button" id="reservar">Reservar mi consulta</button>
+</section>
+
+<section class="card hidden" id="listo" style="border-color:#D9B26A">
+<h2 style="font-size:24px">¡Listo! Recibimos tu solicitud</h2>
+<p style="margin:0;line-height:1.6" id="listoTxt"></p>
+<p class="m" style="margin:0">Te llegó un correo con el resumen. Cuando verifiquemos el pago te enviaremos la confirmación y el enlace de la videollamada.</p>
+</section>
+</main>
+<script>
+(function(){
+var EP='https://script.google.com/macros/s/AKfycbx7szW7LZAqyNOSj_pfYAUxrRC2HOzD6uUhlJlJIb5WBZHew_2OZEmhoAuG-zeNJGxyLw/exec',H=[],sel=null;
+var $=function(id){return document.getElementById(id);};
+var DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+function post(o){return fetch(EP,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json();});}
+function nomDia(ymd){var p=ymd.split('-').map(Number),d=new Date(Date.UTC(p[0],p[1]-1,p[2],12));return [DIAS[d.getUTCDay()],p[2]+' '+MES[p[1]-1]];}
+function hora12(h){var p=h.split(':').map(Number);return ((p[0]+11)%12+1)+':'+('0'+p[1]).slice(-2)+(p[0]<12?' a. m.':' p. m.');}
+function pintarDias(){var dias=[];H.forEach(function(h){if(dias.indexOf(h.dia)<0)dias.push(h.dia);});
+  if(!dias.length){$('cargando').textContent='No hay horarios disponibles en las próximas dos semanas. Escríbenos y buscamos un espacio.';return;}
+  $('cargando').classList.add('hidden');
+  $('dias').innerHTML=dias.map(function(d){var n=nomDia(d);return '<button type="button" data-d="'+d+'">'+n[0].charAt(0).toUpperCase()+n[0].slice(1)+'<small>'+n[1]+'</small></button>';}).join('');
+  $('dias').querySelectorAll('button').forEach(function(b){b.onclick=function(){$('dias').querySelectorAll('button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');pintarHoras(b.getAttribute('data-d'));};});
+  $('dias').querySelector('button').click();}
+function pintarHoras(d){$('horas').innerHTML=H.filter(function(h){return h.dia===d;}).map(function(h){return '<button type="button" data-i="'+h.inicio+'" class="'+(sel&&sel.inicio===h.inicio?'on':'')+'">'+hora12(h.hora)+'</button>';}).join('');
+  $('horas').querySelectorAll('button').forEach(function(b){b.onclick=function(){$('horas').querySelectorAll('button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');
+    sel=H.filter(function(h){return h.inicio===b.getAttribute('data-i');})[0];var n=nomDia(sel.dia);$('elegido').textContent='Elegiste: '+n[0]+' '+n[1]+', '+hora12(sel.hora)+' (hora de Colombia)';};});}
+function cargar(){post({accion:'horarios'}).then(function(j){if(!j.ok)throw 0;H=j.horarios;sel=null;$('elegido').textContent='';pintarDias();})
+  .catch(function(){$('cargando').textContent='No pudimos cargar los horarios. Recarga la página en un momento.';});}
+function leer(f){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(String(r.result).split(',')[1]);};r.onerror=no;r.readAsDataURL(f);});}
+$('reservar').onclick=function(){var e=$('err'),b=this,f=$('comp').files[0],v=function(id){return $(id).value.trim();};e.textContent='';
+  if(!sel){e.textContent='Elige el día y la hora de tu consulta.';return;}
+  if(!v('nombre')||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('correo'))||!v('celular')){e.textContent='Escribe tu nombre, un correo válido y tu celular.';return;}
+  if(!f){e.textContent='Sube el comprobante de la transferencia.';return;}
+  if(f.size>8*1024*1024){e.textContent='El comprobante pesa más de 8 MB.';return;}
+  if(!$('acepto').checked){e.textContent='Debes autorizar el tratamiento de tus datos.';return;}
+  b.disabled=true;b.textContent='Reservando…';
+  leer(f).then(function(b64){return post({accion:'reservar',inicio:sel.inicio,nombre:v('nombre'),correo:v('correo'),celular:v('celular'),tema:v('tema'),archivo:b64,tipo:f.type,autoriza:true,web:v('web')});})
+  .then(function(j){if(!j.ok){if(j.error==='ocupado'){e.textContent='Ese horario acaba de ocuparse. Elige otro.';cargar();}else e.textContent='No pudimos reservar. Revisa los datos e inténtalo de nuevo.';b.disabled=false;b.textContent='Reservar mi consulta';return;}
+    var n=nomDia(j.dia);$('listoTxt').textContent='Tu consulta quedó apartada para el '+n[0]+' '+n[1]+' a las '+hora12(j.hora)+' (hora de Colombia).';
+    document.querySelectorAll('main > section').forEach(function(s){s.classList.add('hidden');});$('listo').classList.remove('hidden');$('listo').scrollIntoView({behavior:'smooth'});
+    if(window.gtag)gtag('event','consulta_reservada');})
+  .catch(function(){e.textContent='No pudimos reservar. Inténtalo de nuevo.';b.disabled=false;b.textContent='Reservar mi consulta';});};
+cargar();
+})();
+</script>
+</body>
+</html>
