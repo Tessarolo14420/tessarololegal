@@ -1,6 +1,6 @@
 /* Aviso de cookies y Google Analytics: GA solo se carga si el visitante acepta. */
 (function () {
-  var GA_ID = '__GA_ID__';
+  var GA_ID = 'G-H2PXR5XSNG';
   if (!GA_ID || GA_ID.indexOf('__') === 0) return;
   var KEY = 'tl_cookies';
   var en = (document.documentElement.lang || '').indexOf('en') === 0;
