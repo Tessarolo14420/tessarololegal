@@ -96,7 +96,7 @@ $('salir').onclick=function(){api('salir').catch(function(){});fuera('Cerraste s
 
 function cargar(){$('login').classList.add('hidden');$('app').classList.remove('hidden');$('salir').classList.remove('hidden');
   $('app').innerHTML='<p class="m">Cargando…</p>';
-  return api('datos').then(function(j){S.datos=j.datos;if(!S.tab)S.tab=S.datos.rol==='admin'?'clientes':'procesos';pintar();}).catch(function(e){if(e.code!=='sesion')$('app').innerHTML='<p class="err">No pudimos cargar tu información. Recarga la página.</p>';});}
+  return api('datos').then(function(j){S.datos=j.datos;if(!S.tab)S.tab=S.datos.rol==='admin'?'panel':'procesos';pintar();}).catch(function(e){if(e.code!=='sesion')$('app').innerHTML='<p class="err">No pudimos cargar tu información. Recarga la página.</p>';});}
 
 function pintar(){var d=S.datos;if(d.rol==='admin')pintarAdmin(d);else pintarCliente(d);}
 
@@ -144,12 +144,14 @@ function pintarAdmin(d){
   $('quien').textContent='Administrador';
   var pend=d.preguntas.filter(function(q){return q.estado!=='Respondida';}).length, porVer=d.clientes.filter(function(c){return c.estado==='Pago por verificar';}).length;
   var citasP=(d.citas||[]).filter(function(c){return c.estado==='Pago por verificar';}).length, msjN=(d.mensajes||[]).filter(function(m){return m.estado==='Nuevo';}).length;
-  var tabs=[['clientes','Clientes'+(porVer?' ('+porVer+')':'')],['procesos','Procesos'],['preguntas','Preguntas'+(pend?' ('+pend+')':'')],['documentos','Documentos'],['citas','Citas'+(citasP?' ('+citasP+')':'')],['mensajes','Mensajes'+(msjN?' ('+msjN+')':'')]];
+  var tabs=[['panel','Mi panel'],['clientes','Clientes'+(porVer?' ('+porVer+')':'')],['procesos','Procesos'],['preguntas','Preguntas'+(pend?' ('+pend+')':'')],['documentos','Documentos'],['citas','Citas'+(citasP?' ('+citasP+')':'')],['mensajes','Mensajes'+(msjN?' ('+msjN+')':'')]];
   $('app').innerHTML='<div class="card"><h1 style="font-size:30px">Panel de administración</h1><div class="grid">'+
-    '<div><div class="m">Clientes activos</div><b>'+d.clientes.filter(function(c){return c.estado==='Activo';}).length+'</b></div>'+
-    '<div><div class="m">Pagos por verificar</div><b>'+porVer+'</b></div><div><div class="m">Preguntas pendientes</div><b>'+pend+'</b></div></div></div>'+
+    '<div><div class="m">Clientes web activos</div><b>'+d.clientes.filter(function(c){return c.estado==='Activo';}).length+'</b></div>'+
+    '<div><div class="m">Pagos por verificar</div><b>'+porVer+'</b></div><div><div class="m">Preguntas pendientes</div><b>'+pend+'</b></div>'+
+    '<div><div class="m">Citas por confirmar</div><b>'+citasP+'</b></div></div></div>'+
     '<div class="tabs">'+tabs.map(function(t){return '<button type="button" data-tab="'+t[0]+'" class="'+(S.tab===t[0]?'on':'')+'">'+t[1]+'</button>';}).join('')+'</div><div class="ok" id="aviso"></div><div id="panel"></div>';
   var p=$('panel');
+  if(S.tab==='panel'){pintarPanel(d.panel,p);tabsClick();return;}
   if(S.tab==='clientes'){p.innerHTML='<div class="list">'+(d.clientes.length?d.clientes.map(function(c){return '<div class="item">'+
     '<div class="row" style="justify-content:space-between"><h3 style="font-size:20px">'+esc(c.empresa||c.nombre)+'</h3>'+pill(c.estado)+'</div>'+
     '<div class="m">'+esc(c.plan)+' · '+esc(c.modalidad)+' · '+cop(c.valor)+' · firmado el '+fecha(c.fecha)+'</div>'+
@@ -188,6 +190,94 @@ function pintarAdmin(d){
   if(S.tab==='documentos'){p.innerHTML='<div class="card"><label>Cliente<select id="dcli">'+opcionesClientes(S.cli||'',true)+'</select></label></div>'+subidor('x')+listaDocs(S.cli?d.documentos.filter(function(x){return x.cliente===S.cli;}):d.documentos,true);
     $('dcli').onchange=function(){S.cli=this.value;pintar();};conectarSubidor('');}
   tabsClick();}
+/* ---- mi panel de trabajo: términos, tareas y cobros (sincronizado con el panel de Claude) ---- */
+var PRI={Alta:'Urgente',Media:'Pendiente',Baja:'Terminado'};
+function hoyISO(){var t=new Date(Date.now()-5*36e5);return t.toISOString().slice(0,10);}
+function dias(due){if(!due)return null;return Math.round((new Date(due+'T00:00:00Z')-new Date(hoyISO()+'T00:00:00Z'))/864e5);}
+function plazo(due){var n=dias(due);if(n===null)return '<span class="m">Sin fecha</span>';
+  var c=n<0?'Urgente':n<=7?'Pendiente':'Activo',t=n<0?'Vencido hace '+(-n)+' día'+(n===-1?'':'s'):n===0?'Vence hoy':n===1?'Vence mañana':'Faltan '+n+' días';
+  return '<span class="pill '+c+'">'+t+'</span> <span class="m">'+fecha(due)+'</span>';}
+function cliDe(P,id){var c=(P.cli||[]).filter(function(x){return x.id===id;})[0];return c?c.n:'';}
+function proDe(P,id){var x=(P.pro||[]).filter(function(y){return y.id===id;})[0];return x?x.tipo:'';}
+function opsCli(P,sel){return '<option value="">Sin cliente</option>'+(P.cli||[]).map(function(c){return '<option value="'+esc(c.id)+'" '+(c.id===sel?'selected':'')+'>'+esc(c.n)+'</option>';}).join('');}
+function opsPro(P,sel){return '<option value="">Sin proceso</option>'+(P.pro||[]).filter(function(x){return x.est!=='Terminado'||x.id===sel;}).map(function(x){return '<option value="'+esc(x.id)+'" '+(x.id===sel?'selected':'')+'>'+esc(x.tipo+(cliDe(P,x.cli)?' · '+cliDe(P,x.cli):''))+'</option>';}).join('');}
+function opsSel(l,sel){return l.map(function(v){return '<option '+(v===sel?'selected':'')+'>'+esc(v)+'</option>';}).join('');}
+function panelOp(o,btn){if(btn)btn.disabled=true;return api('panelOp',o).then(function(j){S.datos.panel=j.panel;S.edit='';pintar();alerta('Guardado.');})
+  .catch(function(){if(btn)btn.disabled=false;alerta('No se pudo guardar. Inténtalo de nuevo.');});}
+function pintarPanel(P,p){
+  if(!P){p.innerHTML='<div class="card"><p class="m" style="margin:0">El panel se está preparando: aparecerá después de la próxima sincronización con Claude.</p></div>';return;}
+  var activos=(P.pro||[]).filter(function(x){return x.est!=='Terminado';}),tar=P.tar||[],cob=P.cob||[];
+  var prox=activos.filter(function(x){var n=dias(x.due);return n!==null&&n<=15;}).length+tar.filter(function(t){var n=dias(t.due);return t.col!=='done'&&n!==null&&n<=3;}).length;
+  var saldo=cob.reduce(function(a,c){return a+Math.max(0,(Number(c.val)||0)-(Number(c.pag)||0));},0);
+  var sub=S.ptab||'terminos',subs=[['terminos','Términos ('+activos.length+')'],['tareas','Tareas ('+tar.filter(function(t){return t.col!=='done';}).length+')'],['cobros','Cobros'],['bitacora','Bitácora']];
+  p.innerHTML='<div class="grid" style="margin-bottom:16px">'+
+    '<div class="card" style="gap:4px"><div class="m">Términos y tareas que vencen pronto</div><b style="font-size:26px;color:'+(prox?'#B3261E':'#1E6B3A')+'">'+prox+'</b></div>'+
+    '<div class="card" style="gap:4px"><div class="m">Procesos activos</div><b style="font-size:26px">'+activos.length+'</b></div>'+
+    '<div class="card" style="gap:4px"><div class="m">Por cobrar</div><b style="font-size:26px">'+cop(saldo)+'</b></div></div>'+
+    '<div class="tabs" style="margin-bottom:14px">'+subs.map(function(t){return '<button type="button" data-ptab="'+t[0]+'" class="'+(sub===t[0]?'on':'')+'">'+t[1]+'</button>';}).join('')+'</div><div id="psub"></div>'+
+    '<p class="m" style="margin-top:14px">Se sincroniza con tu panel de Claude 3 veces al día. Si cambias lo mismo en los dos lados, se conservan los cambios de ambos.</p>';
+  document.querySelectorAll('[data-ptab]').forEach(function(b){b.onclick=function(){S.ptab=b.getAttribute('data-ptab');S.edit='';pintar();};});
+  var q=$('psub');
+  if(sub==='terminos'){
+    var L=(P.pro||[]).slice().sort(function(a,b){var t=(a.est==='Terminado')-(b.est==='Terminado');if(t)return t;if(!a.due)return 1;if(!b.due)return -1;return a.due<b.due?-1:1;});
+    if(!S.verTerm)L=L.filter(function(x){return x.est!=='Terminado';});
+    q.innerHTML='<div class="row" style="justify-content:space-between;margin-bottom:12px"><button class="btn sm gold" type="button" id="npro">+ Nuevo proceso</button><label class="row" style="flex-direction:row;gap:8px"><input type="checkbox" id="vterm" '+(S.verTerm?'checked':'')+'> Ver terminados</label></div>'+
+      (S.edit==='pro:nuevo'?formPro(P,{id:'',est:'Activo'}):'')+
+      '<div class="list">'+(L.length?L.map(function(x){return S.edit==='pro:'+x.id?formPro(P,x):'<div class="item">'+
+        '<div class="row" style="justify-content:space-between"><h3 style="font-size:19px">'+esc(x.tipo)+'</h3>'+pill(x.est||'Activo')+'</div>'+
+        '<div class="m">'+esc(cliDe(P,x.cli))+(x.desp?' · '+esc(x.desp):'')+(x.rad?' · Rad. '+esc(x.rad):'')+'</div>'+
+        '<div>'+plazo(x.due)+'</div>'+(x.act?'<div><b>Próximo:</b> '+esc(x.act)+'</div>':'')+(x.etapa?'<div class="m">Etapa: '+esc(x.etapa)+'</div>':'')+
+        (x.nota?'<details><summary class="m" style="cursor:pointer">Notas</summary><div class="q" style="margin-top:6px">'+esc(x.nota)+'</div></details>':'')+
+        '<div class="row"><button class="btn sm line" type="button" data-edit="pro:'+esc(x.id)+'">Editar</button></div></div>';}).join(''):'<p class="m">No hay procesos activos.</p>')+'</div>';
+    $('vterm').onchange=function(){S.verTerm=this.checked;pintar();};
+    $('npro').onclick=function(){S.edit='pro:nuevo';pintar();};}
+  if(sub==='tareas'){
+    var cols=[['todo','Por hacer'],['doing','En curso'],['done','Hecho']],orden={Alta:0,Media:1,Baja:2};
+    q.innerHTML='<div class="row" style="margin-bottom:12px"><button class="btn sm gold" type="button" id="ntar">+ Nueva tarea</button></div>'+(S.edit==='tar:nuevo'?formTar(P,{id:'',col:'todo',pri:'Media'}):'')+
+      '<div class="grid" style="align-items:start">'+cols.map(function(c,ci){var todas=tar.filter(function(t){return (t.col||'todo')===c[0];});
+        var T=todas.slice().sort(function(a,b){var x=orden[a.pri],y=orden[b.pri];return (x==null?1:x)-(y==null?1:y)||String(a.due||'9').localeCompare(String(b.due||'9'));});
+        if(c[0]==='done')T=todas.slice(-8).reverse();
+        return '<div class="list"><h3 style="font-size:18px">'+c[1]+' <span class="m">('+todas.length+')</span></h3>'+T.map(function(t){return S.edit==='tar:'+t.id?formTar(P,t):'<div class="item" style="gap:6px">'+
+          '<b style="line-height:1.35">'+esc(t.t)+'</b><div class="row" style="gap:6px">'+(t.pri?'<span class="pill '+(PRI[t.pri]||'')+'">'+esc(t.pri)+'</span>':'')+(t.due&&c[0]!=='done'?plazo(t.due):'')+'</div>'+
+          (proDe(P,t.p)?'<span class="m">'+esc(proDe(P,t.p))+'</span>':'')+(t.desc?'<details><summary class="m" style="cursor:pointer">Detalle</summary><div class="q" style="margin-top:6px;font-size:14px">'+esc(t.desc)+'</div></details>':'')+
+          '<div class="row" style="gap:6px">'+(ci>0?'<button class="btn sm line" type="button" data-mov="'+esc(t.id)+'" data-to="'+cols[ci-1][0]+'">←</button>':'')+(ci<2?'<button class="btn sm line" type="button" data-mov="'+esc(t.id)+'" data-to="'+cols[ci+1][0]+'">'+(ci===1?'Hecha ✓':'→')+'</button>':'')+
+          '<button class="btn sm line" type="button" data-edit="tar:'+esc(t.id)+'">Editar</button></div></div>';}).join('')+'</div>';}).join('')+'</div>';
+    $('ntar').onclick=function(){S.edit='tar:nuevo';pintar();};
+    document.querySelectorAll('[data-mov]').forEach(function(b){b.onclick=function(){panelOp({col:'tar',item:{id:b.getAttribute('data-mov'),col:b.getAttribute('data-to')}},b);};});}
+  if(sub==='cobros'){
+    q.innerHTML='<div class="row" style="margin-bottom:12px"><button class="btn sm gold" type="button" id="ncob">+ Nueva cuenta de cobro</button></div>'+(S.edit==='cob:nuevo'?formCob(P,{id:''}):'')+
+      '<div class="list">'+(cob.length?cob.slice().reverse().map(function(c){var sal=(Number(c.val)||0)-(Number(c.pag)||0);return S.edit==='cob:'+c.id?formCob(P,c):'<div class="item">'+
+        '<div class="row" style="justify-content:space-between"><b>'+esc(c.con)+'</b>'+(sal<=0?'<span class="pill Activo">Pagada</span>':'<span class="pill Pendiente">Saldo '+cop(sal)+'</span>')+'</div>'+
+        '<div class="m">'+esc(cliDe(P,c.cli))+' · '+cop(c.val)+(c.fecha?' · emitida '+fecha(c.fecha):'')+(c.venc?' · vence '+fecha(c.venc):'')+(c.pag?' · pagado '+cop(c.pag):'')+'</div>'+
+        '<div class="row">'+(sal>0?'<input type="text" inputmode="numeric" placeholder="Valor pagado" data-abono="'+esc(c.id)+'" style="max-width:180px"><button class="btn sm" type="button" data-gab="'+esc(c.id)+'">Registrar pago</button>':'')+
+        '<button class="btn sm line" type="button" data-edit="cob:'+esc(c.id)+'">Editar</button></div></div>';}).join(''):'<p class="m">No hay cuentas de cobro.</p>')+'</div>';
+    $('ncob').onclick=function(){S.edit='cob:nuevo';pintar();};
+    document.querySelectorAll('[data-gab]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-gab'),v=Number(String(document.querySelector('[data-abono="'+id+'"]').value).replace(/[^0-9]/g,''));
+      if(!v){alerta('Escribe el valor pagado.');return;}var c=cob.filter(function(x){return x.id===id;})[0];panelOp({col:'cob',item:{id:id,pag:(Number(c.pag)||0)+v}},b);};});}
+  if(sub==='bitacora'){q.innerHTML='<div class="card" style="gap:8px">'+((P.log||[]).slice(0,40).map(function(l){return '<div><span class="m">'+fecha(l.f)+'</span> · '+esc(l.t)+'</div>';}).join('')||'<p class="m">Sin movimientos.</p>')+'</div>';}
+  document.querySelectorAll('[data-edit]').forEach(function(b){b.onclick=function(){S.edit=b.getAttribute('data-edit');pintar();};});
+  document.querySelectorAll('[data-cancel]').forEach(function(b){b.onclick=function(){S.edit='';pintar();};});
+  document.querySelectorAll('[data-gsave]').forEach(function(b){b.onclick=function(){var col=b.getAttribute('data-gsave'),it={id:b.getAttribute('data-id')};
+    document.querySelectorAll('[data-pf]').forEach(function(f){it[f.getAttribute('data-pf')]=f.value;});
+    var tit={tar:'t',pro:'tipo',cob:'con'}[col];if(!String(it[tit]||'').trim()){alerta('Falta el título.');return;}
+    if(col==='cob'){it.val=Number(String(it.val).replace(/[^0-9]/g,''))||0;if(!it.id){it.pag=0;it.fecha=hoyISO();}}
+    panelOp({col:col,item:it},b);};});
+  document.querySelectorAll('[data-gdel]').forEach(function(b){b.onclick=function(){if(!confirm('¿Eliminar este elemento? También se borra del panel de Claude.'))return;
+    panelOp({col:b.getAttribute('data-gdel'),borrar:b.getAttribute('data-id')},b);};});
+}
+function campo(lbl,k,v,tipo){return '<label>'+lbl+(tipo==='area'?'<textarea data-pf="'+k+'">'+esc(v)+'</textarea>':'<input type="'+(tipo||'text')+'" data-pf="'+k+'" value="'+esc(v)+'">')+'</label>';}
+function botonesForm(col,x){return '<div class="row"><button class="btn sm" type="button" data-gsave="'+col+'" data-id="'+esc(x.id)+'">'+(x.id?'Guardar':'Crear')+'</button><button class="btn sm line" type="button" data-cancel="1">Cancelar</button>'+
+  (x.id?'<button class="btn sm line" type="button" data-gdel="'+col+'" data-id="'+esc(x.id)+'" style="color:#B3261E">Eliminar</button>':'')+'</div>';}
+function formPro(P,x){return '<div class="item" style="border-color:#D9B26A"><div class="grid">'+campo('Proceso','tipo',x.tipo)+'<label>Cliente<select data-pf="cli">'+opsCli(P,x.cli)+'</select></label>'+
+  '<label>Estado<select data-pf="est">'+opsSel(['Activo','Urgente','En espera','Terminado'],x.est)+'</select></label>'+campo('Vencimiento / término','due',x.due,'date')+
+  campo('Próxima actuación','act',x.act)+campo('Etapa','etapa',x.etapa)+campo('Despacho','desp',x.desp)+campo('Radicado','rad',x.rad)+'</div>'+campo('Notas','nota',x.nota,'area')+botonesForm('pro',x)+'</div>';}
+function formTar(P,x){return '<div class="item" style="border-color:#D9B26A">'+campo('Tarea','t',x.t)+'<div class="grid"><label>Proceso<select data-pf="p">'+opsPro(P,x.p)+'</select></label>'+
+  '<label>Prioridad<select data-pf="pri">'+opsSel(['Alta','Media','Baja'],x.pri)+'</select></label>'+campo('Fecha','due',x.due,'date')+
+  '<label>Columna<select data-pf="col">'+[['todo','Por hacer'],['doing','En curso'],['done','Hecho']].map(function(c){return '<option value="'+c[0]+'" '+(c[0]===x.col?'selected':'')+'>'+c[1]+'</option>';}).join('')+'</select></label></div>'+
+  campo('Detalle (una línea por punto)','desc',x.desc,'area')+botonesForm('tar',x)+'</div>';}
+function formCob(P,x){return '<div class="item" style="border-color:#D9B26A"><div class="grid">'+campo('Concepto','con',x.con)+'<label>Cliente<select data-pf="cli">'+opsCli(P,x.cli)+'</select></label>'+
+  campo('Valor','val',x.val||'')+campo('Vencimiento','venc',x.venc,'date')+'</div>'+botonesForm('cob',x)+'</div>';}
+
 function formProceso(x){var k=x.id||('nuevo'+x.cliente),f=function(n){return 'data-f="'+esc(k)+'-'+n+'"';};
   return '<div class="item"><h3 style="font-size:18px">'+(x.id?esc(x.titulo):'Nuevo proceso')+'</h3><div class="grid">'+
   '<label>Título<input type="text" '+f('titulo')+' value="'+esc(x.titulo)+'"></label>'+
