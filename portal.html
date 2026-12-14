@@ -28,7 +28,18 @@ input[type=text],input[type=email],input[type=date],select{height:46px}textarea{
 .list{display:flex;flex-direction:column;gap:12px}.item{border:1px solid #E1E4E9;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;background:#fff}
 .q{white-space:pre-wrap;line-height:1.55}.ans{white-space:pre-wrap;line-height:1.55;background:#F6F7F9;border-left:3px solid #D9B26A;padding:10px 12px;border-radius:6px}
 .hidden{display:none!important}
-@media(max-width:640px){.wrap{padding:24px 14px 72px}.card{padding:18px}}
+.fases{display:flex;margin:8px 0 4px;padding:0;list-style:none}
+.fase{flex:1;position:relative;text-align:center;font-size:13px;line-height:1.3;color:#6B7380;padding:0 4px}
+.fase .pt{width:28px;height:28px;border-radius:50%;margin:0 auto 6px;border:2px solid #D5D9DF;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;position:relative;z-index:1}
+.fase:before{content:'';position:absolute;top:13px;right:50%;width:100%;height:2px;background:#D5D9DF}.fase:first-child:before{display:none}
+.fase.ok .pt{background:#1E6B3A;border-color:#1E6B3A;color:#fff}.fase.ok:before,.fase.on:before{background:#1E6B3A}
+.fase.on .pt{background:#D9B26A;border-color:#D9B26A;color:#0F1B2D}.fase.on{color:#0F1B2D;font-weight:700}
+.fase.fin .pt{background:#1E6B3A;border-color:#1E6B3A;color:#fff}.fase.fin{color:#1E6B3A;font-weight:700}
+.fase-txt{background:#F7F3EA;border-left:3px solid #D9B26A;padding:10px 12px;border-radius:8px;font-size:15px}
+.fase-txt.fin{background:#E3F2E8;border-left-color:#1E6B3A}
+@media(max-width:640px){.wrap{padding:24px 14px 72px}.card{padding:18px}
+.fases{flex-direction:column;gap:10px}.fase{display:flex;align-items:center;gap:10px;text-align:left;font-size:14px}.fase .pt{margin:0;flex:none}
+.fase:before{top:auto;bottom:calc(100% - 4px);right:auto;left:17px;width:2px;height:14px}}
 </style>
 </head>
 <body>
@@ -101,6 +112,12 @@ function cargar(){$('login').classList.add('hidden');$('app').classList.remove('
 function pintar(){var d=S.datos;if(d.rol==='admin')pintarAdmin(d);else pintarCliente(d);}
 
 /* ---- vista del cliente ---- */
+var FASES_DEF=[{n:'En revisión',t:'Estamos revisando tus documentos y la información de tu caso.'},{n:'Analizando la estrategia jurídica',t:'Estamos estudiando tu caso y definiendo la estrategia jurídica más conveniente.'},{n:'Elaboración del documento',t:'Estamos redactando el documento de tu caso.'},{n:'Entregado',t:'Tu documento está listo. Lo encuentras en la pestaña Documentos de tu portal.'}];
+function fasesDe(){return (S.datos&&S.datos.fases)||FASES_DEF;}
+function lineaFases(fase){var F=fasesDe(),i=-1;F.forEach(function(f,j){if(f.n===fase)i=j;});if(i<0)return '';var fin=i===F.length-1;
+  return '<ol class="fases" aria-label="Avance del proceso">'+F.map(function(f,j){var c=j<i?'ok':j===i?(fin?'fin':'on'):'';
+    return '<li class="fase '+c+'"'+(j===i?' aria-current="step"':'')+'><span class="pt">'+(j<i||(j===i&&fin)?'✓':(j+1))+'</span><span>'+esc(f.n)+'</span></li>';}).join('')+'</ol>'+
+    '<div class="fase-txt'+(fin?' fin':'')+'"><b>'+esc(F[i].n)+'.</b> '+esc(F[i].t)+'</div>';}
 function pintarCliente(d){
   $('quien').textContent=d.empresa||d.nombre;
   var cupo=d.limite?(Math.max(d.limite-d.usadas,0)+' de '+d.limite+' disponibles este mes'):'Sin límite';
@@ -111,7 +128,7 @@ function pintarCliente(d){
     '<div class="tabs">'+tabs.map(function(t){return '<button type="button" data-tab="'+t[0]+'" class="'+(S.tab===t[0]?'on':'')+'">'+t[1]+'</button>';}).join('')+'</div><div class="ok" id="aviso"></div><div id="panel"></div>';
   $('app').innerHTML=h;
   var p=$('panel');
-  if(S.tab==='procesos'){p.innerHTML=d.procesos.length?'<div class="list">'+d.procesos.map(function(x){return '<div class="item"><div class="row" style="justify-content:space-between"><h3 style="font-size:20px">'+esc(x.titulo)+'</h3>'+pill(x.estado)+'</div>'+
+  if(S.tab==='procesos'){p.innerHTML=d.procesos.length?'<div class="list">'+d.procesos.map(function(x){return '<div class="item"><div class="row" style="justify-content:space-between"><h3 style="font-size:20px">'+esc(x.titulo)+'</h3>'+pill(x.estado)+'</div>'+lineaFases(x.fase)+
       (x.etapa?'<div><span class="m">Etapa:</span> '+esc(x.etapa)+'</div>':'')+(x.proxima?'<div><span class="m">Próximo paso:</span> '+esc(x.proxima)+(x.fecha?' · '+fecha(x.fecha):'')+'</div>':'')+
       (x.nota?'<div class="q">'+esc(x.nota)+'</div>':'')+'<div class="m">Actualizado: '+fecha(x.actualizado)+'</div></div>';}).join('')+'</div>':'<div class="card"><p class="m" style="margin:0">Aún no hay procesos registrados. Te avisaremos por correo cuando haya novedades.</p></div>';}
   if(S.tab==='preguntas'){var lleno=d.limite&&d.usadas>=d.limite;
@@ -167,9 +184,12 @@ function pintarAdmin(d){
     if(sel){var L=d.procesos.filter(function(x){return x.cliente===sel;});
       $('plist').innerHTML='<div class="list" style="margin-top:16px">'+L.map(formProceso).join('')+formProceso({id:'',cliente:sel,titulo:'',estado:'Activo',etapa:'',proxima:'',fecha:'',nota:''})+'</div>';
       document.querySelectorAll('[data-gpro]').forEach(function(b){b.onclick=function(){var k=b.getAttribute('data-gpro'),f=function(n){return document.querySelector('[data-f="'+k+'-'+n+'"]');};
-        var o={id:k.indexOf('nuevo')===0?'':k,cliente:sel,titulo:f('titulo').value,estado:f('estado').value,etapa:f('etapa').value,proxima:f('proxima').value,fecha:f('fecha').value,nota:f('nota').value,avisar:f('avisar').checked};
+        var o={id:k.indexOf('nuevo')===0?'':k,cliente:sel,titulo:f('titulo').value,estado:f('estado').value,etapa:f('etapa').value,proxima:f('proxima').value,fecha:f('fecha').value,nota:f('nota').value,avisar:f('avisar').checked,fase:f('fase').value};
         if(!o.titulo.trim()){alerta('Escribe el título del proceso.');return;}b.disabled=true;
-        api('proceso',o).then(function(){return cargar();}).then(function(){alerta('Proceso guardado'+(o.avisar?' y cliente avisado.':'.'));}).catch(function(){b.disabled=false;alerta('No se pudo guardar.');});};});}}
+        var antes=(d.procesos.filter(function(x){return x.id===o.id;})[0]||{}).fase||'',cambia=o.fase&&o.fase!==antes;
+        api('proceso',o).then(function(){return cargar();}).then(function(){alerta('Proceso guardado'+(cambia?' y le avisamos al cliente que avanzó a «'+o.fase+'».':o.avisar?' y cliente avisado.':'.'));}).catch(function(){b.disabled=false;alerta('No se pudo guardar.');});};});
+      document.querySelectorAll('[data-avz]').forEach(function(b){b.onclick=function(){var k=b.getAttribute('data-avz'),s=document.querySelector('[data-f="'+k+'-fase"]');
+        s.value=b.getAttribute('data-to');document.querySelector('[data-gpro="'+k+'"]').click();};});}}
   if(S.tab==='preguntas'){var Q=d.preguntas.slice().sort(function(a,b){return (a.estado==='Respondida')-(b.estado==='Respondida');});
     p.innerHTML='<div class="list">'+(Q.length?Q.map(function(q){return '<div class="item"><div class="row" style="justify-content:space-between"><b>'+esc(nombreDe(q.cliente))+'</b>'+pill(q.estado)+'</div><span class="m">'+fecha(q.fecha)+'</span><div class="q">'+esc(q.pregunta)+'</div>'+
       (q.respuesta?'<div class="ans">'+esc(q.respuesta)+'</div>':'')+'<textarea data-resp="'+esc(q.id)+'" placeholder="Respuesta">'+esc(q.respuesta||'')+'</textarea><div class="row"><button class="btn sm" type="button" data-gresp="'+esc(q.id)+'">'+(q.respuesta?'Actualizar respuesta':'Responder')+'</button></div></div>';}).join(''):'<p class="m">Aún no hay preguntas.</p>')+'</div>';
@@ -284,10 +304,14 @@ function formProceso(x){var k=x.id||('nuevo'+x.cliente),f=function(n){return 'da
   '<label>Estado<select '+f('estado')+'>'+S.datos.estadosProceso.map(function(e){return '<option '+(e===x.estado?'selected':'')+'>'+esc(e)+'</option>';}).join('')+'</select></label>'+
   '<label>Etapa<input type="text" '+f('etapa')+' value="'+esc(x.etapa)+'"></label>'+
   '<label>Próximo paso<input type="text" '+f('proxima')+' value="'+esc(x.proxima)+'"></label>'+
-  '<label>Fecha<input type="date" '+f('fecha')+' value="'+esc(String(x.fecha||'').slice(0,10))+'"></label></div>'+
+  '<label>Fecha<input type="date" '+f('fecha')+' value="'+esc(String(x.fecha||'').slice(0,10))+'"></label>'+
+  '<label>Fase que ve el cliente<select '+f('fase')+'><option value="">Sin línea de fases</option>'+fasesDe().map(function(e,j){return '<option value="'+esc(e.n)+'" '+(e.n===x.fase?'selected':'')+'>'+(j+1)+'. '+esc(e.n)+'</option>';}).join('')+'</select></label></div>'+
+  (x.id?lineaFases(x.fase):'')+
   '<label>Nota para el cliente (la ve en su portal)<textarea '+f('nota')+'>'+esc(x.nota)+'</textarea></label>'+
   '<label class="row" style="flex-direction:row;gap:8px;color:#1E2633"><input type="checkbox" '+f('avisar')+'> Avisarle al cliente por correo</label>'+
-  '<div class="row"><button class="btn sm" type="button" data-gpro="'+esc(k)+'">'+(x.id?'Guardar cambios':'Crear proceso')+'</button></div></div>';}
+  '<div class="row"><button class="btn sm" type="button" data-gpro="'+esc(k)+'">'+(x.id?'Guardar cambios':'Crear proceso')+'</button>'+(function(){if(!x.id)return '';var F=fasesDe(),i=-1;F.forEach(function(e,j){if(e.n===x.fase)i=j;});
+    if(i>=F.length-1)return '';var sig=F[i+1];return '<button class="btn sm gold" type="button" data-avz="'+esc(k)+'" data-to="'+esc(sig.n)+'">'+(i<0?'Iniciar: ':'Avanzar a: ')+esc(sig.n)+' →</button>';})()+'</div>'+
+  '<p class="m" style="margin:0">Cada vez que cambias la fase, le llega un correo al cliente contándole el avance.</p></div>';}
 
 if(S.token)cargar();
 })();
