@@ -127,7 +127,7 @@ function pintarCliente(d){
   var cupo=d.limite?(Math.max(d.limite-d.usadas,0)+' de '+d.limite+' disponibles este mes'):'Sin límite';
   var tabs=[['procesos','Mis procesos'],['preguntas','Preguntas'],['documentos','Documentos']];
   var h='<div class="card"><h1 style="font-size:30px">Hola, '+esc(d.nombre.split(' ')[0])+'</h1>'+
-    '<div class="grid"><div><div class="m">Plan</div><b>'+esc(d.plan)+'</b> ('+esc(String(d.modalidad).toLowerCase())+')</div>'+
+    '<div class="grid"><div><div class="m">'+(d.plan==='Por caso'?'Servicio':'Plan')+'</div><b>'+(d.plan==='Por caso'?'Caso por cotización':esc(d.plan)+'</b> ('+esc(String(d.modalidad).toLowerCase())+')')+(d.plan==='Por caso'?'</b>':'')+'</div>'+
     '<div><div class="m">Cliente desde</div><b>'+fecha(d.desde)+'</b></div><div><div class="m">Preguntas</div><b>'+cupo+'</b></div>'+textoPago(d.pago)+'</div></div>'+avisoPago(d.pago)+
     '<div class="tabs">'+tabs.map(function(t){return '<button type="button" data-tab="'+t[0]+'" class="'+(S.tab===t[0]?'on':'')+'">'+t[1]+'</button>';}).join('')+'</div><div class="ok" id="aviso"></div><div id="panel"></div>';
   $('app').innerHTML=h;
@@ -150,9 +150,15 @@ function pintarCliente(d){
   tabsClick();}
 
 function textoPago(g){if(!g||g.estado==='sin_fecha')return '';
+  if(g.tipo==='caso')return '<div><div class="m">Pago del caso</div>'+(g.estado==='pagado'?'<b style="color:#1E6B3A">Pagado completo</b>':g.estado==='saldo_exigible'?'<b style="color:#8A5A00">Saldo: '+cop(g.saldo)+'</b>':'<b>Anticipo pagado · saldo '+cop(g.saldo)+' al entregar</b>')+'</div>';
   var t=g.estado==='vencido'?'<b style="color:#B3261E">Pendiente desde el '+fecha(g.hasta)+'</b>':g.estado==='por_vencer'?'<b style="color:#8A5A00">Vence '+(g.dias===0?'hoy':g.dias===1?'mañana':'el '+fecha(g.hasta))+'</b>':'<b style="color:#1E6B3A">Al día hasta el '+fecha(g.hasta)+'</b>';
   return '<div><div class="m">Pago del plan</div>'+t+'</div>';}
-function avisoPago(g){if(!g||(g.estado!=='vencido'&&g.estado!=='por_vencer'))return '';
+function avisoPago(g){if(g&&g.tipo==='caso'){if(g.estado!=='saldo_exigible')return '';
+    return '<div class="card aviso-pago" style="margin-top:16px"><h2 style="font-size:20px">Tu caso está listo: falta el saldo</h2>'+
+    '<p style="margin:0">Valor: <b>'+cop(g.saldo)+'</b> · Bre-B a la llave <b>'+esc(g.llave)+'</b> (Matteo Tessarolo Alvira).</p>'+
+    '<p class="m" style="margin:0">Cuando pagues, sube aquí el comprobante y te confirmamos por correo.</p>'+
+    '<input type="file" id="cparch" accept=".pdf,image/*"><div class="row"><button class="btn" id="cpbtn" type="button">Subir comprobante de pago</button></div><div class="err" id="cperr"></div></div>';}
+  if(!g||(g.estado!=='vencido'&&g.estado!=='por_vencer'))return '';
   return '<div class="card aviso-pago '+(g.estado==='vencido'?'vencido':'')+'" style="margin-top:16px"><h2 style="font-size:20px">'+(g.estado==='vencido'?'Tu pago está pendiente':'Se acerca el pago de tu plan')+'</h2>'+
     '<p style="margin:0">Valor: <b>'+cop(g.valor)+'</b> · Bre-B a la llave <b>'+esc(g.llave)+'</b> (Matteo Tessarolo Alvira).</p>'+
     '<p class="m" style="margin:0">Cuando pagues, sube aquí el comprobante y te confirmamos por correo.</p>'+
@@ -203,7 +209,8 @@ function pintarAdmin(d){
   $('quien').textContent='Administrador';
   var pend=d.preguntas.filter(function(q){return q.estado!=='Respondida';}).length, porVer=d.clientes.filter(function(c){return c.estado==='Pago por verificar';}).length;
   var citasP=(d.citas||[]).filter(function(c){return c.estado==='Pago por verificar';}).length, msjN=(d.mensajes||[]).filter(function(m){return m.estado==='Nuevo';}).length;
-  var tabs=[['panel','Mi panel'],['clientes','Clientes'+(porVer?' ('+porVer+')':'')],['procesos','Procesos'],['preguntas','Preguntas'+(pend?' ('+pend+')':'')],['documentos','Documentos'],['citas','Citas'+(citasP?' ('+citasP+')':'')],['mensajes','Mensajes'+(msjN?' ('+msjN+')':'')]];
+  var cotN=(d.cotizaciones||[]).filter(function(k){return k.estado==='Enviada';}).length;
+  var tabs=[['panel','Mi panel'],['cotizaciones','Cotizaciones'+(cotN?' ('+cotN+')':'')],['clientes','Clientes'+(porVer?' ('+porVer+')':'')],['procesos','Procesos'],['preguntas','Preguntas'+(pend?' ('+pend+')':'')],['documentos','Documentos'],['citas','Citas'+(citasP?' ('+citasP+')':'')],['mensajes','Mensajes'+(msjN?' ('+msjN+')':'')]];
   $('app').innerHTML='<div class="card"><h1 style="font-size:30px">Panel de administración</h1><div class="grid">'+
     '<div><div class="m">Clientes web activos</div><b>'+d.clientes.filter(function(c){return c.estado==='Activo';}).length+'</b></div>'+
     '<div><div class="m">Pagos por verificar</div><b>'+porVer+'</b></div><div><div class="m">Preguntas pendientes</div><b>'+pend+'</b></div>'+
@@ -211,17 +218,22 @@ function pintarAdmin(d){
     '<div class="tabs">'+tabs.map(function(t){return '<button type="button" data-tab="'+t[0]+'" class="'+(S.tab===t[0]?'on':'')+'">'+t[1]+'</button>';}).join('')+'</div><div class="ok" id="aviso"></div><div id="panel"></div>';
   var p=$('panel');
   if(S.tab==='panel'){pintarPanel(d.panel,p);tabsClick();return;}
+  if(S.tab==='cotizaciones'){pintarCotizaciones(d,p);tabsClick();return;}
   if(S.tab==='clientes'){p.innerHTML='<div class="list">'+(d.clientes.length?d.clientes.map(function(c){return '<div class="item">'+
     '<div class="row" style="justify-content:space-between"><h3 style="font-size:20px">'+esc(c.empresa||c.nombre)+'</h3>'+pill(c.estado)+'</div>'+
-    '<div class="m">'+esc(c.plan)+' · '+esc(c.modalidad)+' · '+cop(c.valor)+' · firmado el '+fecha(c.fecha)+'</div>'+
+    '<div class="m">'+(c.cotizacion?'Caso por cotización · anticipo '+cop(c.valor):esc(c.plan)+' · '+esc(c.modalidad)+' · '+cop(c.valor))+' · firmado el '+fecha(c.fecha)+'</div>'+
     '<div>'+(c.empresa?esc(c.nombre)+' · ':'')+esc(c.correo)+' · '+esc(c.celular)+'</div>'+
     '<div class="row"><a href="'+esc(c.contrato)+'" target="_blank" rel="noopener">Contrato</a>'+(c.comprobante?'<a href="'+esc(c.comprobante)+'" target="_blank" rel="noopener">Comprobante</a>':'<span class="m">Sin comprobante</span>')+'<a href="'+esc(c.carpeta)+'" target="_blank" rel="noopener">Carpeta en Drive</a></div>'+
-    (c.estado==='Activo'?'<div class="row"><span>'+(c.pagadoHasta?(c.pagadoHasta<hoyISO()?'<b style="color:#B3261E">Pago vencido desde el '+fecha(c.pagadoHasta)+'</b>':'Pagado hasta el <b>'+fecha(c.pagadoHasta)+'</b>'):'<span class="m">Sin fecha de pago</span>')+'</span>'+
+    (c.estado==='Activo'&&c.cotizacion?'<div class="row"><span>'+(c.saldo>0?'Saldo del caso: <b>'+cop(c.saldo)+'</b>':'<b style="color:#1E6B3A">Caso pagado completo</b>')+'</span>'+
+      (c.saldo>0?'<button class="btn sm gold" type="button" data-saldo="'+esc(c.id)+'">Registrar pago del saldo</button>':'')+'</div>':'')+
+    (c.estado==='Activo'&&!c.cotizacion?'<div class="row"><span>'+(c.pagadoHasta?(c.pagadoHasta<hoyISO()?'<b style="color:#B3261E">Pago vencido desde el '+fecha(c.pagadoHasta)+'</b>':'Pagado hasta el <b>'+fecha(c.pagadoHasta)+'</b>'):'<span class="m">Sin fecha de pago</span>')+'</span>'+
       '<button class="btn sm gold" type="button" data-pago="'+esc(c.id)+'">Registrar pago del periodo</button></div>':'')+
     '<div class="row"><select data-est="'+esc(c.id)+'">'+d.estadosContrato.map(function(e){return '<option '+(e===c.estado?'selected':'')+'>'+esc(e)+'</option>';}).join('')+'</select>'+
     '<button class="btn sm" type="button" data-gest="'+esc(c.id)+'">Guardar estado</button>'+(c.estado==='Pago por verificar'?'<span class="m">Al pasarlo a «Activo» le llega el correo de bienvenida con el acceso al portal.</span>':'')+'</div></div>';}).join(''):'<p class="m">Aún no hay contratos firmados en la web.</p>')+'</div>';
     document.querySelectorAll('[data-gest]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-gest'),est=document.querySelector('[data-est="'+id+'"]').value;b.disabled=true;
       api('estadoContrato',{id:id,estado:est}).then(function(){return cargar();}).then(function(){alerta('Estado guardado.');}).catch(function(){b.disabled=false;alerta('No se pudo guardar.');});};});
+    document.querySelectorAll('[data-saldo]').forEach(function(b){b.onclick=function(){if(!confirm('¿Confirmas que recibiste el pago del saldo? Al cliente le llega la confirmación de paz y salvo.'))return;b.disabled=true;
+      api('pagoSaldo',{id:b.getAttribute('data-saldo')}).then(function(){return cargar();}).then(function(){alerta('Saldo registrado.');}).catch(function(){b.disabled=false;alerta('No se pudo registrar.');});};});
     document.querySelectorAll('[data-pago]').forEach(function(b){b.onclick=function(){if(!confirm('¿Confirmas que recibiste el pago de este periodo? Se extiende la fecha y al cliente le llega la confirmación por correo.'))return;b.disabled=true;
       api('pagoPeriodo',{id:b.getAttribute('data-pago')}).then(function(j){return cargar().then(function(){alerta('Pago registrado. Al día hasta el '+fecha(j.hasta)+'.');});}).catch(function(){b.disabled=false;alerta('No se pudo registrar.');});};});}
   if(S.tab==='procesos'){var sel=S.cli||'';
@@ -347,6 +359,43 @@ function formTar(P,x){return '<div class="item" style="border-color:#D9B26A">'+c
   campo('Detalle (una línea por punto)','desc',x.desc,'area')+botonesForm('tar',x)+'</div>';}
 function formCob(P,x){return '<div class="item" style="border-color:#D9B26A"><div class="grid">'+campo('Concepto','con',x.con)+'<label>Cliente<select data-pf="cli">'+opsCli(P,x.cli)+'</select></label>'+
   campo('Valor','val',x.val||'')+campo('Vencimiento','venc',x.venc,'date')+'</div>'+botonesForm('cob',x)+'</div>';}
+
+/* ---- cotizaciones de casos ---- */
+function pintarCotizaciones(d,p){var K=d.cotizaciones||[],L=lineasDe();
+  p.innerHTML='<div class="card"><h2 style="font-size:22px">Nueva cotización</h2><p class="m" style="margin:0">Al crearla, al cliente le llega un correo con el resumen y un enlace para aceptarla, firmar el contrato por caso y pagar el anticipo. Cuando verifiques el pago y lo pases a «Activo» en Clientes, entra a su portal con el proceso ya creado.</p>'+
+    '<div class="grid"><label>Nombre del cliente<input type="text" id="k-nombre"></label><label>Correo<input type="email" id="k-correo"></label>'+
+    '<label>Tipo<select id="k-tipo"><option>Persona</option><option>Empresa</option></select></label>'+
+    '<label>Línea de fases<select id="k-linea">'+Object.keys(L).map(function(l){return '<option value="'+l+'">'+esc(L[l].n)+'</option>';}).join('')+'</select></label></div>'+
+    '<label>Asunto (objeto del contrato)<input type="text" id="k-asunto" maxlength="300" placeholder="Ej.: Redacción del contrato de compraventa del apartamento"></label>'+
+    '<label>Qué incluye<textarea id="k-alcance" placeholder="Una línea por actuación"></textarea></label>'+
+    '<label>Qué no incluye (opcional)<textarea id="k-noinc"></textarea></label>'+
+    '<div class="grid"><label>Honorarios<select id="k-mod"><option>Suma fija</option><option>Por horas</option></select></label>'+
+    '<label>Valor total<input type="text" inputmode="numeric" id="k-hon" placeholder="Ej.: 1.500.000"></label>'+
+    '<label>Horas (si es por horas)<input type="text" inputmode="decimal" id="k-horas"></label>'+
+    '<label>Cuota de éxito % (opcional)<input type="text" inputmode="numeric" id="k-cuota" placeholder="0"></label>'+
+    '<label>Anticipo %<input type="text" inputmode="numeric" id="k-ant" value="50"></label>'+
+    '<label>El saldo se paga…<input type="text" id="k-saldo" value="al terminar el servicio"></label>'+
+    '<label>Plazo estimado<input type="text" id="k-plazo" placeholder="Ej.: 15 días hábiles"></label>'+
+    '<label>Vigencia de la cotización<input type="date" id="k-vig" value="'+sumarDiasISO(hoyISO(),15)+'"></label></div>'+
+    '<label style="display:flex;flex-direction:row;flex-wrap:nowrap;align-items:flex-start;gap:8px;color:#1E2633"><input type="checkbox" id="k-consulta" style="margin-top:3px;flex:none"> El valor ya tiene descontada la consulta inicial de $150.000</label>'+
+    '<label style="display:flex;flex-direction:row;flex-wrap:nowrap;align-items:flex-start;gap:8px;color:#1E2633"><input type="checkbox" id="k-enviar" checked style="margin-top:3px;flex:none"> Enviarle la cotización por correo</label>'+
+    '<div class="row"><button class="btn" type="button" id="k-crear">Crear cotización</button></div><div class="err" id="k-err"></div></div>'+
+    '<div class="list" style="margin-top:16px">'+(K.length?K.map(function(k){return '<div class="item"><div class="row" style="justify-content:space-between"><b>'+esc(k.asunto)+'</b>'+pill(k.estado==='Enviada'?'Pendiente':k.estado==='Aceptada'?'Activo':k.estado)+'</div>'+
+      '<span class="m">'+esc(k.nombre)+' · '+esc(k.correo)+' · creada el '+fecha(k.fecha)+(k.estado==='Enviada'?' · vigente hasta el '+fecha(k.vigencia):'')+'</span>'+
+      '<span>'+cop(k.honorarios)+(k.modalidad==='Por horas'?' (hasta '+k.horas+' h)':'')+(k.cuota?' + '+k.cuota+'% de éxito':'')+' · anticipo '+cop(k.anticipo)+' ('+k.anticipoPct+'%)</span>'+
+      (k.estado==='Enviada'?'<div class="row"><input type="text" readonly value="'+esc(k.enlace)+'" style="flex:1;min-width:200px" data-link="'+esc(k.id)+'"><button class="btn sm" type="button" data-copy="'+esc(k.id)+'">Copiar enlace</button><button class="btn sm line" type="button" data-anular="'+esc(k.id)+'">Anular</button></div>':'')+
+      (k.estado==='Aceptada'?'<span class="m">Aceptada y firmada. Revisa el pago en la pestaña Clientes.</span>':'')+'</div>';}).join(''):'<p class="m">Todavía no has creado cotizaciones.</p>')+'</div>';
+  $('k-crear').onclick=function(){var b=this,o={nombre:$('k-nombre').value,correo:$('k-correo').value,tipo:$('k-tipo').value,linea:$('k-linea').value,asunto:$('k-asunto').value,
+    alcance:$('k-alcance').value,noIncluye:$('k-noinc').value,modalidad:$('k-mod').value,honorarios:$('k-hon').value,horas:String($('k-horas').value).replace(',','.'),cuota:$('k-cuota').value,
+    anticipo:$('k-ant').value,saldo:$('k-saldo').value,plazo:$('k-plazo').value,vigencia:$('k-vig').value,consulta:$('k-consulta').checked,enviar:$('k-enviar').checked};
+    if(!o.nombre.trim()||!o.asunto.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(o.correo.trim())||!Number(String(o.honorarios).replace(/[^0-9]/g,''))){$('k-err').textContent='Completa nombre, correo, asunto y valor.';return;}
+    b.disabled=true;api('cotizacion',o).then(function(){return cargar();}).then(function(){alerta(o.enviar?'Cotización creada y enviada al cliente.':'Cotización creada. Copia el enlace y envíaselo.');})
+    .catch(function(){b.disabled=false;$('k-err').textContent='No se pudo crear. Inténtalo de nuevo.';});};
+  document.querySelectorAll('[data-copy]').forEach(function(b){b.onclick=function(){var i=document.querySelector('[data-link="'+b.getAttribute('data-copy')+'"]');i.select();
+    (navigator.clipboard?navigator.clipboard.writeText(i.value):Promise.reject()).then(function(){alerta('Enlace copiado.');}).catch(function(){document.execCommand('copy');alerta('Enlace copiado.');});};});
+  document.querySelectorAll('[data-anular]').forEach(function(b){b.onclick=function(){if(!confirm('¿Anular esta cotización? El enlace dejará de funcionar.'))return;b.disabled=true;
+    api('cotizacion',{anular:b.getAttribute('data-anular')}).then(function(){return cargar();}).catch(function(){b.disabled=false;});};});}
+function sumarDiasISO(ymd,n){var p=ymd.split('-').map(Number);return new Date(Date.UTC(p[0],p[1]-1,p[2]+n)).toISOString().slice(0,10);}
 
 function formProceso(x){var k=x.id||('nuevo'+x.cliente),f=function(n){return 'data-f="'+esc(k)+'-'+n+'"';};
   return '<div class="item"><h3 style="font-size:18px">'+(x.id?esc(x.titulo):'Nuevo proceso')+'</h3><div class="grid">'+
