@@ -37,6 +37,9 @@ input[type=text],input[type=email],input[type=date],select{height:46px}textarea{
 .fase.fin .pt{background:#1E6B3A;border-color:#1E6B3A;color:#fff}.fase.fin{color:#1E6B3A;font-weight:700}
 .fase-txt{background:#F7F3EA;border-left:3px solid #D9B26A;padding:10px 12px;border-radius:8px;font-size:15px}
 .fase-txt.fin{background:#E3F2E8;border-left-color:#1E6B3A}
+.bar{height:8px;background:#EEF0F3;border-radius:99px;overflow:hidden;margin-top:6px}.bar>i{display:block;height:100%;background:#1E6B3A;border-radius:99px}.bar>i.full{background:#B3261E}
+.stars{display:flex;gap:2px}.stars button{font-size:30px;line-height:1;background:none;border:0;cursor:pointer;color:#D5D9DF;padding:2px}.stars button.on{color:#D9B26A}
+.aviso-pago{border-left:4px solid #D9B26A}.aviso-pago.vencido{border-left-color:#B3261E}
 @media(max-width:640px){.wrap{padding:24px 14px 72px}.card{padding:18px}
 .fases{flex-direction:column;gap:10px}.fase{display:flex;align-items:center;gap:10px;text-align:left;font-size:14px}.fase .pt{margin:0;flex:none}
 .fase:before{top:auto;bottom:calc(100% - 4px);right:auto;left:17px;width:2px;height:14px}}
@@ -112,9 +115,10 @@ function cargar(){$('login').classList.add('hidden');$('app').classList.remove('
 function pintar(){var d=S.datos;if(d.rol==='admin')pintarAdmin(d);else pintarCliente(d);}
 
 /* ---- vista del cliente ---- */
-var FASES_DEF=[{n:'En revisión',t:'Estamos revisando tus documentos y la información de tu caso.'},{n:'Analizando la estrategia jurídica',t:'Estamos estudiando tu caso y definiendo la estrategia jurídica más conveniente.'},{n:'Elaboración del documento',t:'Estamos redactando el documento de tu caso.'},{n:'Entregado',t:'Tu documento está listo. Lo encuentras en la pestaña Documentos de tu portal.'}];
-function fasesDe(){return (S.datos&&S.datos.fases)||FASES_DEF;}
-function lineaFases(fase){var F=fasesDe(),i=-1;F.forEach(function(f,j){if(f.n===fase)i=j;});if(i<0)return '';var fin=i===F.length-1;
+function lineasDe(){return (S.datos&&S.datos.lineas)||{};}
+function fasesDe(linea){var L=lineasDe()[linea||'documento'];return L?L.f:[];}
+function esFinal(x){var F=fasesDe(x.linea);return !!x.fase&&F.length>0&&F[F.length-1].n===x.fase;}
+function lineaFases(linea,fase){if(!fase)return '';var F=fasesDe(linea),i=-1;F.forEach(function(f,j){if(f.n===fase)i=j;});if(i<0)return '';var fin=i===F.length-1;
   return '<ol class="fases" aria-label="Avance del proceso">'+F.map(function(f,j){var c=j<i?'ok':j===i?(fin?'fin':'on'):'';
     return '<li class="fase '+c+'"'+(j===i?' aria-current="step"':'')+'><span class="pt">'+(j<i||(j===i&&fin)?'✓':(j+1))+'</span><span>'+esc(f.n)+'</span></li>';}).join('')+'</ol>'+
     '<div class="fase-txt'+(fin?' fin':'')+'"><b>'+esc(F[i].n)+'.</b> '+esc(F[i].t)+'</div>';}
@@ -124,13 +128,16 @@ function pintarCliente(d){
   var tabs=[['procesos','Mis procesos'],['preguntas','Preguntas'],['documentos','Documentos']];
   var h='<div class="card"><h1 style="font-size:30px">Hola, '+esc(d.nombre.split(' ')[0])+'</h1>'+
     '<div class="grid"><div><div class="m">Plan</div><b>'+esc(d.plan)+'</b> ('+esc(String(d.modalidad).toLowerCase())+')</div>'+
-    '<div><div class="m">Cliente desde</div><b>'+fecha(d.desde)+'</b></div><div><div class="m">Preguntas</div><b>'+cupo+'</b></div></div></div>'+
+    '<div><div class="m">Cliente desde</div><b>'+fecha(d.desde)+'</b></div><div><div class="m">Preguntas</div><b>'+cupo+'</b></div>'+textoPago(d.pago)+'</div></div>'+avisoPago(d.pago)+
     '<div class="tabs">'+tabs.map(function(t){return '<button type="button" data-tab="'+t[0]+'" class="'+(S.tab===t[0]?'on':'')+'">'+t[1]+'</button>';}).join('')+'</div><div class="ok" id="aviso"></div><div id="panel"></div>';
   $('app').innerHTML=h;
+  conectarPago();
   var p=$('panel');
-  if(S.tab==='procesos'){p.innerHTML=d.procesos.length?'<div class="list">'+d.procesos.map(function(x){return '<div class="item"><div class="row" style="justify-content:space-between"><h3 style="font-size:20px">'+esc(x.titulo)+'</h3>'+pill(x.estado)+'</div>'+lineaFases(x.fase)+
+  if(S.tab==='procesos'){p.innerHTML=tarjetaConsumo(d.consumo)+(d.procesos.length?'<div class="list">'+d.procesos.map(function(x){var fin=esFinal(x);return '<div class="item"><div class="row" style="justify-content:space-between"><h3 style="font-size:20px">'+esc(x.titulo)+'</h3>'+pill(x.estado)+'</div>'+lineaFases(x.linea,x.fase)+
+      (x.entrega&&!fin?'<div><span class="m">Entrega estimada:</span> <b>'+fecha(x.entrega)+'</b></div>':'')+
       (x.etapa?'<div><span class="m">Etapa:</span> '+esc(x.etapa)+'</div>':'')+(x.proxima?'<div><span class="m">Próximo paso:</span> '+esc(x.proxima)+(x.fecha?' · '+fecha(x.fecha):'')+'</div>':'')+
-      (x.nota?'<div class="q">'+esc(x.nota)+'</div>':'')+'<div class="m">Actualizado: '+fecha(x.actualizado)+'</div></div>';}).join('')+'</div>':'<div class="card"><p class="m" style="margin:0">Aún no hay procesos registrados. Te avisaremos por correo cuando haya novedades.</p></div>';}
+      (x.nota?'<div class="q">'+esc(x.nota)+'</div>':'')+'<div class="m">Actualizado: '+fecha(x.actualizado)+'</div>'+(fin?bloqueEncuesta(x):'')+'</div>';}).join('')+'</div>':'<div class="card"><p class="m" style="margin:0">Aún no hay procesos registrados. Te avisaremos por correo cuando haya novedades.</p></div>');
+    conectarEncuestas();}
   if(S.tab==='preguntas'){var lleno=d.limite&&d.usadas>=d.limite;
     p.innerHTML='<div class="card"><h2 style="font-size:22px">Radicar una pregunta</h2><p class="m" style="margin:0">Escríbela con el mayor detalle posible. Te respondemos por escrito a más tardar el día hábil siguiente.</p>'+
       '<textarea id="ptxt" maxlength="3000" '+(lleno?'disabled':'')+' placeholder="'+(lleno?'Ya usaste las preguntas de este mes.':'Tu pregunta')+'"></textarea><div class="row"><button class="btn" id="pbtn" type="button" '+(lleno?'disabled':'')+'>Radicar pregunta</button><span class="m">'+cupo+'</span></div><div class="err" id="perr"></div></div>'+
@@ -141,6 +148,41 @@ function pintarCliente(d){
       .catch(function(e){b.disabled=false;$('perr').textContent=e.code==='limite'?'Ya usaste las preguntas de tu plan este mes.':'No pudimos radicarla. Inténtalo de nuevo.';});};}
   if(S.tab==='documentos'){p.innerHTML=subidor('')+listaDocs(d.documentos,false);conectarSubidor('');}
   tabsClick();}
+
+function textoPago(g){if(!g||g.estado==='sin_fecha')return '';
+  var t=g.estado==='vencido'?'<b style="color:#B3261E">Pendiente desde el '+fecha(g.hasta)+'</b>':g.estado==='por_vencer'?'<b style="color:#8A5A00">Vence '+(g.dias===0?'hoy':g.dias===1?'mañana':'el '+fecha(g.hasta))+'</b>':'<b style="color:#1E6B3A">Al día hasta el '+fecha(g.hasta)+'</b>';
+  return '<div><div class="m">Pago del plan</div>'+t+'</div>';}
+function avisoPago(g){if(!g||(g.estado!=='vencido'&&g.estado!=='por_vencer'))return '';
+  return '<div class="card aviso-pago '+(g.estado==='vencido'?'vencido':'')+'" style="margin-top:16px"><h2 style="font-size:20px">'+(g.estado==='vencido'?'Tu pago está pendiente':'Se acerca el pago de tu plan')+'</h2>'+
+    '<p style="margin:0">Valor: <b>'+cop(g.valor)+'</b> · Bre-B a la llave <b>'+esc(g.llave)+'</b> (Matteo Tessarolo Alvira).</p>'+
+    '<p class="m" style="margin:0">Cuando pagues, sube aquí el comprobante y te confirmamos por correo.</p>'+
+    '<input type="file" id="cparch" accept=".pdf,image/*"><div class="row"><button class="btn" id="cpbtn" type="button">Subir comprobante de pago</button></div><div class="err" id="cperr"></div></div>';}
+function conectarPago(){var b=$('cpbtn');if(!b)return;b.onclick=function(){var f=$('cparch').files[0];$('cperr').textContent='';
+  if(!f){$('cperr').textContent='Elige el archivo del comprobante.';return;}if(f.size>10*1024*1024){$('cperr').textContent='El archivo pesa más de 10 MB.';return;}
+  b.disabled=true;b.textContent='Subiendo…';leer(f).then(function(x){return api('comprobantePago',{archivo:x,tipo:f.type});}).then(function(){return cargar();})
+  .then(function(){alerta('Recibimos tu comprobante. Te confirmamos el pago por correo.');}).catch(function(){b.disabled=false;b.textContent='Subir comprobante de pago';$('cperr').textContent='No pudimos subirlo. Inténtalo de nuevo.';});};}
+function barra(usado,total){var pct=total?Math.min(100,Math.round(usado/total*100)):0;return '<div class="bar"><i class="'+(total&&usado>=total?'full':'')+'" style="width:'+pct+'%"></i></div>';}
+function num(n){return String(Math.round(n*100)/100).replace('.',',');}
+function tarjetaConsumo(c){if(!c||(!c.horas&&!c.entregables))return '';
+  var mov=c.movimientos||[];
+  return '<div class="card" style="margin-bottom:16px"><h2 style="font-size:20px">Tu plan este mes</h2><div class="grid">'+
+    '<div><div class="m">Horas de trabajo</div><b>'+num(c.horasUsadas)+' de '+num(c.horas)+'</b>'+barra(c.horasUsadas,c.horas)+'</div>'+
+    '<div><div class="m">Entregables</div><b>'+num(c.entregablesUsados)+' de '+num(c.entregables)+'</b>'+barra(c.entregablesUsados,c.entregables)+'</div></div>'+
+    (mov.length?'<details><summary class="m" style="cursor:pointer">Ver en qué se usó</summary><div class="list" style="margin-top:8px">'+mov.map(function(m){return '<div class="row" style="justify-content:space-between;gap:8px"><span>'+esc(m.desc)+'</span><span class="m">'+fecha(m.fecha)+' · '+num(m.cantidad)+' '+(m.tipo==='Hora'?(m.cantidad===1?'hora':'horas'):(m.cantidad===1?'entregable':'entregables'))+'</span></div>';}).join('')+'</div></details>':'<p class="m" style="margin:0">Este mes todavía no has usado horas ni entregables.</p>')+
+    ((c.horas&&c.horasUsadas>=c.horas)?'<p class="m" style="margin:0">Ya usaste las horas del mes. Si necesitas más, podemos cotizarte horas adicionales.</p>':'')+'</div>';}
+function bloqueEncuesta(x){if(x.calificacion)return '<div class="m">Calificaste este servicio: <span style="color:#D9B26A;font-size:18px">'+'★★★★★'.slice(0,x.calificacion)+'</span><span style="color:#D5D9DF;font-size:18px">'+'★★★★★'.slice(x.calificacion)+'</span> · ¡Gracias!</div>';
+  var k=esc(x.id);return '<div class="card" style="gap:8px;background:#FAFAF7" data-enc="'+k+'"><b>¿Cómo te fue con este proceso?</b><div class="stars" role="radiogroup" aria-label="Calificación">'+[1,2,3,4,5].map(function(n){return '<button type="button" data-st="'+n+'" aria-label="'+n+' de 5">★</button>';}).join('')+'</div>'+
+    '<textarea data-ecom="'+k+'" maxlength="1500" placeholder="Cuéntanos qué te gustó o qué podemos mejorar (opcional)"></textarea>'+
+    '<label style="display:flex;flex-direction:row;flex-wrap:nowrap;align-items:flex-start;gap:8px;color:#1E2633"><input type="checkbox" data-eaut="'+k+'" style="margin-top:3px;flex:none"> Autorizo que publiquen mi comentario en la página como testimonio</label>'+
+    '<div class="row"><button class="btn sm" type="button" data-esend="'+k+'">Enviar calificación</button></div><div class="err" data-eerr="'+k+'"></div></div>';}
+function conectarEncuestas(){document.querySelectorAll('[data-enc]').forEach(function(box){var id=box.getAttribute('data-enc'),val=0;
+  box.querySelectorAll('[data-st]').forEach(function(b){b.onclick=function(){val=Number(b.getAttribute('data-st'));box.querySelectorAll('[data-st]').forEach(function(o){o.classList.toggle('on',Number(o.getAttribute('data-st'))<=val);});};});
+  box.querySelector('[data-esend]').onclick=function(){var b=this,err=box.querySelector('[data-eerr]');if(!val){err.textContent='Elige de 1 a 5 estrellas.';return;}b.disabled=true;
+    api('encuesta',{proceso:id,puntaje:val,comentario:box.querySelector('[data-ecom]').value,autoriza:box.querySelector('[data-eaut]').checked}).then(function(j){
+      if(j.resena){box.innerHTML='<b>¡Gracias por tu calificación!</b><p style="margin:0">Si quieres, deja tu reseña en Google: nos ayuda mucho a que más personas nos encuentren.</p><div class="row"><a class="btn sm gold" href="'+esc(j.resena)+'" target="_blank" rel="noopener">Dejar reseña en Google</a></div>';
+        var c=S.datos.procesos.filter(function(p){return p.id===id;})[0];if(c)c.calificacion=val;return;}
+      return cargar().then(function(){alerta('¡Gracias por tu calificación!');});})
+    .catch(function(){b.disabled=false;err.textContent='No pudimos enviarla. Inténtalo de nuevo.';});};});}
 
 function subidor(cliente){return '<div class="card"><h2 style="font-size:22px">Subir un documento</h2><p class="m" style="margin:0">PDF, Word, Excel o imágenes, de máximo 10 MB.</p>'+
   '<input type="file" id="darch" accept=".pdf,.doc,.docx,.xls,.xlsx,image/*"><div class="row"><button class="btn" id="dbtn" type="button">Subir documento</button></div><div class="err" id="derr"></div></div>';}
@@ -174,20 +216,26 @@ function pintarAdmin(d){
     '<div class="m">'+esc(c.plan)+' · '+esc(c.modalidad)+' · '+cop(c.valor)+' · firmado el '+fecha(c.fecha)+'</div>'+
     '<div>'+(c.empresa?esc(c.nombre)+' · ':'')+esc(c.correo)+' · '+esc(c.celular)+'</div>'+
     '<div class="row"><a href="'+esc(c.contrato)+'" target="_blank" rel="noopener">Contrato</a>'+(c.comprobante?'<a href="'+esc(c.comprobante)+'" target="_blank" rel="noopener">Comprobante</a>':'<span class="m">Sin comprobante</span>')+'<a href="'+esc(c.carpeta)+'" target="_blank" rel="noopener">Carpeta en Drive</a></div>'+
+    (c.estado==='Activo'?'<div class="row"><span>'+(c.pagadoHasta?(c.pagadoHasta<hoyISO()?'<b style="color:#B3261E">Pago vencido desde el '+fecha(c.pagadoHasta)+'</b>':'Pagado hasta el <b>'+fecha(c.pagadoHasta)+'</b>'):'<span class="m">Sin fecha de pago</span>')+'</span>'+
+      '<button class="btn sm gold" type="button" data-pago="'+esc(c.id)+'">Registrar pago del periodo</button></div>':'')+
     '<div class="row"><select data-est="'+esc(c.id)+'">'+d.estadosContrato.map(function(e){return '<option '+(e===c.estado?'selected':'')+'>'+esc(e)+'</option>';}).join('')+'</select>'+
     '<button class="btn sm" type="button" data-gest="'+esc(c.id)+'">Guardar estado</button>'+(c.estado==='Pago por verificar'?'<span class="m">Al pasarlo a «Activo» le llega el correo de bienvenida con el acceso al portal.</span>':'')+'</div></div>';}).join(''):'<p class="m">Aún no hay contratos firmados en la web.</p>')+'</div>';
     document.querySelectorAll('[data-gest]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-gest'),est=document.querySelector('[data-est="'+id+'"]').value;b.disabled=true;
-      api('estadoContrato',{id:id,estado:est}).then(function(){return cargar();}).then(function(){alerta('Estado guardado.');}).catch(function(){b.disabled=false;alerta('No se pudo guardar.');});};});}
+      api('estadoContrato',{id:id,estado:est}).then(function(){return cargar();}).then(function(){alerta('Estado guardado.');}).catch(function(){b.disabled=false;alerta('No se pudo guardar.');});};});
+    document.querySelectorAll('[data-pago]').forEach(function(b){b.onclick=function(){if(!confirm('¿Confirmas que recibiste el pago de este periodo? Se extiende la fecha y al cliente le llega la confirmación por correo.'))return;b.disabled=true;
+      api('pagoPeriodo',{id:b.getAttribute('data-pago')}).then(function(j){return cargar().then(function(){alerta('Pago registrado. Al día hasta el '+fecha(j.hasta)+'.');});}).catch(function(){b.disabled=false;alerta('No se pudo registrar.');});};});}
   if(S.tab==='procesos'){var sel=S.cli||'';
     p.innerHTML='<div class="card"><label>Cliente<select id="pcli">'+opcionesClientes(sel,false)+'</select></label></div><div id="plist"></div>';
     $('pcli').onchange=function(){S.cli=this.value;pintar();};
     if(sel){var L=d.procesos.filter(function(x){return x.cliente===sel;});
-      $('plist').innerHTML='<div class="list" style="margin-top:16px">'+L.map(formProceso).join('')+formProceso({id:'',cliente:sel,titulo:'',estado:'Activo',etapa:'',proxima:'',fecha:'',nota:''})+'</div>';
+      $('plist').innerHTML=consumoAdmin(d,sel)+'<div class="list" style="margin-top:16px">'+L.map(formProceso).join('')+formProceso({id:'',cliente:sel,titulo:'',estado:'Activo',etapa:'',proxima:'',fecha:'',nota:''})+'</div>';
       document.querySelectorAll('[data-gpro]').forEach(function(b){b.onclick=function(){var k=b.getAttribute('data-gpro'),f=function(n){return document.querySelector('[data-f="'+k+'-'+n+'"]');};
-        var o={id:k.indexOf('nuevo')===0?'':k,cliente:sel,titulo:f('titulo').value,estado:f('estado').value,etapa:f('etapa').value,proxima:f('proxima').value,fecha:f('fecha').value,nota:f('nota').value,avisar:f('avisar').checked,fase:f('fase').value};
+        var o={id:k.indexOf('nuevo')===0?'':k,cliente:sel,titulo:f('titulo').value,estado:f('estado').value,etapa:f('etapa').value,proxima:f('proxima').value,fecha:f('fecha').value,nota:f('nota').value,avisar:f('avisar').checked,linea:f('linea').value,fase:f('fase').value,entrega:f('entrega').value};
         if(!o.titulo.trim()){alerta('Escribe el título del proceso.');return;}b.disabled=true;
         var antes=(d.procesos.filter(function(x){return x.id===o.id;})[0]||{}).fase||'',cambia=o.fase&&o.fase!==antes;
         api('proceso',o).then(function(){return cargar();}).then(function(){alerta('Proceso guardado'+(cambia?' y le avisamos al cliente que avanzó a «'+o.fase+'».':o.avisar?' y cliente avisado.':'.'));}).catch(function(){b.disabled=false;alerta('No se pudo guardar.');});};});
+      conectarConsumo(sel);
+      document.querySelectorAll('[data-flin]').forEach(function(s){s.onchange=function(){var k=s.getAttribute('data-flin'),fs=document.querySelector('[data-f="'+k+'-fase"]');fs.innerHTML=opcionesFase(s.value,'');};});
       document.querySelectorAll('[data-avz]').forEach(function(b){b.onclick=function(){var k=b.getAttribute('data-avz'),s=document.querySelector('[data-f="'+k+'-fase"]');
         s.value=b.getAttribute('data-to');document.querySelector('[data-gpro="'+k+'"]').click();};});}}
   if(S.tab==='preguntas'){var Q=d.preguntas.slice().sort(function(a,b){return (a.estado==='Respondida')-(b.estado==='Respondida');});
@@ -203,8 +251,10 @@ function pintarAdmin(d){
       '<button class="btn sm" type="button" data-gcita="'+esc(c.id)+'">Guardar</button></div><span class="m">Al pasarla a «Confirmada» le llega la confirmación al cliente y queda invitado al evento de tu calendario. «Cancelada» borra el evento.</span></div>';}).join(''):'<p class="m">Aún no hay citas agendadas.</p>')+'</div>';
     document.querySelectorAll('[data-gcita]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-gcita');b.disabled=true;
       api('estadoCita',{id:id,estado:document.querySelector('[data-cest="'+id+'"]').value}).then(function(){return cargar();}).then(function(){alerta('Cita actualizada.');}).catch(function(){b.disabled=false;alerta('No se pudo guardar.');});};});}
-  if(S.tab==='mensajes'){var M=d.mensajes||[];
-    p.innerHTML='<div class="list">'+(M.length?M.map(function(m){return '<div class="item"><div class="row" style="justify-content:space-between"><b>'+esc(m.nombre)+'</b>'+pill(m.estado)+'</div><span class="m">'+fecha(m.fecha)+' · <a href="mailto:'+esc(m.correo)+'">'+esc(m.correo)+'</a>'+(m.celular?' · '+esc(m.celular):'')+'</span><div class="q">'+esc(m.mensaje)+'</div>'+
+  if(S.tab==='mensajes'){var M=d.mensajes||[],E=d.encuestas||[],nom={};d.clientes.forEach(function(c){nom[c.id]=c.empresa||c.nombre;});var tit={};d.procesos.forEach(function(x){tit[x.id]=x.titulo;});
+    p.innerHTML=(E.length?'<div class="card" style="margin-bottom:16px"><h2 style="font-size:20px">Calificaciones de clientes</h2><div class="list">'+E.map(function(e){return '<div class="item"><div class="row" style="justify-content:space-between"><b>'+esc(nom[e.cliente]||'')+'</b><span style="color:#D9B26A;font-size:18px">'+'★★★★★'.slice(0,e.puntaje)+'</span></div>'+
+      '<span class="m">'+fecha(e.fecha)+' · '+esc(tit[e.proceso]||'')+(e.autoriza?' · <b style="color:#1E6B3A">Autoriza publicarlo</b>':' · No autoriza publicarlo')+'</span>'+(e.comentario?'<div class="q">'+esc(e.comentario)+'</div>':'')+'</div>';}).join('')+'</div></div>':'')+
+      '<div class="list">'+(M.length?M.map(function(m){return '<div class="item"><div class="row" style="justify-content:space-between"><b>'+esc(m.nombre)+'</b>'+pill(m.estado)+'</div><span class="m">'+fecha(m.fecha)+' · <a href="mailto:'+esc(m.correo)+'">'+esc(m.correo)+'</a>'+(m.celular?' · '+esc(m.celular):'')+'</span><div class="q">'+esc(m.mensaje)+'</div>'+
       '<div class="row"><button class="btn sm line" type="button" data-mest="'+esc(m.id)+'" data-v="Respondido">Marcar respondido</button><button class="btn sm line" type="button" data-mest="'+esc(m.id)+'" data-v="Archivado">Archivar</button></div></div>';}).join(''):'<p class="m">Aún no hay mensajes del formulario.</p>')+'</div>';
     document.querySelectorAll('[data-mest]').forEach(function(b){b.onclick=function(){b.disabled=true;api('estadoMensaje',{id:b.getAttribute('data-mest'),estado:b.getAttribute('data-v')}).then(function(){return cargar();}).catch(function(){b.disabled=false;});};});}
   if(S.tab==='documentos'){p.innerHTML='<div class="card"><label>Cliente<select id="dcli">'+opcionesClientes(S.cli||'',true)+'</select></label></div>'+subidor('x')+listaDocs(S.cli?d.documentos.filter(function(x){return x.cliente===S.cli;}):d.documentos,true);
@@ -305,13 +355,29 @@ function formProceso(x){var k=x.id||('nuevo'+x.cliente),f=function(n){return 'da
   '<label>Etapa<input type="text" '+f('etapa')+' value="'+esc(x.etapa)+'"></label>'+
   '<label>Próximo paso<input type="text" '+f('proxima')+' value="'+esc(x.proxima)+'"></label>'+
   '<label>Fecha<input type="date" '+f('fecha')+' value="'+esc(String(x.fecha||'').slice(0,10))+'"></label>'+
-  '<label>Fase que ve el cliente<select '+f('fase')+'><option value="">Sin línea de fases</option>'+fasesDe().map(function(e,j){return '<option value="'+esc(e.n)+'" '+(e.n===x.fase?'selected':'')+'>'+(j+1)+'. '+esc(e.n)+'</option>';}).join('')+'</select></label></div>'+
-  (x.id?lineaFases(x.fase):'')+
+  '<label>Línea de fases<select '+f('linea')+' data-flin="'+esc(k)+'"><option value="">Sin línea de fases</option>'+Object.keys(lineasDe()).map(function(l){return '<option value="'+l+'" '+(l===(x.linea||'')?'selected':'')+'>'+esc(lineasDe()[l].n)+'</option>';}).join('')+'</select></label>'+
+  '<label>Fase que ve el cliente<select '+f('fase')+'>'+opcionesFase(x.linea,x.fase)+'</select></label>'+
+  '<label>Entrega estimada<input type="date" '+f('entrega')+' value="'+esc(x.entrega||'')+'"></label></div>'+
+  (x.id?lineaFases(x.linea,x.fase):'')+
   '<label>Nota para el cliente (la ve en su portal)<textarea '+f('nota')+'>'+esc(x.nota)+'</textarea></label>'+
   '<label class="row" style="flex-direction:row;gap:8px;color:#1E2633"><input type="checkbox" '+f('avisar')+'> Avisarle al cliente por correo</label>'+
-  '<div class="row"><button class="btn sm" type="button" data-gpro="'+esc(k)+'">'+(x.id?'Guardar cambios':'Crear proceso')+'</button>'+(function(){if(!x.id)return '';var F=fasesDe(),i=-1;F.forEach(function(e,j){if(e.n===x.fase)i=j;});
+  '<div class="row"><button class="btn sm" type="button" data-gpro="'+esc(k)+'">'+(x.id?'Guardar cambios':'Crear proceso')+'</button>'+(function(){if(!x.id||!x.linea)return '';var F=fasesDe(x.linea),i=-1;F.forEach(function(e,j){if(e.n===x.fase)i=j;});
     if(i>=F.length-1)return '';var sig=F[i+1];return '<button class="btn sm gold" type="button" data-avz="'+esc(k)+'" data-to="'+esc(sig.n)+'">'+(i<0?'Iniciar: ':'Avanzar a: ')+esc(sig.n)+' →</button>';})()+'</div>'+
-  '<p class="m" style="margin:0">Cada vez que cambias la fase, le llega un correo al cliente contándole el avance.</p></div>';}
+  '<p class="m" style="margin:0">Cada vez que cambias la fase, le llega un correo al cliente contándole el avance. Al llegar a la última fase, el cliente puede calificar el servicio.</p></div>';}
+function opcionesFase(linea,sel){var F=fasesDe(linea);if(!linea)return '<option value="">—</option>';return '<option value="">Elige la fase</option>'+F.map(function(e,j){return '<option value="'+esc(e.n)+'" '+(e.n===sel?'selected':'')+'>'+(j+1)+'. '+esc(e.n)+'</option>';}).join('');}
+function consumoAdmin(d,cli){var c=d.clientes.filter(function(x){return x.id===cli;})[0];if(!c)return '';var mes=hoyISO().slice(0,7);
+  var L=(d.consumo||[]).filter(function(x){return x.cliente===cli&&String(x.fecha).slice(0,7)===mes;});
+  var h=L.filter(function(x){return x.tipo==='Hora';}).reduce(function(a,x){return a+x.cantidad;},0),e=L.filter(function(x){return x.tipo==='Entregable';}).reduce(function(a,x){return a+x.cantidad;},0);
+  return '<div class="card" style="margin-top:16px"><h2 style="font-size:20px">Consumo del plan este mes</h2><div class="grid">'+
+    '<div><div class="m">Horas</div><b>'+num(h)+' de '+num(c.horasPlan)+'</b>'+barra(h,c.horasPlan)+'</div><div><div class="m">Entregables</div><b>'+num(e)+' de '+num(c.entregablesPlan)+'</b>'+barra(e,c.entregablesPlan)+'</div></div>'+
+    (L.length?'<div class="list">'+L.map(function(x){return '<div class="row" style="justify-content:space-between"><span>'+fecha(x.fecha)+' · '+esc(x.desc)+' · <b>'+num(x.cantidad)+' '+(x.tipo==='Hora'?'h':'entregable')+'</b></span><button class="btn sm line" type="button" data-cdel="'+esc(x.id)+'">Quitar</button></div>';}).join('')+'</div>':'')+
+    '<div class="grid"><label>Tipo<select id="ctipo"><option value="Hora">Horas</option><option value="Entregable">Entregable</option></select></label><label>Cantidad<input type="text" inputmode="decimal" id="ccant" placeholder="Ej.: 1,5"></label>'+
+    '<label>Fecha<input type="date" id="cfecha" value="'+hoyISO()+'"></label></div><label>En qué se usó (lo ve el cliente)<input type="text" id="cdesc" maxlength="300" placeholder="Ej.: Llamada sobre el contrato de arriendo"></label>'+
+    '<div class="row"><button class="btn sm" type="button" id="cadd">Registrar consumo</button></div></div>';}
+function conectarConsumo(cli){var b=$('cadd');if(!b)return;b.onclick=function(){var o={cliente:cli,tipo:$('ctipo').value,cantidad:$('ccant').value,descripcion:$('cdesc').value,fecha:$('cfecha').value};
+  if(!(Number(String(o.cantidad).replace(',','.'))>0)||!o.descripcion.trim()){alerta('Escribe la cantidad y en qué se usó.');return;}b.disabled=true;
+  api('consumo',o).then(function(){return cargar();}).then(function(){alerta('Consumo registrado.');}).catch(function(){b.disabled=false;alerta('No se pudo registrar.');});};
+  document.querySelectorAll('[data-cdel]').forEach(function(x){x.onclick=function(){x.disabled=true;api('consumo',{borrar:x.getAttribute('data-cdel')}).then(function(){return cargar();}).catch(function(){x.disabled=false;});};});}
 
 if(S.token)cargar();
 })();
