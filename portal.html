@@ -233,7 +233,7 @@ function pintarAdmin(d){
         var o={id:k.indexOf('nuevo')===0?'':k,cliente:sel,titulo:f('titulo').value,estado:f('estado').value,etapa:f('etapa').value,proxima:f('proxima').value,fecha:f('fecha').value,nota:f('nota').value,avisar:f('avisar').checked,linea:f('linea').value,fase:f('fase').value,entrega:f('entrega').value};
         if(!o.titulo.trim()){alerta('Escribe el título del proceso.');return;}b.disabled=true;
         var antes=(d.procesos.filter(function(x){return x.id===o.id;})[0]||{}).fase||'',cambia=o.fase&&o.fase!==antes;
-        api('proceso',o).then(function(){return cargar();}).then(function(){alerta('Proceso guardado'+(cambia?' y le avisamos al cliente que avanzó a «'+o.fase+'».':o.avisar?' y cliente avisado.':'.'));}).catch(function(){b.disabled=false;alerta('No se pudo guardar.');});};});
+        api('proceso',o).then(function(){return cargar();}).then(function(){var ant=d.procesos.filter(function(x){return x.id===o.id;})[0];alerta('Proceso guardado'+(!o.id?' y le avisamos al cliente.':cambia?' y le avisamos al cliente que avanzó a «'+o.fase+'».':(ant&&ant.estado!==o.estado)?' y le avisamos al cliente del cambio de estado.':o.avisar?' y cliente avisado.':'.'));}).catch(function(){b.disabled=false;alerta('No se pudo guardar.');});};});
       conectarConsumo(sel);
       document.querySelectorAll('[data-flin]').forEach(function(s){s.onchange=function(){var k=s.getAttribute('data-flin'),fs=document.querySelector('[data-f="'+k+'-fase"]');fs.innerHTML=opcionesFase(s.value,'');};});
       document.querySelectorAll('[data-avz]').forEach(function(b){b.onclick=function(){var k=b.getAttribute('data-avz'),s=document.querySelector('[data-f="'+k+'-fase"]');
@@ -360,10 +360,10 @@ function formProceso(x){var k=x.id||('nuevo'+x.cliente),f=function(n){return 'da
   '<label>Entrega estimada<input type="date" '+f('entrega')+' value="'+esc(x.entrega||'')+'"></label></div>'+
   (x.id?lineaFases(x.linea,x.fase):'')+
   '<label>Nota para el cliente (la ve en su portal)<textarea '+f('nota')+'>'+esc(x.nota)+'</textarea></label>'+
-  '<label class="row" style="flex-direction:row;gap:8px;color:#1E2633"><input type="checkbox" '+f('avisar')+'> Avisarle al cliente por correo</label>'+
+  '<label class="row" style="flex-direction:row;gap:8px;color:#1E2633"><input type="checkbox" '+f('avisar')+'> Avisarle también por otros cambios (nota, próximo paso, fecha)</label>'+
   '<div class="row"><button class="btn sm" type="button" data-gpro="'+esc(k)+'">'+(x.id?'Guardar cambios':'Crear proceso')+'</button>'+(function(){if(!x.id||!x.linea)return '';var F=fasesDe(x.linea),i=-1;F.forEach(function(e,j){if(e.n===x.fase)i=j;});
     if(i>=F.length-1)return '';var sig=F[i+1];return '<button class="btn sm gold" type="button" data-avz="'+esc(k)+'" data-to="'+esc(sig.n)+'">'+(i<0?'Iniciar: ':'Avanzar a: ')+esc(sig.n)+' →</button>';})()+'</div>'+
-  '<p class="m" style="margin:0">Cada vez que cambias la fase, le llega un correo al cliente contándole el avance. Al llegar a la última fase, el cliente puede calificar el servicio.</p></div>';}
+  '<p class="m" style="margin:0">Al crear el proceso o cambiar su estado o su fase, al cliente le llega un correo automático. Al llegar a la última fase, puede calificar el servicio.</p></div>';}
 function opcionesFase(linea,sel){var F=fasesDe(linea);if(!linea)return '<option value="">—</option>';return '<option value="">Elige la fase</option>'+F.map(function(e,j){return '<option value="'+esc(e.n)+'" '+(e.n===sel?'selected':'')+'>'+(j+1)+'. '+esc(e.n)+'</option>';}).join('');}
 function consumoAdmin(d,cli){var c=d.clientes.filter(function(x){return x.id===cli;})[0];if(!c)return '';var mes=hoyISO().slice(0,7);
   var L=(d.consumo||[]).filter(function(x){return x.cliente===cli&&String(x.fecha).slice(0,7)===mes;});
