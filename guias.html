@@ -31,22 +31,44 @@ article ul,article ol{padding-left:22px}article li{margin:6px 0}
 .card{display:block;background:#fff;border:1px solid #E1E4E9;border-radius:14px;padding:24px;text-decoration:none;color:#1E2633}
 .card:hover{border-color:#D9B26A}
 @media(max-width:640px){article{padding:24px 18px}article h1{font-size:30px}}</style>
+<style>.tl-nav{display:flex;flex-wrap:wrap;align-items:center;gap:22px;font-size:15px;font-family:Inter,system-ui,sans-serif}
+.tl-nav a{color:#FFFFFF;text-decoration:none}.tl-nav a:hover{color:#D9B26A}.tl-nav a.on{color:#D9B26A;font-weight:600}
+.tl-menu{display:none;background:none;border:1px solid #5A6678;color:#FFFFFF;border-radius:6px;padding:9px 14px;font:inherit;font-size:15px;cursor:pointer}
+@media(max-width:1020px){.tl-menu{display:inline-flex}.tl-nav{display:none;width:100%;flex-direction:column;align-items:flex-start;gap:16px;padding:8px 0 4px}.tl-nav.abierto{display:flex}}
+@media(max-width:640px){.tl-sub{letter-spacing:.06em!important;font-size:10.5px!important}}</style>
 </head>
 <body>
-<header style="background:#0F1B2D;color:#fff"><div style="max-width:780px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-<a href="index.html" style="color:#fff;text-decoration:none;display:flex;flex-direction:column"><span style="font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:600">Tessarolo Legal</span><span style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#D9B26A">Matteo Tessarolo Alvira · Abogado</span></a>
-<nav style="display:flex;gap:18px;font-size:14px"><a href="guias.html" style="color:#fff">Guías</a><a href="index.html" style="color:#fff">Inicio</a></nav>
-</div></header>
+<header style="background: #0F1B2D; color: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px">
+<a href="index.html" style="display: flex; flex-direction: column; gap: 2px; color: #FFFFFF; text-decoration: none">
+<span style="font-family: Fraunces, Georgia, serif; font-size: 24px; font-weight: 600">Tessarolo Legal</span>
+<span class="tl-sub" style="font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #D9B26A">Matteo Tessarolo Alvira · Abogado</span>
+</a>
+<button class="tl-menu" type="button" aria-expanded="false">Menú</button>
+<nav class="tl-nav">
+<a href="index.html">Inicio</a><a href="servicios.html">Servicios</a><a href="respaldo-legal.html">Respaldo Legal</a><a href="psicologia.html">Psicología</a><a href="nosotros.html">Nosotros</a><a href="guias.html" class="on">Guías</a><a href="preguntas.html">Preguntas</a><a href="contacto.html">Contacto</a>
+<a href="portal.html" style="color: #D9B26A; font-weight: 600">Portal clientes</a>
+<span style="font-size: 13px; color: #C7CDD6"><strong style="color: #FFFFFF">ES</strong> | <a href="en/" lang="en" style="color: #C7CDD6">EN</a></span>
+<a href="agendar.html" style="border: 1px solid #D9B26A; color: #D9B26A; font-weight: 600; padding: 10px 16px; border-radius: 6px">Agendar consulta</a>
+</nav>
+</div>
+</header>
 <main class="wrap">
 <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:24px">
 <span style="font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#8A6420;font-weight:600">Guías</span>
 <h1 style="font-size:40px;line-height:1.15;margin:0">Guías legales prácticas</h1>
-<p style="margin:0;font-size:17px;line-height:1.6;color:#4A5464">Respuestas claras a problemas legales frecuentes, con las normas vigentes y los pasos a seguir.</p>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#4A5464">Lo esencial sobre problemas legales frecuentes, explicado en lenguaje claro, para que entienda su situación antes de tomar una decisión.</p>
 </div>
-<div style="display:flex;flex-direction:column;gap:16px"><a class="card" href="guia-reporte-negativo-centrales-de-riesgo.html"><h2 style="font-size:22px;margin:0 0 8px">Reporte negativo en centrales de riesgo: lo que debes saber</h2>
-<p style="margin:0 0 10px;color:#4A5464;line-height:1.6">Un reporte negativo no es para siempre y no siempre es legal. Lo esencial para saber si el tuyo se puede retirar.</p><span style="color:#8A6420;font-weight:600">Leer la guía →</span></a><a class="card" href="guia-que-hacer-si-no-te-pagan-una-factura.html"><h2 style="font-size:22px;margin:0 0 8px">Factura sin pagar: lo que debes saber antes de cobrar</h2>
-<p style="margin:0 0 10px;color:#4A5464;line-height:1.6">Tienes herramientas para cobrar, pero el tiempo corre en tu contra. Lo esencial antes de dar una factura por perdida.</p><span style="color:#8A6420;font-weight:600">Leer la guía →</span></a></div>
+<div style="display:flex;flex-direction:column;gap:16px"><a class="card" href="guia-reporte-negativo-centrales-de-riesgo.html"><h2 style="font-size:22px;margin:0 0 8px">Reporte negativo en centrales de riesgo: lo que debe saber</h2>
+<p style="margin:0 0 10px;color:#4A5464;line-height:1.6">Un reporte negativo no es para siempre y no siempre es legal. Lo esencial para saber si el suyo se puede retirar.</p><span style="color:#8A6420;font-weight:600">Leer la guía →</span></a><a class="card" href="guia-que-hacer-si-no-te-pagan-una-factura.html"><h2 style="font-size:22px;margin:0 0 8px">Factura sin pagar: lo que debe saber antes de cobrar</h2>
+<p style="margin:0 0 10px;color:#4A5464;line-height:1.6">Usted tiene herramientas para cobrar, pero el tiempo corre en su contra. Lo esencial antes de dar una factura por perdida.</p><span style="color:#8A6420;font-weight:600">Leer la guía →</span></a></div>
 </main>
-<footer style="text-align:center;font-size:14px;color:#4A5464;padding:0 20px 40px">© 2026 Tessarolo Legal · Matteo Tessarolo Alvira, Abogado · <a href="privacidad.html">Política de datos</a></footer>
+<footer style="background: #0A1322; color: #A9B2C0; font-size: 14px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 14px 24px; justify-content: space-between">
+<span>© 2026 Tessarolo Legal · Matteo Tessarolo Alvira, Abogado · Bogotá, Colombia</span>
+<span style="display: flex; flex-wrap: wrap; gap: 16px"><a href="contacto.html" style="color: #D9B26A">Contacto</a><a href="terminos.html" style="color: #D9B26A">Términos de la suscripción</a><a href="privacidad.html" style="color: #D9B26A">Política de tratamiento de datos personales</a></span>
+</div>
+</footer>
+<script>document.querySelector(".tl-menu").addEventListener("click",function(){var n=document.querySelector(".tl-nav");n.classList.toggle("abierto");this.setAttribute("aria-expanded",n.classList.contains("abierto"));});</script>
 </body>
 </html>

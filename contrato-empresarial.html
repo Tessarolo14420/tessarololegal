@@ -35,18 +35,18 @@ input[type=text],input[type=email],input[type=tel]{height:46px;border:1px solid 
 <header style="background:#0F1B2D;color:#fff">
 <div style="max-width:860px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
 <a href="index.html" style="color:#fff;text-decoration:none;display:flex;flex-direction:column"><span style="font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:600">Tessarolo Legal</span><span style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#D9B26A">Matteo Tessarolo Alvira · Abogado</span></a>
-<a href="index.html#respaldo" style="color:#fff;font-size:14px">← Volver a los planes</a>
+<a href="respaldo-legal.html" style="color:#fff;font-size:14px">← Volver a los planes</a>
 </div>
 </header>
 <div class="wrap">
 <div style="display:flex;flex-direction:column;gap:10px">
 <span style="font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#8A6420;font-weight:600">Suscripción Respaldo Legal</span>
 <h1 style="margin:0;font-size:38px;line-height:1.15">Contrato del plan Respaldo Empresarial</h1>
-<div class="steps"><span class="on" id="s1">1. Tus datos</span><span id="s2">2. Lee y firma</span><span id="s3">3. Paga</span></div>
+<div class="steps"><span class="on" id="s1">1. Sus datos</span><span id="s2">2. Lea y firme</span><span id="s3">3. Pague</span></div>
 </div>
 
 <div class="card" id="paso1" style="display:flex;flex-direction:column;gap:16px">
-<h2 style="margin:0;font-size:22px">1. Tus datos</h2>
+<h2 style="margin:0;font-size:22px">1. Sus datos</h2>
 <div class="grid">
 <label>Razón social de la empresa<input type="text" id="empresa" required></label>
 <label>NIT<input type="text" id="nit" required></label>
@@ -65,7 +65,7 @@ input[type=text],input[type=email],input[type=tel]{height:46px;border:1px solid 
 </div>
 
 <div class="card" style="display:flex;flex-direction:column;gap:16px">
-<h2 style="margin:0;font-size:22px">2. Lee y firma el contrato</h2>
+<h2 style="margin:0;font-size:22px">2. Lea y firme el contrato</h2>
 <div class="contrato" id="contrato"><h1>CONTRATO DE PRESTACIÓN DE SERVICIOS PROFESIONALES DE ASESORÍA JURÍDICA EMPRESARIAL</h1>
 <p><strong>Plan Respaldo Empresarial — Suscripción de asesoría jurídica Respaldo Legal</strong></p>
 <p>Entre los suscritos:</p>
@@ -126,7 +126,7 @@ Los mensajes por WhatsApp sirven para coordinar la atención, pero los avisos de
 <p>En constancia, EL CLIENTE firma electrónicamente el día <span class="f" data-k="fecha">[fecha]</span>. EL ABOGADO firmará la copia que enviará a EL CLIENTE.</p></div>
 <label class="opt"><input type="checkbox" id="acepto"><span>He leído el contrato y la <a href="terminos.html" target="_blank">página de términos</a>, y acepto sus condiciones. Autorizo el tratamiento de mis datos según la <a href="privacidad.html" target="_blank">política de datos</a>.</span></label>
 <div style="display:flex;flex-direction:column;gap:8px">
-<span style="font-size:14px;color:#4A5464">Firma aquí con el dedo o el mouse</span>
+<span style="font-size:14px;color:#4A5464">Firme aquí con el dedo o el mouse</span>
 <canvas class="sig" id="firma"></canvas>
 <button type="button" id="borrar" style="align-self:flex-start;background:none;border:0;color:#4A5464;text-decoration:underline;cursor:pointer;font-size:14px;padding:0">Borrar firma</button>
 </div>
@@ -135,14 +135,14 @@ Los mensajes por WhatsApp sirven para coordinar la atención, pero los avisos de
 </div>
 
 <div class="pago" id="paso3" style="display:none">
-<h2 style="margin:0;font-size:24px;color:#fff">3. ¡Contrato firmado! Ahora haz tu pago</h2>
-<p style="margin:0;color:#D5DAE2;line-height:1.6">Ya se descargó una copia en PDF de tu contrato firmado. Paga por transferencia inmediata <strong>Bre-B</strong> desde la app de tu banco o billetera:</p>
+<h2 style="margin:0;font-size:24px;color:#fff">3. ¡Contrato firmado! Ahora haga su pago</h2>
+<p style="margin:0;color:#D5DAE2;line-height:1.6">Ya se descargó una copia en PDF de su contrato firmado. Pague por transferencia inmediata <strong>Bre-B</strong> desde la app de su banco o billetera:</p>
 <span style="font-size:14px;color:#C7CDD6">Llave Bre-B</span>
 <span class="llave">@ARQTESSAROLOMATTEO</span>
 <span style="color:#D5DAE2">A nombre de Matteo Tessarolo Alvira · Valor a pagar: <strong style="color:#fff" id="valor"></strong></span>
 <div style="border-top:1px solid #2A3A52;padding-top:14px;display:flex;flex-direction:column;gap:10px">
-<span style="color:#fff;font-weight:600">Después de pagar, sube aquí tu comprobante</span>
-<span style="color:#C7CDD6;font-size:14px">Una captura o PDF de la transferencia (máximo 8 MB). Activamos tu plan apenas verifiquemos el pago: te enviamos la copia firmada por el abogado y un correo para entrar a tu portal de cliente.</span>
+<span style="color:#fff;font-weight:600">Después de pagar, suba aquí su comprobante</span>
+<span style="color:#C7CDD6;font-size:14px">Una captura o PDF de la transferencia (máximo 8 MB). Activamos su plan apenas verifiquemos el pago: le enviamos la copia firmada por el abogado y un correo para entrar a su portal de cliente.</span>
 <input type="file" id="comp" accept="image/*,application/pdf" style="color:#fff;font-size:15px">
 <input type="text" id="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
 <div style="display:flex;flex-wrap:wrap;gap:12px">
@@ -150,7 +150,7 @@ Los mensajes por WhatsApp sirven para coordinar la atención, pero los avisos de
 <button class="btn" type="button" id="redescargar" style="background:transparent;color:#fff;border:1px solid #5A6678">Descargar de nuevo el PDF</button>
 </div>
 <span id="estado" style="color:#D9B26A;min-height:20px;font-size:15px"></span>
-<span style="color:#C7CDD6;font-size:14px">¿Problemas para subirlo? <a id="wa" href="#" target="_blank" rel="noopener" style="color:#D9B26A">Envíalo por WhatsApp</a>.</span>
+<span style="color:#C7CDD6;font-size:14px">¿Problemas para subirlo? <a id="wa" href="#" target="_blank" rel="noopener" style="color:#D9B26A">Envíelo por WhatsApp</a>.</span>
 </div>
 </div>
 </div>
@@ -216,20 +216,20 @@ function descargar(){var a=document.createElement('a');a.href=URL.createObjectUR
 document.getElementById('redescargar').addEventListener('click',function(){if(pdfBlob)descargar();});
 document.getElementById('subir').addEventListener('click',function(){
   var est=document.getElementById('estado'),f=document.getElementById('comp').files[0],b=this;
-  if(!f){est.textContent='Elige primero la captura o el PDF del comprobante.';return;}
-  if(f.size>8*1024*1024){est.textContent='El archivo pesa más de 8 MB. Sube una captura más liviana.';return;}
+  if(!f){est.textContent='Elija primero la captura o el PDF del comprobante.';return;}
+  if(f.size>8*1024*1024){est.textContent='El archivo pesa más de 8 MB. Suba una captura más liviana.';return;}
   b.disabled=true;est.textContent='Enviando…';
   (enviado||enviarFirmado()).catch(function(){return enviarFirmado();}).then(function(){return leer(f);}).then(function(b64){return post({accion:'comprobante',archivo:b64,tipo:f.type});})
-   .then(function(){est.textContent='¡Listo! Recibimos tu contrato y tu comprobante. Te escribiremos apenas verifiquemos el pago.';b.textContent='Comprobante enviado';})
-   .catch(function(){b.disabled=false;est.textContent='No pudimos enviarlo. Inténtalo de nuevo o envíalo por WhatsApp.';});
+   .then(function(){est.textContent='¡Listo! Recibimos su contrato y su comprobante. Le escribiremos apenas verifiquemos el pago.';b.textContent='Comprobante enviado';})
+   .catch(function(){b.disabled=false;est.textContent='No pudimos enviarlo. Inténtelo de nuevo o envíelo por WhatsApp.';});
 });
 document.getElementById('firmar').addEventListener('click',function(){
   var err=document.getElementById('err');err.textContent='';
   var falta=FIELDS.filter(function(k){return !val(k);});
-  if(falta.length){err.textContent='Completa todos tus datos en el paso 1.';document.getElementById(falta[0]).focus();return;}
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('correo'))){err.textContent='Revisa tu correo electrónico.';return;}
-  if(!document.getElementById('acepto').checked){err.textContent='Debes aceptar el contrato para continuar.';return;}
-  if(!hay){err.textContent='Firma en el recuadro para continuar.';return;}
+  if(falta.length){err.textContent='Complete todos sus datos en el paso 1.';document.getElementById(falta[0]).focus();return;}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('correo'))){err.textContent='Revise su correo electrónico.';return;}
+  if(!document.getElementById('acepto').checked){err.textContent='Debe aceptar el contrato para continuar.';return;}
+  if(!hay){err.textContent='Firme en el recuadro para continuar.';return;}
   pintar();generarPDF();enviarFirmado();
   document.getElementById('valor').textContent=fmt(total());
   var msg='Hola, firmé el contrato del plan '+PLAN+' ('+modalidad().toLowerCase()+'). '+(val('empresa')?'Empresa: '+val('empresa')+'. ':'')+'Nombre: '+val('nombre')+'. Te envío el comprobante de pago por '+fmt(total())+' y el PDF del contrato.';

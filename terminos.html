@@ -24,17 +24,28 @@ a{color:#0F1B2D}a:hover{color:#8A6420}
 h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600}
 </style>
 <style>html{scroll-behavior:smooth}*{box-sizing:border-box}img{max-width:100%}@media(max-width:640px){h1{font-size:40px!important}h2{font-size:32px!important}}</style>
+<style>.tl-nav{display:flex;flex-wrap:wrap;align-items:center;gap:22px;font-size:15px;font-family:Inter,system-ui,sans-serif}
+.tl-nav a{color:#FFFFFF;text-decoration:none}.tl-nav a:hover{color:#D9B26A}.tl-nav a.on{color:#D9B26A;font-weight:600}
+.tl-menu{display:none;background:none;border:1px solid #5A6678;color:#FFFFFF;border-radius:6px;padding:9px 14px;font:inherit;font-size:15px;cursor:pointer}
+@media(max-width:1020px){.tl-menu{display:inline-flex}.tl-nav{display:none;width:100%;flex-direction:column;align-items:flex-start;gap:16px;padding:8px 0 4px}.tl-nav.abierto{display:flex}}
+@media(max-width:640px){.tl-sub{letter-spacing:.06em!important;font-size:10.5px!important}}</style>
 </head>
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1E2633; background: #F4F5F7; min-width: 0">
 
 <header style="background: #0F1B2D; color: #FFFFFF">
-<div style="max-width: 1200px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px">
 <a href="index.html" style="display: flex; flex-direction: column; gap: 2px; color: #FFFFFF; text-decoration: none">
 <span style="font-family: Fraunces, Georgia, serif; font-size: 24px; font-weight: 600">Tessarolo Legal</span>
-<span style="font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #D9B26A">Matteo Tessarolo Alvira · Abogado</span>
+<span class="tl-sub" style="font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #D9B26A">Matteo Tessarolo Alvira · Abogado</span>
 </a>
-<a href="index.html" style="color: #FFFFFF; font-size: 15px">← Volver al inicio</a>
+<button class="tl-menu" type="button" aria-expanded="false">Menú</button>
+<nav class="tl-nav">
+<a href="index.html">Inicio</a><a href="servicios.html">Servicios</a><a href="respaldo-legal.html">Respaldo Legal</a><a href="psicologia.html">Psicología</a><a href="nosotros.html">Nosotros</a><a href="guias.html">Guías</a><a href="preguntas.html">Preguntas</a><a href="contacto.html">Contacto</a>
+<a href="portal.html" style="color: #D9B26A; font-weight: 600">Portal clientes</a>
+<span style="font-size: 13px; color: #C7CDD6"><strong style="color: #FFFFFF">ES</strong> | <a href="en/" lang="en" style="color: #C7CDD6">EN</a></span>
+<a href="agendar.html" style="border: 1px solid #D9B26A; color: #D9B26A; font-weight: 600; padding: 10px 16px; border-radius: 6px">Agendar consulta</a>
+</nav>
 </div>
 </header>
 
@@ -53,7 +64,7 @@ h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600}
 
 <div style="display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0; font-size: 26px; color: #0F1B2D">2. Cómo contratar</h2>
-<div style="display: flex; flex-direction: column; gap: 6px"><span>a) Elige tu plan en la página y presiona «Suscribirme».</span><span>b) Diligencia tus datos, lee el contrato y fírmalo en línea. Se descarga una copia en PDF.</span><span>c) Paga por Bre-B a la llave @ARQTESSAROLOMATTEO y sube el comprobante en la misma página.</span><span>d) Cuando verifiquemos el pago, tu plan queda activo, te enviamos la copia firmada por el abogado y te llega un correo para entrar a tu portal de cliente. El plan Corporativo se contrata por cotización.</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span>a) Elija su plan en la página y presione «Suscribirme».</span><span>b) Diligencie sus datos, lea el contrato y fírmelo en línea. Se descarga una copia en PDF.</span><span>c) Pague por Bre-B a la llave @ARQTESSAROLOMATTEO y suba el comprobante en la misma página.</span><span>d) Cuando verifiquemos el pago, su plan queda activo, le enviamos la copia firmada por el abogado y le llega un correo para entrar a su portal de cliente. El plan Corporativo se contrata por cotización.</span></div>
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 10px">
@@ -63,7 +74,7 @@ h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600}
 
 <div style="display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0; font-size: 26px; color: #0F1B2D">4. Renovación y cancelación</h2>
-<p style="margin: 0">La suscripción se renueva automáticamente cada mes (o cada año, en la modalidad anual). Puedes cancelarla cuando quieras avisando por correo a matteo@tessarololegal.com al menos cinco días calendario antes del siguiente período. Los períodos ya pagados no son reembolsables, salvo incumplimiento de nuestra parte.</p>
+<p style="margin: 0">La suscripción se renueva automáticamente cada mes (o cada año, en la modalidad anual). Puede cancelarla cuando quiera avisando por correo a matteo@tessarololegal.com al menos cinco días calendario antes del siguiente período. Los períodos ya pagados no son reembolsables, salvo incumplimiento de nuestra parte.</p>
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 10px">
@@ -73,12 +84,12 @@ h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600}
 
 <div style="display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0; font-size: 26px; color: #0F1B2D">6. Horas, entregables y preguntas</h2>
-<p style="margin: 0">Las horas, los entregables y las preguntas de cada plan son mensuales y no se acumulan de un mes a otro. Un entregable es un documento terminado, como un contrato, un concepto, un acta o un derecho de petición. En los planes de empresa, los entregables se hacen dentro de las horas del plan. Las preguntas se radican en el portal de cliente: 3 al mes en Respaldo Personal, 10 en Respaldo Empresarial y sin límite en Respaldo Corporativo. Si necesitas más tiempo, la hora adicional para suscriptores cuesta $200.000 y solo se cobra si la apruebas antes.</p>
+<p style="margin: 0">Las horas, los entregables y las preguntas de cada plan son mensuales y no se acumulan de un mes a otro. Un entregable es un documento terminado, como un contrato, un concepto, un acta o un derecho de petición. En los planes de empresa, los entregables se hacen dentro de las horas del plan. Las preguntas se radican en el portal de cliente: 3 al mes en Respaldo Personal, 10 en Respaldo Empresarial y sin límite en Respaldo Corporativo. Si necesita más tiempo, la hora adicional para suscriptores cuesta $200.000 y solo se cobra si la aprueba antes.</p>
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0; font-size: 26px; color: #0F1B2D">7. Qué no incluyen los planes</h2>
-<p style="margin: 0">Los planes no incluyen la representación en procesos judiciales, administrativos, policivos o arbitrales, ni la presentación de demandas, denuncias, tutelas o recursos. Estos servicios se cotizan aparte, con el descuento de tu plan: 10% en Respaldo Personal, 15% en Respaldo Empresarial y 20% en Respaldo Corporativo. Tampoco incluyen gastos de terceros como notarías, registros, cámaras de comercio o centros de conciliación.</p>
+<p style="margin: 0">Los planes no incluyen la representación en procesos judiciales, administrativos, policivos o arbitrales, ni la presentación de demandas, denuncias, tutelas o recursos. Estos servicios se cotizan aparte, con el descuento de su plan: 10% en Respaldo Personal, 15% en Respaldo Empresarial y 20% en Respaldo Corporativo. Tampoco incluyen gastos de terceros como notarías, registros, cámaras de comercio o centros de conciliación.</p>
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 10px">
@@ -93,21 +104,21 @@ h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600}
 
 <div style="display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0; font-size: 26px; color: #0F1B2D">10. Consulta inicial</h2>
-<p style="margin: 0">La consulta inicial de 30 minutos cuesta $150.000. Si después contratas un plan o un servicio, ese valor se te descuenta.</p>
+<p style="margin: 0">La consulta inicial de 30 minutos cuesta $150.000. Si después contrata un plan o un servicio, ese valor se le descuenta.</p>
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0; font-size: 26px; color: #0F1B2D">11. Alcance de la asesoría</h2>
-<p style="margin: 0">Nuestro compromiso es prestar la asesoría con diligencia y ética profesional, pero ningún abogado puede garantizar el resultado de un trámite, una negociación o un proceso. Toda la información de tu caso está protegida por el secreto profesional y por nuestra <a href="privacidad.html">política de tratamiento de datos personales</a>.</p>
+<p style="margin: 0">Nuestro compromiso es prestar la asesoría con diligencia y ética profesional, pero ningún abogado puede garantizar el resultado de un trámite, una negociación o un proceso. Toda la información de su caso está protegida por el secreto profesional y por nuestra <a href="privacidad.html">política de tratamiento de datos personales</a>.</p>
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0; font-size: 26px; color: #0F1B2D">12. Vigencia</h2>
-<p style="margin: 0">Estos términos rigen desde el 9 de diciembre de 2026. Si los cambiamos, te avisaremos antes de que el cambio aplique a tu suscripción.</p>
+<p style="margin: 0">Estos términos rigen desde el 9 de diciembre de 2026. Si los cambiamos, le avisaremos antes de que el cambio aplique a su suscripción.</p>
 </div>
 
 <div style="background: #0F1B2D; color: #FFFFFF; border-radius: 12px; padding: 24px 28px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
-<span style="font-size: 16px; color: #D5DAE2; flex: 1 1 380px">¿Tienes dudas sobre los planes? Escríbenos y te las resolvemos.</span>
+<span style="font-size: 16px; color: #D5DAE2; flex: 1 1 380px">¿Tiene dudas sobre los planes? Escríbanos y se las resolvemos.</span>
 <a href="https://wa.me/573213074232?text=Hola%2C%20tengo%20una%20pregunta%20sobre%20los%20planes%20Respaldo%20Legal" style="background: #D9B26A; color: #0F1B2D; text-decoration: none; font-weight: 600; padding: 12px 20px; border-radius: 6px">Escribir por WhatsApp</a>
 </div>
 
@@ -122,5 +133,6 @@ h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600}
 
 </div>
 
+<script>document.querySelector(".tl-menu").addEventListener("click",function(){var n=document.querySelector(".tl-nav");n.classList.toggle("abierto");this.setAttribute("aria-expanded",n.classList.contains("abierto"));});</script>
 </body>
 </html>

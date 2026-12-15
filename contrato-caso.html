@@ -33,13 +33,13 @@ input[type=text],input[type=email],input[type=tel]{height:46px;border:1px solid 
 <a href="index.html" style="color:#fff;text-decoration:none;display:flex;flex-direction:column"><span style="font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:600">Tessarolo Legal</span><span style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#D9B26A">Abogado</span></a>
 </div></header>
 <div class="wrap">
-<div id="cargando" class="card">Cargando tu cotización…</div>
+<div id="cargando" class="card">Cargando su cotización…</div>
 <div id="nohay" class="card" style="display:none"></div>
 <div id="todo" style="display:none;flex-direction:column;gap:28px">
 <div style="display:flex;flex-direction:column;gap:10px">
-<span style="font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#8A6420;font-weight:600">Cotización de tu caso</span>
+<span style="font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#8A6420;font-weight:600">Cotización de su caso</span>
 <h1 style="margin:0;font-size:34px;line-height:1.15" id="titulo"></h1>
-<div class="steps"><span class="on" id="s1">1. Revisa y completa tus datos</span><span id="s2">2. Firma</span><span id="s3">3. Paga el anticipo</span></div>
+<div class="steps"><span class="on" id="s1">1. Revise y complete sus datos</span><span id="s2">2. Firma</span><span id="s3">3. Pague el anticipo</span></div>
 </div>
 <div class="card" style="display:flex;flex-direction:column;gap:16px">
 <h2 style="margin:0;font-size:22px">Lo que acordamos</h2>
@@ -48,7 +48,7 @@ input[type=text],input[type=email],input[type=tel]{height:46px;border:1px solid 
 <span style="font-size:14px;color:#4A5464" id="r-vig"></span>
 </div>
 <div class="card" style="display:flex;flex-direction:column;gap:16px">
-<h2 style="margin:0;font-size:22px">1. Tus datos</h2>
+<h2 style="margin:0;font-size:22px">1. Sus datos</h2>
 <div class="grid"><div id="emp" style="display:contents">
 <label>Razón social de la empresa<input type="text" id="empresa"></label><label>NIT<input type="text" id="nit"></label></div>
 <label id="l-nombre">Nombre completo<input type="text" id="nombre"></label>
@@ -59,7 +59,7 @@ input[type=text],input[type=email],input[type=tel]{height:46px;border:1px solid 
 <label>Dirección para notificaciones<input type="text" id="direccion"></label></div>
 </div>
 <div class="card" style="display:flex;flex-direction:column;gap:16px">
-<h2 style="margin:0;font-size:22px">2. Lee y firma el contrato</h2>
+<h2 style="margin:0;font-size:22px">2. Lea y firme el contrato</h2>
 <div class="contrato" id="contrato"><h1>CONTRATO DE PRESTACIÓN DE SERVICIOS PROFESIONALES JURÍDICOS POR CASO</h1>
 <p>Entre los suscritos:</p>
 <p><strong>MATTEO TESSAROLO ALVIRA</strong>, mayor de edad, domiciliado en Bogotá D.C., abogado en ejercicio con tarjeta profesional vigente expedida por el Consejo Superior de la Judicatura, cuyos datos de identificación constan en la copia firmada que EL ABOGADO entrega a EL CLIENTE, quien actúa en nombre propio y bajo la marca <strong>Tessarolo Legal</strong>, y que en adelante se denominará <strong>EL ABOGADO</strong>; y</p>
@@ -116,26 +116,26 @@ Los mensajes por WhatsApp sirven para coordinar la atención, pero los avisos de
 <p><strong>Incluye:</strong> <span class="f" data-k="alcance">[alcance]</span></p>
 <p><strong>No incluye:</strong> <span class="f" data-k="noincluye">[noincluye]</span></p></div>
 <label class="opt"><input type="checkbox" id="acepto"><span>Acepto la cotización y el contrato, y la <a href="terminos.html" target="_blank">página de términos</a>. Autorizo el tratamiento de mis datos según la <a href="privacidad.html" target="_blank">política de privacidad</a>.</span></label>
-<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:14px;color:#4A5464">Firma aquí con el dedo o el mouse</span>
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:14px;color:#4A5464">Firme aquí con el dedo o el mouse</span>
 <canvas class="sig" id="firma"></canvas>
 <button type="button" id="borrar" style="align-self:flex-start;background:none;border:0;color:#4A5464;text-decoration:underline;cursor:pointer;font-size:14px;padding:0">Borrar firma</button></div>
 <div class="err" id="err"></div>
 <button class="btn dark" id="firmar" type="button">Aceptar y firmar</button>
 </div>
 <div class="pago" id="paso3" style="display:none">
-<h2 style="margin:0;font-size:24px;color:#fff">3. ¡Contrato firmado! Ahora paga el anticipo</h2>
-<p style="margin:0;color:#D5DAE2;line-height:1.6">Ya se descargó una copia en PDF de tu contrato firmado. Paga por transferencia inmediata <strong>Bre-B</strong> desde la app de tu banco o billetera:</p>
+<h2 style="margin:0;font-size:24px;color:#fff">3. ¡Contrato firmado! Ahora pague el anticipo</h2>
+<p style="margin:0;color:#D5DAE2;line-height:1.6">Ya se descargó una copia en PDF de su contrato firmado. Pague por transferencia inmediata <strong>Bre-B</strong> desde la app de su banco o billetera:</p>
 <span style="font-size:14px;color:#C7CDD6">Llave Bre-B</span><span class="llave">@ARQTESSAROLOMATTEO</span>
 <span style="color:#D5DAE2">A nombre de Matteo Tessarolo Alvira · Valor del anticipo: <strong style="color:#fff" id="valor"></strong></span>
 <div style="border-top:1px solid #2A3A52;padding-top:14px;display:flex;flex-direction:column;gap:10px">
-<span style="color:#fff;font-weight:600">Después de pagar, sube aquí tu comprobante</span>
-<span style="color:#C7CDD6;font-size:14px">Una captura o PDF de la transferencia (máximo 8 MB). Apenas verifiquemos el pago te llega el acceso a tu portal de cliente, donde podrás seguir tu caso paso a paso.</span>
+<span style="color:#fff;font-weight:600">Después de pagar, suba aquí su comprobante</span>
+<span style="color:#C7CDD6;font-size:14px">Una captura o PDF de la transferencia (máximo 8 MB). Apenas verifiquemos el pago le llega el acceso a su portal de cliente, donde podrá seguir su caso paso a paso.</span>
 <input type="file" id="comp" accept="image/*,application/pdf" style="color:#fff;font-size:15px">
 <input type="text" id="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
 <div style="display:flex;flex-wrap:wrap;gap:12px"><button class="btn" type="button" id="subir">Enviar comprobante</button>
 <button class="btn" type="button" id="redescargar" style="background:transparent;color:#fff;border:1px solid #5A6678">Descargar de nuevo el PDF</button></div>
 <span id="estado" style="color:#D9B26A;min-height:20px;font-size:15px"></span>
-<span style="color:#C7CDD6;font-size:14px">¿Problemas para subirlo? Escríbenos a <a href="mailto:matteo@tessarololegal.com" style="color:#D9B26A">matteo@tessarololegal.com</a>.</span>
+<span style="color:#C7CDD6;font-size:14px">¿Problemas para subirlo? Escríbanos a <a href="mailto:matteo@tessarololegal.com" style="color:#D9B26A">matteo@tessarololegal.com</a>.</span>
 </div></div>
 </div></div>
 <script src="jspdf.umd.min.js"></script>
@@ -170,9 +170,9 @@ post({accion:'verCotizacion',c:CID,k:KEY}).then(function(j){K=j.cotizacion;
   if(K.tipo!=='Empresa')$('emp').style.display='none';else{$('l-nombre').firstChild.textContent='Nombre del representante legal';$('l-doc').firstChild.textContent='Cédula del representante legal';}
   $('cargando').style.display='none';$('todo').style.display='flex';pintar();size();
 }).catch(function(e){$('cargando').style.display='none';var n=$('nohay');n.style.display='block';
-  n.innerHTML=e.message==='aceptada'?'<h2 style="margin:0 0 8px">Esta cotización ya fue aceptada</h2><p style="margin:0">Si ya pagaste el anticipo, te llegará el acceso a tu portal apenas lo verifiquemos. Puedes entrar en <a href="portal.html">tessarololegal.com/portal.html</a>.</p>'
-  :e.message==='vencida'?'<h2 style="margin:0 0 8px">Esta cotización ya no está vigente</h2><p style="margin:0">Escríbenos a <a href="mailto:matteo@tessarololegal.com">matteo@tessarololegal.com</a> y te la actualizamos.</p>'
-  :'<h2 style="margin:0 0 8px">No encontramos esta cotización</h2><p style="margin:0">Revisa que el enlace esté completo o escríbenos a <a href="mailto:matteo@tessarololegal.com">matteo@tessarololegal.com</a>.</p>';});
+  n.innerHTML=e.message==='aceptada'?'<h2 style="margin:0 0 8px">Esta cotización ya fue aceptada</h2><p style="margin:0">Si ya pagó el anticipo, le llegará el acceso a su portal apenas lo verifiquemos. Puede entrar en <a href="portal.html">tessarololegal.com/portal.html</a>.</p>'
+  :e.message==='vencida'?'<h2 style="margin:0 0 8px">Esta cotización ya no está vigente</h2><p style="margin:0">Escríbanos a <a href="mailto:matteo@tessarololegal.com">matteo@tessarololegal.com</a> y se la actualizamos.</p>'
+  :'<h2 style="margin:0 0 8px">No encontramos esta cotización</h2><p style="margin:0">Revise que el enlace esté completo o escríbanos a <a href="mailto:matteo@tessarololegal.com">matteo@tessarololegal.com</a>.</p>';});
 document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',pintar);});
 var c=$('firma'),ctx=c.getContext('2d'),dib=false,hay=false;
 function size(){var r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;if(!r.width)return;c.width=r.width*d;c.height=r.height*d;ctx.scale(d,d);ctx.lineWidth=2.4;ctx.lineCap='round';ctx.strokeStyle='#0F1B2D';hay=false;}
@@ -198,18 +198,18 @@ function generarPDF(){var jsPDF=window.jspdf.jsPDF,doc=new jsPDF({unit:'pt',form
 function descargar(){var a=document.createElement('a');a.href=URL.createObjectURL(pdfBlob);a.download=pdfName;document.body.appendChild(a);a.click();a.remove();}
 $('redescargar').addEventListener('click',function(){if(pdfBlob)descargar();});
 $('subir').addEventListener('click',function(){var est=$('estado'),f=$('comp').files[0],b=this;
-  if(!f){est.textContent='Elige primero la captura o el PDF del comprobante.';return;}
-  if(f.size>8*1024*1024){est.textContent='El archivo pesa más de 8 MB. Sube una captura más liviana.';return;}
+  if(!f){est.textContent='Elija primero la captura o el PDF del comprobante.';return;}
+  if(f.size>8*1024*1024){est.textContent='El archivo pesa más de 8 MB. Suba una captura más liviana.';return;}
   b.disabled=true;est.textContent='Enviando…';
   (enviado||enviarFirmado()).catch(function(){return enviarFirmado();}).then(function(){return leer(f);}).then(function(b64){return post({accion:'comprobante',id:ID,archivo:b64,tipo:f.type});})
-   .then(function(){est.textContent='¡Listo! Recibimos tu contrato y tu comprobante. Te escribimos apenas verifiquemos el pago.';b.textContent='Comprobante enviado';})
-   .catch(function(){b.disabled=false;est.textContent='No pudimos enviarlo. Inténtalo de nuevo o escríbenos a matteo@tessarololegal.com.';});});
+   .then(function(){est.textContent='¡Listo! Recibimos su contrato y su comprobante. Le escribimos apenas verifiquemos el pago.';b.textContent='Comprobante enviado';})
+   .catch(function(){b.disabled=false;est.textContent='No pudimos enviarlo. Inténtelo de nuevo o escríbanos a matteo@tessarololegal.com.';});});
 $('firmar').addEventListener('click',function(){var err=$('err');err.textContent='';
   var falta=campos().filter(function(k){return !val(k);});
-  if(falta.length){err.textContent='Completa todos tus datos en el paso 1.';$(falta[0]).focus();return;}
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('correo'))){err.textContent='Revisa tu correo electrónico.';return;}
-  if(!$('acepto').checked){err.textContent='Debes aceptar la cotización y el contrato para continuar.';return;}
-  if(!hay){err.textContent='Firma en el recuadro para continuar.';return;}
+  if(falta.length){err.textContent='Complete todos sus datos en el paso 1.';$(falta[0]).focus();return;}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('correo'))){err.textContent='Revise su correo electrónico.';return;}
+  if(!$('acepto').checked){err.textContent='Debe aceptar la cotización y el contrato para continuar.';return;}
+  if(!hay){err.textContent='Firme en el recuadro para continuar.';return;}
   pintar();generarPDF();enviarFirmado();$('valor').textContent=fmt(K.anticipo);
   $('paso3').style.display='flex';$('s2').classList.add('on');$('s3').classList.add('on');$('paso3').scrollIntoView({behavior:'smooth'});});
 })();

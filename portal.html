@@ -53,19 +53,19 @@ input[type=text],input[type=email],input[type=date],select{height:46px}textarea{
 
 <main class="wrap">
 <section id="login" class="card" style="max-width:460px;margin:24px auto;width:100%">
-<h1 style="font-size:30px">Entra a tu portal</h1>
-<p class="m" style="margin:0">Escribe el correo con el que firmaste tu contrato. Te enviaremos un código de 6 dígitos para entrar.</p>
+<h1 style="font-size:30px">Entre a su portal</h1>
+<p class="m" style="margin:0">Escriba el correo con el que firmó su contrato. Le enviaremos un código de 6 dígitos para entrar.</p>
 <div id="l1" style="display:flex;flex-direction:column;gap:12px">
 <label>Correo electrónico<input type="email" id="correo" autocomplete="email"></label>
 <button class="btn" id="pedir" type="button">Enviarme el código</button>
 </div>
 <div id="l2" class="hidden" style="display:flex;flex-direction:column;gap:12px">
-<label>Código que te llegó al correo<input type="text" id="codigo" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label>
+<label>Código que le llegó al correo<input type="text" id="codigo" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label>
 <button class="btn" id="entrar" type="button">Entrar</button>
 <button class="btn line" id="otro" type="button">Usar otro correo</button>
 </div>
 <div class="err" id="lerr"></div>
-<p class="m" style="margin:0">¿Todavía no eres cliente? <a href="index.html#respaldo">Conoce los planes Respaldo Legal</a>.</p>
+<p class="m" style="margin:0">¿Todavía no es cliente? <a href="index.html#respaldo">Conozca los planes Respaldo Legal</a>.</p>
 </section>
 
 <section id="app" class="hidden" style="display:flex;flex-direction:column;gap:20px"></section>
@@ -84,7 +84,7 @@ function fecha(s){if(!s)return '';var p=String(s).slice(0,10).split('-');if(p.le
 function pill(t){return '<span class="pill '+esc(String(t).split(' ')[0])+'">'+esc(t)+'</span>';}
 function api(accion,extra){var o=extra||{};o.accion=accion;if(S.token)o.token=S.token;
   return fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),redirect:'follow'})
-  .then(function(r){return r.json();}).then(function(j){if(!j.ok){if(j.error==='sesion'){fuera('Tu sesión terminó. Vuelve a entrar.');}var e=new Error(j.error||'error');e.code=j.error;throw e;}return j;});}
+  .then(function(r){return r.json();}).then(function(j){if(!j.ok){if(j.error==='sesion'){fuera('Su sesión terminó. Vuelva a entrar.');}var e=new Error(j.error||'error');e.code=j.error;throw e;}return j;});}
 function leer(f){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(String(r.result).split(',')[1]);};r.onerror=no;r.readAsDataURL(f);});}
 function bajar(id,btn){btn.disabled=true;api('descargar',{id:id}).then(function(j){var b=atob(j.b64),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([u],{type:j.tipo}));a.download=j.nombre;document.body.appendChild(a);a.click();a.remove();}).catch(function(){alerta('No pudimos descargar el documento.');}).then(function(){btn.disabled=false;});}
@@ -95,10 +95,10 @@ function fuera(msg){S.token='';S.rol='';S.datos=null;try{sessionStorage.removeIt
   $('app').classList.add('hidden');$('login').classList.remove('hidden');$('salir').classList.add('hidden');$('quien').textContent='';
   $('l1').classList.remove('hidden');$('l2').classList.add('hidden');$('lerr').textContent=msg||'';}
 $('pedir').onclick=function(){var c=$('correo').value.trim(),b=this;$('lerr').textContent='';
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c)){$('lerr').textContent='Escribe un correo válido.';return;}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c)){$('lerr').textContent='Escriba un correo válido.';return;}
   b.disabled=true;api('codigo',{correo:c}).then(function(){$('l1').classList.add('hidden');$('l2').classList.remove('hidden');
-    $('lerr').className='ok';$('lerr').textContent='Si ese correo tiene un plan activo, te llegó un código. Revisa también la carpeta de spam.';$('codigo').focus();})
-  .catch(function(e){$('lerr').className='err';$('lerr').textContent=e.code==='espera'?'Pediste muchos códigos. Espera una hora e inténtalo de nuevo.':'No pudimos enviar el código. Inténtalo de nuevo.';})
+    $('lerr').className='ok';$('lerr').textContent='Si ese correo tiene un plan activo, le llegó un código. Revise también la carpeta de spam.';$('codigo').focus();})
+  .catch(function(e){$('lerr').className='err';$('lerr').textContent=e.code==='espera'?'Pidió muchos códigos. Espere una hora e inténtelo de nuevo.':'No pudimos enviar el código. Inténtelo de nuevo.';})
   .then(function(){b.disabled=false;});};
 $('entrar').onclick=function(){var b=this;$('lerr').className='err';$('lerr').textContent='';b.disabled=true;
   api('entrar',{correo:$('correo').value.trim(),codigo:$('codigo').value.trim()}).then(function(j){S.token=j.token;S.rol=j.rol;guardar();cargar();})
@@ -110,7 +110,7 @@ $('salir').onclick=function(){api('salir').catch(function(){});fuera('Cerraste s
 
 function cargar(){$('login').classList.add('hidden');$('app').classList.remove('hidden');$('salir').classList.remove('hidden');
   $('app').innerHTML='<p class="m">Cargando…</p>';
-  return api('datos').then(function(j){S.datos=j.datos;if(!S.tab)S.tab=S.datos.rol==='admin'?'panel':'procesos';pintar();}).catch(function(e){if(e.code!=='sesion')$('app').innerHTML='<p class="err">No pudimos cargar tu información. Recarga la página.</p>';});}
+  return api('datos').then(function(j){S.datos=j.datos;if(!S.tab)S.tab=S.datos.rol==='admin'?'panel':'procesos';pintar();}).catch(function(e){if(e.code!=='sesion')$('app').innerHTML='<p class="err">No pudimos cargar su información. Recargue la página.</p>';});}
 
 function pintar(){var d=S.datos;if(d.rol==='admin')pintarAdmin(d);else pintarCliente(d);}
 
@@ -136,16 +136,16 @@ function pintarCliente(d){
   if(S.tab==='procesos'){p.innerHTML=tarjetaConsumo(d.consumo)+(d.procesos.length?'<div class="list">'+d.procesos.map(function(x){var fin=esFinal(x);return '<div class="item"><div class="row" style="justify-content:space-between"><h3 style="font-size:20px">'+esc(x.titulo)+'</h3>'+pill(x.estado)+'</div>'+lineaFases(x.linea,x.fase)+
       (x.entrega&&!fin?'<div><span class="m">Entrega estimada:</span> <b>'+fecha(x.entrega)+'</b></div>':'')+
       (x.etapa?'<div><span class="m">Etapa:</span> '+esc(x.etapa)+'</div>':'')+(x.proxima?'<div><span class="m">Próximo paso:</span> '+esc(x.proxima)+(x.fecha?' · '+fecha(x.fecha):'')+'</div>':'')+
-      (x.nota?'<div class="q">'+esc(x.nota)+'</div>':'')+'<div class="m">Actualizado: '+fecha(x.actualizado)+'</div>'+(fin?bloqueEncuesta(x):'')+'</div>';}).join('')+'</div>':'<div class="card"><p class="m" style="margin:0">Aún no hay procesos registrados. Te avisaremos por correo cuando haya novedades.</p></div>');
+      (x.nota?'<div class="q">'+esc(x.nota)+'</div>':'')+'<div class="m">Actualizado: '+fecha(x.actualizado)+'</div>'+(fin?bloqueEncuesta(x):'')+'</div>';}).join('')+'</div>':'<div class="card"><p class="m" style="margin:0">Aún no hay procesos registrados. Le avisaremos por correo cuando haya novedades.</p></div>');
     conectarEncuestas();}
   if(S.tab==='preguntas'){var lleno=d.limite&&d.usadas>=d.limite;
-    p.innerHTML='<div class="card"><h2 style="font-size:22px">Radicar una pregunta</h2><p class="m" style="margin:0">Escríbela con el mayor detalle posible. Te respondemos por escrito a más tardar el día hábil siguiente.</p>'+
-      '<textarea id="ptxt" maxlength="3000" '+(lleno?'disabled':'')+' placeholder="'+(lleno?'Ya usaste las preguntas de este mes.':'Tu pregunta')+'"></textarea><div class="row"><button class="btn" id="pbtn" type="button" '+(lleno?'disabled':'')+'>Radicar pregunta</button><span class="m">'+cupo+'</span></div><div class="err" id="perr"></div></div>'+
+    p.innerHTML='<div class="card"><h2 style="font-size:22px">Radicar una pregunta</h2><p class="m" style="margin:0">Escríbala con el mayor detalle posible. Le respondemos por escrito a más tardar el día hábil siguiente.</p>'+
+      '<textarea id="ptxt" maxlength="3000" '+(lleno?'disabled':'')+' placeholder="'+(lleno?'Ya usó las preguntas de este mes.':'Su pregunta')+'"></textarea><div class="row"><button class="btn" id="pbtn" type="button" '+(lleno?'disabled':'')+'>Radicar pregunta</button><span class="m">'+cupo+'</span></div><div class="err" id="perr"></div></div>'+
       '<div class="list" style="margin-top:16px">'+(d.preguntas.length?d.preguntas.map(function(q){return '<div class="item"><div class="row" style="justify-content:space-between"><span class="m">'+fecha(q.fecha)+'</span>'+pill(q.estado)+'</div><div class="q">'+esc(q.pregunta)+'</div>'+
-      (q.respuesta?'<div class="ans">'+esc(q.respuesta)+'</div><span class="m">Respondida el '+fecha(q.fechaRespuesta)+'</span>':'')+'</div>';}).join(''):'<p class="m">Aún no has radicado preguntas.</p>')+'</div>';
-    if(!lleno)$('pbtn').onclick=function(){var t=$('ptxt').value.trim(),b=this;if(t.length<5){$('perr').textContent='Escribe tu pregunta.';return;}b.disabled=true;
-      api('pregunta',{texto:t}).then(function(){S.tab='preguntas';return cargar();}).then(function(){alerta('Tu pregunta quedó radicada.');})
-      .catch(function(e){b.disabled=false;$('perr').textContent=e.code==='limite'?'Ya usaste las preguntas de tu plan este mes.':'No pudimos radicarla. Inténtalo de nuevo.';});};}
+      (q.respuesta?'<div class="ans">'+esc(q.respuesta)+'</div><span class="m">Respondida el '+fecha(q.fechaRespuesta)+'</span>':'')+'</div>';}).join(''):'<p class="m">Aún no ha radicado preguntas.</p>')+'</div>';
+    if(!lleno)$('pbtn').onclick=function(){var t=$('ptxt').value.trim(),b=this;if(t.length<5){$('perr').textContent='Escriba su pregunta.';return;}b.disabled=true;
+      api('pregunta',{texto:t}).then(function(){S.tab='preguntas';return cargar();}).then(function(){alerta('Su pregunta quedó radicada.');})
+      .catch(function(e){b.disabled=false;$('perr').textContent=e.code==='limite'?'Ya usó las preguntas de su plan este mes.':'No pudimos radicarla. Inténtelo de nuevo.';});};}
   if(S.tab==='documentos'){p.innerHTML=subidor('')+listaDocs(d.documentos,false);conectarSubidor('');}
   tabsClick();}
 
@@ -154,49 +154,49 @@ function textoPago(g){if(!g||g.estado==='sin_fecha')return '';
   var t=g.estado==='vencido'?'<b style="color:#B3261E">Pendiente desde el '+fecha(g.hasta)+'</b>':g.estado==='por_vencer'?'<b style="color:#8A5A00">Vence '+(g.dias===0?'hoy':g.dias===1?'mañana':'el '+fecha(g.hasta))+'</b>':'<b style="color:#1E6B3A">Al día hasta el '+fecha(g.hasta)+'</b>';
   return '<div><div class="m">Pago del plan</div>'+t+'</div>';}
 function avisoPago(g){if(g&&g.tipo==='caso'){if(g.estado!=='saldo_exigible')return '';
-    return '<div class="card aviso-pago" style="margin-top:16px"><h2 style="font-size:20px">Tu caso está listo: falta el saldo</h2>'+
+    return '<div class="card aviso-pago" style="margin-top:16px"><h2 style="font-size:20px">Su caso está listo: falta el saldo</h2>'+
     '<p style="margin:0">Valor: <b>'+cop(g.saldo)+'</b> · Bre-B a la llave <b>'+esc(g.llave)+'</b> (Matteo Tessarolo Alvira).</p>'+
-    '<p class="m" style="margin:0">Cuando pagues, sube aquí el comprobante y te confirmamos por correo.</p>'+
+    '<p class="m" style="margin:0">Cuando pague, suba aquí el comprobante y le confirmamos por correo.</p>'+
     '<input type="file" id="cparch" accept=".pdf,image/*"><div class="row"><button class="btn" id="cpbtn" type="button">Subir comprobante de pago</button></div><div class="err" id="cperr"></div></div>';}
   if(!g||(g.estado!=='vencido'&&g.estado!=='por_vencer'))return '';
-  return '<div class="card aviso-pago '+(g.estado==='vencido'?'vencido':'')+'" style="margin-top:16px"><h2 style="font-size:20px">'+(g.estado==='vencido'?'Tu pago está pendiente':'Se acerca el pago de tu plan')+'</h2>'+
+  return '<div class="card aviso-pago '+(g.estado==='vencido'?'vencido':'')+'" style="margin-top:16px"><h2 style="font-size:20px">'+(g.estado==='vencido'?'Su pago está pendiente':'Se acerca el pago de su plan')+'</h2>'+
     '<p style="margin:0">Valor: <b>'+cop(g.valor)+'</b> · Bre-B a la llave <b>'+esc(g.llave)+'</b> (Matteo Tessarolo Alvira).</p>'+
-    '<p class="m" style="margin:0">Cuando pagues, sube aquí el comprobante y te confirmamos por correo.</p>'+
+    '<p class="m" style="margin:0">Cuando pague, suba aquí el comprobante y le confirmamos por correo.</p>'+
     '<input type="file" id="cparch" accept=".pdf,image/*"><div class="row"><button class="btn" id="cpbtn" type="button">Subir comprobante de pago</button></div><div class="err" id="cperr"></div></div>';}
 function conectarPago(){var b=$('cpbtn');if(!b)return;b.onclick=function(){var f=$('cparch').files[0];$('cperr').textContent='';
-  if(!f){$('cperr').textContent='Elige el archivo del comprobante.';return;}if(f.size>10*1024*1024){$('cperr').textContent='El archivo pesa más de 10 MB.';return;}
+  if(!f){$('cperr').textContent='Elija el archivo del comprobante.';return;}if(f.size>10*1024*1024){$('cperr').textContent='El archivo pesa más de 10 MB.';return;}
   b.disabled=true;b.textContent='Subiendo…';leer(f).then(function(x){return api('comprobantePago',{archivo:x,tipo:f.type});}).then(function(){return cargar();})
-  .then(function(){alerta('Recibimos tu comprobante. Te confirmamos el pago por correo.');}).catch(function(){b.disabled=false;b.textContent='Subir comprobante de pago';$('cperr').textContent='No pudimos subirlo. Inténtalo de nuevo.';});};}
+  .then(function(){alerta('Recibimos su comprobante. Le confirmamos el pago por correo.');}).catch(function(){b.disabled=false;b.textContent='Subir comprobante de pago';$('cperr').textContent='No pudimos subirlo. Inténtelo de nuevo.';});};}
 function barra(usado,total){var pct=total?Math.min(100,Math.round(usado/total*100)):0;return '<div class="bar"><i class="'+(total&&usado>=total?'full':'')+'" style="width:'+pct+'%"></i></div>';}
 function num(n){return String(Math.round(n*100)/100).replace('.',',');}
 function tarjetaConsumo(c){if(!c||(!c.horas&&!c.entregables))return '';
   var mov=c.movimientos||[];
-  return '<div class="card" style="margin-bottom:16px"><h2 style="font-size:20px">Tu plan este mes</h2><div class="grid">'+
+  return '<div class="card" style="margin-bottom:16px"><h2 style="font-size:20px">Su plan este mes</h2><div class="grid">'+
     '<div><div class="m">Horas de trabajo</div><b>'+num(c.horasUsadas)+' de '+num(c.horas)+'</b>'+barra(c.horasUsadas,c.horas)+'</div>'+
     '<div><div class="m">Entregables</div><b>'+num(c.entregablesUsados)+' de '+num(c.entregables)+'</b>'+barra(c.entregablesUsados,c.entregables)+'</div></div>'+
-    (mov.length?'<details><summary class="m" style="cursor:pointer">Ver en qué se usó</summary><div class="list" style="margin-top:8px">'+mov.map(function(m){return '<div class="row" style="justify-content:space-between;gap:8px"><span>'+esc(m.desc)+'</span><span class="m">'+fecha(m.fecha)+' · '+num(m.cantidad)+' '+(m.tipo==='Hora'?(m.cantidad===1?'hora':'horas'):(m.cantidad===1?'entregable':'entregables'))+'</span></div>';}).join('')+'</div></details>':'<p class="m" style="margin:0">Este mes todavía no has usado horas ni entregables.</p>')+
-    ((c.horas&&c.horasUsadas>=c.horas)?'<p class="m" style="margin:0">Ya usaste las horas del mes. Si necesitas más, podemos cotizarte horas adicionales.</p>':'')+'</div>';}
-function bloqueEncuesta(x){if(x.calificacion)return '<div class="m">Calificaste este servicio: <span style="color:#D9B26A;font-size:18px">'+'★★★★★'.slice(0,x.calificacion)+'</span><span style="color:#D5D9DF;font-size:18px">'+'★★★★★'.slice(x.calificacion)+'</span> · ¡Gracias!</div>';
-  var k=esc(x.id);return '<div class="card" style="gap:8px;background:#FAFAF7" data-enc="'+k+'"><b>¿Cómo te fue con este proceso?</b><div class="stars" role="radiogroup" aria-label="Calificación">'+[1,2,3,4,5].map(function(n){return '<button type="button" data-st="'+n+'" aria-label="'+n+' de 5">★</button>';}).join('')+'</div>'+
-    '<textarea data-ecom="'+k+'" maxlength="1500" placeholder="Cuéntanos qué te gustó o qué podemos mejorar (opcional)"></textarea>'+
+    (mov.length?'<details><summary class="m" style="cursor:pointer">Ver en qué se usó</summary><div class="list" style="margin-top:8px">'+mov.map(function(m){return '<div class="row" style="justify-content:space-between;gap:8px"><span>'+esc(m.desc)+'</span><span class="m">'+fecha(m.fecha)+' · '+num(m.cantidad)+' '+(m.tipo==='Hora'?(m.cantidad===1?'hora':'horas'):(m.cantidad===1?'entregable':'entregables'))+'</span></div>';}).join('')+'</div></details>':'<p class="m" style="margin:0">Este mes todavía no ha usado horas ni entregables.</p>')+
+    ((c.horas&&c.horasUsadas>=c.horas)?'<p class="m" style="margin:0">Ya usó las horas del mes. Si necesita más, podemos cotizarle horas adicionales.</p>':'')+'</div>';}
+function bloqueEncuesta(x){if(x.calificacion)return '<div class="m">Usted calificó este servicio: <span style="color:#D9B26A;font-size:18px">'+'★★★★★'.slice(0,x.calificacion)+'</span><span style="color:#D5D9DF;font-size:18px">'+'★★★★★'.slice(x.calificacion)+'</span> · ¡Gracias!</div>';
+  var k=esc(x.id);return '<div class="card" style="gap:8px;background:#FAFAF7" data-enc="'+k+'"><b>¿Cómo le fue con este proceso?</b><div class="stars" role="radiogroup" aria-label="Calificación">'+[1,2,3,4,5].map(function(n){return '<button type="button" data-st="'+n+'" aria-label="'+n+' de 5">★</button>';}).join('')+'</div>'+
+    '<textarea data-ecom="'+k+'" maxlength="1500" placeholder="Cuéntenos qué le gustó o qué podemos mejorar (opcional)"></textarea>'+
     '<label style="display:flex;flex-direction:row;flex-wrap:nowrap;align-items:flex-start;gap:8px;color:#1E2633"><input type="checkbox" data-eaut="'+k+'" style="margin-top:3px;flex:none"> Autorizo que publiquen mi comentario en la página como testimonio</label>'+
     '<div class="row"><button class="btn sm" type="button" data-esend="'+k+'">Enviar calificación</button></div><div class="err" data-eerr="'+k+'"></div></div>';}
 function conectarEncuestas(){document.querySelectorAll('[data-enc]').forEach(function(box){var id=box.getAttribute('data-enc'),val=0;
   box.querySelectorAll('[data-st]').forEach(function(b){b.onclick=function(){val=Number(b.getAttribute('data-st'));box.querySelectorAll('[data-st]').forEach(function(o){o.classList.toggle('on',Number(o.getAttribute('data-st'))<=val);});};});
-  box.querySelector('[data-esend]').onclick=function(){var b=this,err=box.querySelector('[data-eerr]');if(!val){err.textContent='Elige de 1 a 5 estrellas.';return;}b.disabled=true;
+  box.querySelector('[data-esend]').onclick=function(){var b=this,err=box.querySelector('[data-eerr]');if(!val){err.textContent='Elija de 1 a 5 estrellas.';return;}b.disabled=true;
     api('encuesta',{proceso:id,puntaje:val,comentario:box.querySelector('[data-ecom]').value,autoriza:box.querySelector('[data-eaut]').checked}).then(function(j){
-      if(j.resena){box.innerHTML='<b>¡Gracias por tu calificación!</b><p style="margin:0">Si quieres, deja tu reseña en Google: nos ayuda mucho a que más personas nos encuentren.</p><div class="row"><a class="btn sm gold" href="'+esc(j.resena)+'" target="_blank" rel="noopener">Dejar reseña en Google</a></div>';
+      if(j.resena){box.innerHTML='<b>¡Gracias por su calificación!</b><p style="margin:0">Si lo desea, deje su reseña en Google: nos ayuda mucho a que más personas nos encuentren.</p><div class="row"><a class="btn sm gold" href="'+esc(j.resena)+'" target="_blank" rel="noopener">Dejar reseña en Google</a></div>';
         var c=S.datos.procesos.filter(function(p){return p.id===id;})[0];if(c)c.calificacion=val;return;}
-      return cargar().then(function(){alerta('¡Gracias por tu calificación!');});})
-    .catch(function(){b.disabled=false;err.textContent='No pudimos enviarla. Inténtalo de nuevo.';});};});}
+      return cargar().then(function(){alerta('¡Gracias por su calificación!');});})
+    .catch(function(){b.disabled=false;err.textContent='No pudimos enviarla. Inténtelo de nuevo.';});};});}
 
 function subidor(cliente){return '<div class="card"><h2 style="font-size:22px">Subir un documento</h2><p class="m" style="margin:0">PDF, Word, Excel o imágenes, de máximo 10 MB.</p>'+
   '<input type="file" id="darch" accept=".pdf,.doc,.docx,.xls,.xlsx,image/*"><div class="row"><button class="btn" id="dbtn" type="button">Subir documento</button></div><div class="err" id="derr"></div></div>';}
 function conectarSubidor(cliente){$('dbtn').onclick=function(){var f=$('darch').files[0],b=this,cli=cliente||($('dcli')?$('dcli').value:'');$('derr').textContent='';
-  if(!f){$('derr').textContent='Elige un archivo.';return;}if(f.size>10*1024*1024){$('derr').textContent='El archivo pesa más de 10 MB.';return;}
+  if(!f){$('derr').textContent='Elija un archivo.';return;}if(f.size>10*1024*1024){$('derr').textContent='El archivo pesa más de 10 MB.';return;}
   if(S.rol==='admin'&&!cli){$('derr').textContent='Elige el cliente.';return;}
   b.disabled=true;b.textContent='Subiendo…';leer(f).then(function(b64){return api('subir',{archivo:b64,tipo:f.type,nombre:f.name,cliente:cli});})
-  .then(function(){return cargar();}).then(function(){alerta('Documento subido.');}).catch(function(){b.disabled=false;b.textContent='Subir documento';$('derr').textContent='No pudimos subirlo. Inténtalo de nuevo.';});};}
+  .then(function(){return cargar();}).then(function(){alerta('Documento subido.');}).catch(function(){b.disabled=false;b.textContent='Subir documento';$('derr').textContent='No pudimos subirlo. Inténtelo de nuevo.';});};}
 function listaDocs(docs,admin){return '<div class="list" style="margin-top:16px">'+(docs.length?docs.map(function(x){return '<div class="item"><div class="row" style="justify-content:space-between"><b style="word-break:break-word">'+esc(x.nombre)+'</b><button class="btn sm line" type="button" data-doc="'+esc(x.id)+'">Descargar</button></div><span class="m">'+
   (admin?esc(nombreDe(x.cliente))+' · ':'')+fecha(x.fecha)+' · Subido por '+esc(x.por==='Cliente'?(admin?'el cliente':'ti'):'Tessarolo Legal')+'</span></div>';}).join(''):'<p class="m">Aún no hay documentos.</p>')+'</div>';}
 function tabsClick(){document.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){S.tab=b.getAttribute('data-tab');pintar();};});

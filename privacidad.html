@@ -24,17 +24,28 @@ a{color:#0F1B2D}a:hover{color:#8A6420}
 h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600}
 </style>
 <style>html{scroll-behavior:smooth}*{box-sizing:border-box}img{max-width:100%}@media(max-width:640px){h1{font-size:40px!important}h2{font-size:32px!important}}</style>
+<style>.tl-nav{display:flex;flex-wrap:wrap;align-items:center;gap:22px;font-size:15px;font-family:Inter,system-ui,sans-serif}
+.tl-nav a{color:#FFFFFF;text-decoration:none}.tl-nav a:hover{color:#D9B26A}.tl-nav a.on{color:#D9B26A;font-weight:600}
+.tl-menu{display:none;background:none;border:1px solid #5A6678;color:#FFFFFF;border-radius:6px;padding:9px 14px;font:inherit;font-size:15px;cursor:pointer}
+@media(max-width:1020px){.tl-menu{display:inline-flex}.tl-nav{display:none;width:100%;flex-direction:column;align-items:flex-start;gap:16px;padding:8px 0 4px}.tl-nav.abierto{display:flex}}
+@media(max-width:640px){.tl-sub{letter-spacing:.06em!important;font-size:10.5px!important}}</style>
 </head>
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1E2633; background: #F4F5F7; min-width: 0">
 
 <header style="background: #0F1B2D; color: #FFFFFF">
-<div style="max-width: 1200px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px">
 <a href="index.html" style="display: flex; flex-direction: column; gap: 2px; color: #FFFFFF; text-decoration: none">
 <span style="font-family: Fraunces, Georgia, serif; font-size: 24px; font-weight: 600">Tessarolo Legal</span>
-<span style="font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #D9B26A">Matteo Tessarolo Alvira · Abogado</span>
+<span class="tl-sub" style="font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #D9B26A">Matteo Tessarolo Alvira · Abogado</span>
 </a>
-<a href="index.html" style="color: #FFFFFF; font-size: 15px">← Volver al inicio</a>
+<button class="tl-menu" type="button" aria-expanded="false">Menú</button>
+<nav class="tl-nav">
+<a href="index.html">Inicio</a><a href="servicios.html">Servicios</a><a href="respaldo-legal.html">Respaldo Legal</a><a href="psicologia.html">Psicología</a><a href="nosotros.html">Nosotros</a><a href="guias.html">Guías</a><a href="preguntas.html">Preguntas</a><a href="contacto.html">Contacto</a>
+<a href="portal.html" style="color: #D9B26A; font-weight: 600">Portal clientes</a>
+<span style="font-size: 13px; color: #C7CDD6"><strong style="color: #FFFFFF">ES</strong> | <a href="en/" lang="en" style="color: #C7CDD6">EN</a></span>
+<a href="agendar.html" style="border: 1px solid #D9B26A; color: #D9B26A; font-weight: 600; padding: 10px 16px; border-radius: 6px">Agendar consulta</a>
+</nav>
 </div>
 </header>
 
@@ -68,7 +79,7 @@ h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600}
 <span>a) Atender consultas y prestar los servicios legales contratados.</span>
 <span>b) Representarte ante autoridades, centros de conciliación y arbitraje, y contrapartes.</span>
 <span>c) Gestionar los planes de suscripción Respaldo Legal, la facturación y los cobros.</span>
-<span>d) Contactarte para coordinar reuniones e informarte sobre el avance de tu caso.</span>
+<span>d) Contactarlo para coordinar reuniones e informarle sobre el avance de su caso.</span>
 <span>e) Enviarte información sobre nuestros servicios, solo si lo autorizas.</span>
 <span>f) Cumplir obligaciones legales, contables y tributarias.</span>
 </div>
@@ -76,60 +87,60 @@ h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600}
 
 <div style="display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0; font-size: 26px; color: #0F1B2D">4. Datos sensibles y asesoría psicológica</h2>
-<p style="margin: 0">Los datos sensibles, como los relativos a la salud, solo se tratan con tu autorización explícita, salvo las excepciones de la ley, por ejemplo cuando son necesarios para ejercer o defender un derecho en un proceso judicial. No estás obligado a entregarlos.</p>
-<p style="margin: 0">Si usas el servicio de asesoría psicológica, la información que compartas en él se maneja con reserva y secreto profesional, y no se usa para fines distintos a tu atención sin tu autorización.</p>
+<p style="margin: 0">Los datos sensibles, como los relativos a la salud, solo se tratan con su autorización explícita, salvo las excepciones de la ley, por ejemplo cuando son necesarios para ejercer o defender un derecho en un proceso judicial. Usted no está obligado a entregarlos.</p>
+<p style="margin: 0">Si usa el servicio de asesoría psicológica, la información que comparta en él se maneja con reserva y secreto profesional, y no se usa para fines distintos a su atención sin su autorización.</p>
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0; font-size: 26px; color: #0F1B2D">5. Secreto profesional</h2>
-<p style="margin: 0">Toda la información de tu caso está protegida por el secreto profesional del abogado. Solo se comparte con terceros cuando es necesario para prestar el servicio (por ejemplo, autoridades o centros de conciliación) o cuando la ley lo exige.</p>
+<p style="margin: 0">Toda la información de su caso está protegida por el secreto profesional del abogado. Solo se comparte con terceros cuando es necesario para prestar el servicio (por ejemplo, autoridades o centros de conciliación) o cuando la ley lo exige.</p>
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 10px">
-<h2 style="margin: 0; font-size: 26px; color: #0F1B2D">6. Tus derechos</h2>
-<p style="margin: 0">Como titular de los datos puedes:</p>
+<h2 style="margin: 0; font-size: 26px; color: #0F1B2D">6. Sus derechos</h2>
+<p style="margin: 0">Como titular de los datos, usted puede:</p>
 <div style="display: flex; flex-direction: column; gap: 6px">
-<span>a) Conocer, actualizar y rectificar tus datos.</span>
-<span>b) Pedir prueba de la autorización que nos diste.</span>
-<span>c) Ser informado, si lo pides, sobre el uso que les hemos dado.</span>
+<span>a) Conocer, actualizar y rectificar sus datos.</span>
+<span>b) Pedir prueba de la autorización que nos dio.</span>
+<span>c) Ser informado, si lo solicita, sobre el uso que les hemos dado.</span>
 <span>d) Presentar quejas ante la Superintendencia de Industria y Comercio.</span>
-<span>e) Revocar la autorización o pedir que suprimamos tus datos, en los términos de la ley.</span>
-<span>f) Acceder gratis a tus datos personales.</span>
+<span>e) Revocar la autorización o pedir que suprimamos sus datos, en los términos de la ley.</span>
+<span>f) Acceder gratis a sus datos personales.</span>
 </div>
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0; font-size: 26px; color: #0F1B2D">7. Consultas y reclamos</h2>
-<p style="margin: 0">Escríbenos a matteo@tessarololegal.com con el asunto "Datos personales", tu nombre, tu identificación y lo que pides. Matteo Tessarolo Alvira atiende directamente estas solicitudes.</p>
+<p style="margin: 0">Escríbanos a matteo@tessarololegal.com con el asunto "Datos personales", su nombre, su identificación y lo que solicita. Matteo Tessarolo Alvira atiende directamente estas solicitudes.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
-<div style="background: #FFFFFF; border: 1px solid #E1E4E9; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Fraunces, Georgia, serif; font-size: 20px; color: #0F1B2D">Consultas</span><span style="font-size: 16px">Respuesta en máximo 10 días hábiles. Si no es posible, te avisamos el motivo y respondemos dentro de los 5 días hábiles siguientes.</span></div>
+<div style="background: #FFFFFF; border: 1px solid #E1E4E9; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Fraunces, Georgia, serif; font-size: 20px; color: #0F1B2D">Consultas</span><span style="font-size: 16px">Respuesta en máximo 10 días hábiles. Si no es posible, le avisamos el motivo y respondemos dentro de los 5 días hábiles siguientes.</span></div>
 <div style="background: #FFFFFF; border: 1px solid #E1E4E9; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Fraunces, Georgia, serif; font-size: 20px; color: #0F1B2D">Reclamos</span><span style="font-size: 16px">Para corregir, actualizar o suprimir datos. Respuesta en máximo 15 días hábiles, prorrogables hasta 8 días hábiles más, con aviso del motivo.</span></div>
 </div>
-<p style="margin: 0">Si tu reclamo está incompleto, te pediremos completarlo dentro de los 5 días siguientes. Si pasan 2 meses sin respuesta tuya, se entenderá que desististe.</p>
+<p style="margin: 0">Si su reclamo está incompleto, le pediremos completarlo dentro de los 5 días siguientes. Si pasan 2 meses sin respuesta suya, se entenderá que desistió.</p>
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0; font-size: 26px; color: #0F1B2D">8. Herramientas y transferencia de datos</h2>
-<p style="margin: 0">Usamos servicios de correo, almacenamiento en la nube y mensajería (como WhatsApp) que pueden guardar información en servidores fuera de Colombia. Elegimos proveedores con medidas de seguridad adecuadas y no vendemos ni cedemos tus datos.</p>
+<p style="margin: 0">Usamos servicios de correo, almacenamiento en la nube y mensajería (como WhatsApp) que pueden guardar información en servidores fuera de Colombia. Elegimos proveedores con medidas de seguridad adecuadas y no vendemos ni cedemos sus datos.</p>
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0; font-size: 26px; color: #0F1B2D">9. Seguridad</h2>
-<p style="margin: 0">Aplicamos medidas técnicas y administrativas razonables para evitar la pérdida, el acceso no autorizado o el uso indebido de tus datos.</p>
+<p style="margin: 0">Aplicamos medidas técnicas y administrativas razonables para evitar la pérdida, el acceso no autorizado o el uso indebido de sus datos.</p>
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 10px">
 <h2 id="cookies" style="margin: 0; font-size: 26px; color: #0F1B2D">10. Cookies y medición de visitas</h2>
-<p style="margin: 0">Si lo aceptas en el aviso que aparece al entrar, usamos Google Analytics, un servicio de Google que instala cookies para contar las visitas y saber qué secciones se usan más, de forma agregada. Si rechazas el aviso, no se instala ninguna cookie de medición. Puedes cambiar tu decisión borrando los datos de este sitio en tu navegador. El portal de clientes guarda tu sesión solo mientras tienes abierta la pestaña.</p>
+<p style="margin: 0">Si lo acepta en el aviso que aparece al entrar, usamos Google Analytics, un servicio de Google que instala cookies para contar las visitas y saber qué secciones se usan más, de forma agregada. Si rechaza el aviso, no se instala ninguna cookie de medición. Puede cambiar su decisión borrando los datos de este sitio en su navegador. El portal de clientes guarda su sesión solo mientras tiene abierta la pestaña.</p>
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0; font-size: 26px; color: #0F1B2D">11. Vigencia</h2>
-<p style="margin: 0">Esta política rige desde el 9 de diciembre de 2026. Tus datos se conservan mientras dure la relación profesional y el tiempo adicional que exijan la ley o la atención de reclamaciones. Si hacemos cambios importantes, te lo comunicaremos antes de aplicarlos.</p>
+<p style="margin: 0">Esta política rige desde el 9 de diciembre de 2026. Sus datos se conservan mientras dure la relación profesional y el tiempo adicional que exijan la ley o la atención de reclamaciones. Si hacemos cambios importantes, se lo comunicaremos antes de aplicarlos.</p>
 </div>
 
 <div style="background: #0F1B2D; color: #FFFFFF; border-radius: 12px; padding: 24px 28px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
-<span style="font-size: 16px; color: #D5DAE2; flex: 1 1 380px">¿Tienes preguntas sobre tus datos? Escríbenos y te respondemos.</span>
+<span style="font-size: 16px; color: #D5DAE2; flex: 1 1 380px">¿Tiene preguntas sobre sus datos? Escríbanos y le respondemos.</span>
 <a href="mailto:matteo@tessarololegal.com" style="background: #D9B26A; color: #0F1B2D; text-decoration: none; font-weight: 600; padding: 12px 20px; border-radius: 6px">Escribir un correo</a>
 </div>
 
@@ -144,5 +155,6 @@ h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600}
 
 </div>
 
+<script>document.querySelector(".tl-menu").addEventListener("click",function(){var n=document.querySelector(".tl-nav");n.classList.toggle("abierto");this.setAttribute("aria-expanded",n.classList.contains("abierto"));});</script>
 </body>
 </html>
