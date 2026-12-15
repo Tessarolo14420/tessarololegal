@@ -221,7 +221,7 @@ function pintarAdmin(d){
   if(S.tab==='cotizaciones'){pintarCotizaciones(d,p);tabsClick();return;}
   if(S.tab==='clientes'){p.innerHTML='<div class="list">'+(d.clientes.length?d.clientes.map(function(c){return '<div class="item">'+
     '<div class="row" style="justify-content:space-between"><h3 style="font-size:20px">'+esc(c.empresa||c.nombre)+'</h3>'+pill(c.estado)+'</div>'+
-    '<div class="m">'+(c.cotizacion?'Caso por cotización · anticipo '+cop(c.valor):esc(c.plan)+' · '+esc(c.modalidad)+' · '+cop(c.valor))+' · firmado el '+fecha(c.fecha)+'</div>'+
+    '<div class="m">'+(c.cotizacion?'Caso por cotización · pago inicial '+cop(c.valor):esc(c.plan)+' · '+esc(c.modalidad)+' · '+cop(c.valor))+' · firmado el '+fecha(c.fecha)+'</div>'+
     '<div>'+(c.empresa?esc(c.nombre)+' · ':'')+esc(c.correo)+' · '+esc(c.celular)+'</div>'+
     '<div class="row"><a href="'+esc(c.contrato)+'" target="_blank" rel="noopener">Contrato</a>'+(c.comprobante?'<a href="'+esc(c.comprobante)+'" target="_blank" rel="noopener">Comprobante</a>':'<span class="m">Sin comprobante</span>')+'<a href="'+esc(c.carpeta)+'" target="_blank" rel="noopener">Carpeta en Drive</a></div>'+
     (c.estado==='Activo'&&c.cotizacion?'<div class="row"><span>'+(c.saldo>0?'Saldo del caso: <b>'+cop(c.saldo)+'</b>':'<b style="color:#1E6B3A">Caso pagado completo</b>')+'</span>'+
@@ -373,8 +373,9 @@ function pintarCotizaciones(d,p){var K=d.cotizaciones||[],L=lineasDe();
     '<label>Valor total<input type="text" inputmode="numeric" id="k-hon" placeholder="Ej.: 1.500.000"></label>'+
     '<label>Horas (si es por horas)<input type="text" inputmode="decimal" id="k-horas"></label>'+
     '<label>Cuota de éxito % (opcional)<input type="text" inputmode="numeric" id="k-cuota" placeholder="0"></label>'+
-    '<label>Anticipo %<input type="text" inputmode="numeric" id="k-ant" value="50"></label>'+
-    '<label>El saldo se paga…<input type="text" id="k-saldo" value="al terminar el servicio"></label>'+
+    '<label>Forma de pago<select id="k-forma"><option value="contado">De contado: todo al firmar</option><option value="anticipo">Anticipo y saldo</option></select></label>'+
+    '<label class="k-ant-w" style="display:none">Anticipo %<input type="text" inputmode="numeric" id="k-ant" value="50"></label>'+
+    '<label class="k-ant-w" style="display:none">El saldo se paga…<input type="text" id="k-saldo" value="al terminar el servicio"></label>'+
     '<label>Plazo estimado<input type="text" id="k-plazo" placeholder="Ej.: 15 días hábiles"></label>'+
     '<label>Vigencia de la cotización<input type="date" id="k-vig" value="'+sumarDiasISO(hoyISO(),15)+'"></label></div>'+
     '<label style="display:flex;flex-direction:row;flex-wrap:nowrap;align-items:flex-start;gap:8px;color:#1E2633"><input type="checkbox" id="k-consulta" style="margin-top:3px;flex:none"> El valor ya tiene descontada la consulta inicial de $150.000</label>'+
@@ -382,12 +383,13 @@ function pintarCotizaciones(d,p){var K=d.cotizaciones||[],L=lineasDe();
     '<div class="row"><button class="btn" type="button" id="k-crear">Crear cotización</button></div><div class="err" id="k-err"></div></div>'+
     '<div class="list" style="margin-top:16px">'+(K.length?K.map(function(k){return '<div class="item"><div class="row" style="justify-content:space-between"><b>'+esc(k.asunto)+'</b>'+pill(k.estado==='Enviada'?'Pendiente':k.estado==='Aceptada'?'Activo':k.estado)+'</div>'+
       '<span class="m">'+esc(k.nombre)+' · '+esc(k.correo)+' · creada el '+fecha(k.fecha)+(k.estado==='Enviada'?' · vigente hasta el '+fecha(k.vigencia):'')+'</span>'+
-      '<span>'+cop(k.honorarios)+(k.modalidad==='Por horas'?' (hasta '+k.horas+' h)':'')+(k.cuota?' + '+k.cuota+'% de éxito':'')+' · anticipo '+cop(k.anticipo)+' ('+k.anticipoPct+'%)</span>'+
+      '<span>'+cop(k.honorarios)+(k.modalidad==='Por horas'?' (hasta '+k.horas+' h)':'')+(k.cuota?' + '+k.cuota+'% de éxito':'')+(k.anticipoPct>=100?' · de contado al firmar':' · anticipo '+cop(k.anticipo)+' ('+k.anticipoPct+'%)')+'</span>'+
       (k.estado==='Enviada'?'<div class="row"><input type="text" readonly value="'+esc(k.enlace)+'" style="flex:1;min-width:200px" data-link="'+esc(k.id)+'"><button class="btn sm" type="button" data-copy="'+esc(k.id)+'">Copiar enlace</button><button class="btn sm line" type="button" data-anular="'+esc(k.id)+'">Anular</button></div>':'')+
       (k.estado==='Aceptada'?'<span class="m">Aceptada y firmada. Revisa el pago en la pestaña Clientes.</span>':'')+'</div>';}).join(''):'<p class="m">Todavía no has creado cotizaciones.</p>')+'</div>';
+  $('k-forma').onchange=function(){var a=this.value==='anticipo';document.querySelectorAll('.k-ant-w').forEach(function(l){l.style.display=a?'':'none';});};
   $('k-crear').onclick=function(){var b=this,o={nombre:$('k-nombre').value,correo:$('k-correo').value,tipo:$('k-tipo').value,linea:$('k-linea').value,asunto:$('k-asunto').value,
     alcance:$('k-alcance').value,noIncluye:$('k-noinc').value,modalidad:$('k-mod').value,honorarios:$('k-hon').value,horas:String($('k-horas').value).replace(',','.'),cuota:$('k-cuota').value,
-    anticipo:$('k-ant').value,saldo:$('k-saldo').value,plazo:$('k-plazo').value,vigencia:$('k-vig').value,consulta:$('k-consulta').checked,enviar:$('k-enviar').checked};
+    anticipo:$('k-forma').value==='contado'?100:$('k-ant').value,saldo:$('k-forma').value==='contado'?'':$('k-saldo').value,plazo:$('k-plazo').value,vigencia:$('k-vig').value,consulta:$('k-consulta').checked,enviar:$('k-enviar').checked};
     if(!o.nombre.trim()||!o.asunto.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(o.correo.trim())||!Number(String(o.honorarios).replace(/[^0-9]/g,''))){$('k-err').textContent='Completa nombre, correo, asunto y valor.';return;}
     b.disabled=true;api('cotizacion',o).then(function(){return cargar();}).then(function(){alerta(o.enviar?'Cotización creada y enviada al cliente.':'Cotización creada. Copia el enlace y envíaselo.');})
     .catch(function(){b.disabled=false;$('k-err').textContent='No se pudo crear. Inténtalo de nuevo.';});};

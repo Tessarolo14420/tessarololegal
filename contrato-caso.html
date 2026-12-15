@@ -43,7 +43,7 @@ input[type=text],input[type=email],input[type=tel]{height:46px;border:1px solid 
 </div>
 <div class="card" style="display:flex;flex-direction:column;gap:16px">
 <h2 style="margin:0;font-size:22px">Lo que acordamos</h2>
-<div class="resumen"><div><span>Honorarios</span><b id="r-hon"></b></div><div><span>Anticipo para empezar</span><b id="r-ant"></b></div><div><span>Saldo</span><b id="r-sal"></b></div><div><span>Plazo estimado</span><b id="r-pla"></b></div></div>
+<div class="resumen"><div><span>Honorarios</span><b id="r-hon"></b></div><div><span id="l-ant">Anticipo para empezar</span><b id="r-ant"></b></div><div id="w-sal"><span>Saldo</span><b id="r-sal"></b></div><div><span>Plazo estimado</span><b id="r-pla"></b></div></div>
 <div><b>Incluye</b><div class="pre" id="r-inc"></div></div><div id="r-noinc-w"><b>No incluye</b><div class="pre" id="r-noinc"></div></div>
 <span style="font-size:14px;color:#4A5464" id="r-vig"></span>
 </div>
@@ -73,17 +73,17 @@ input[type=text],input[type=email],input[type=tel]{height:46px;border:1px solid 
 <p><span class="f" data-k="honorarios">[honorarios]</span> <span class="f" data-k="consulta">[consulta]</span></p>
 <h2>CLÁUSULA CUARTA. FORMA DE PAGO</h2>
 <ul>
-<li><strong>Anticipo:</strong> <span class="f" data-k="anticipo">[anticipo]</span></li>
-<li><strong>Saldo:</strong> <span class="f" data-k="saldo">[saldo]</span></li>
+<li><span class="f" data-k="pago1">[pago1]</span></li>
+<li><span class="f" data-k="pago2">[pago2]</span></li>
 </ul>
-<p>Los pagos se realizarán por transferencia inmediata a través de <strong>Bre-B</strong>, a la llave <strong>@ARQTESSAROLOMATTEO</strong>, a nombre de Matteo Tessarolo Alvira, o por el medio que EL ABOGADO indique por escrito. EL CLIENTE enviará el comprobante de pago el mismo día en que pague, por el portal de cliente, por correo electrónico o por WhatsApp.</p>
+<p>Los pagos se realizarán por transferencia inmediata a través de <strong>Bre-B</strong>, a la llave <strong>@ARQTESSAROLOMATTEO</strong>, a nombre de Matteo Tessarolo Alvira, o por el medio que EL ABOGADO indique por escrito. EL CLIENTE enviará el comprobante de pago el mismo día en que pague, por el portal de cliente o por correo electrónico.</p>
 <p>Los honorarios no incluyen IVA. Los gastos del asunto (notarías, registros, cámaras de comercio, centros de conciliación y arbitraje, peritos, copias, envíos y demás pagos a terceros) corren por cuenta de EL CLIENTE y no hacen parte de los honorarios.</p>
 <h2>CLÁUSULA QUINTA. PLAZO</h2>
-<p>El servicio se prestará en un plazo estimado de <span class="f" data-k="plazo">[plazo]</span>, contado desde el pago del anticipo y la entrega de los documentos necesarios. En los asuntos ante autoridades, los tiempos dependen también de estas.</p>
+<p>El servicio se prestará en un plazo estimado de <span class="f" data-k="plazo">[plazo]</span>, contado desde el pago inicial y la entrega de los documentos necesarios. En los asuntos ante autoridades, los tiempos dependen también de estas.</p>
 <h2>CLÁUSULA SEXTA. PODER</h2>
 <p>Cuando el servicio requiera representar a EL CLIENTE ante una autoridad o un tercero, EL CLIENTE otorgará a EL ABOGADO el poder correspondiente.</p>
 <h2>CLÁUSULA SÉPTIMA. TERMINACIÓN ANTICIPADA</h2>
-<p>Si EL CLIENTE termina el contrato antes de concluir el servicio, pagará los honorarios correspondientes al trabajo ya realizado, calculados según la tarifa por hora pactada. EL ABOGADO podrá terminarlo si EL CLIENTE incumple sus obligaciones o le pide actuar en contra de la ley o de la ética profesional, caso en el cual devolverá la parte del anticipo que corresponda al trabajo no realizado.</p>
+<p>Si EL CLIENTE termina el contrato antes de concluir el servicio, pagará los honorarios en proporción al trabajo ya realizado. EL ABOGADO podrá terminarlo si EL CLIENTE incumple sus obligaciones o le pide actuar en contra de la ley o de la ética profesional, caso en el cual devolverá la parte de lo pagado que corresponda al trabajo no realizado.</p>
 <h2>CLÁUSULA OCTAVA. MORA</h2>
 <p>Si EL CLIENTE no paga en los plazos acordados, EL ABOGADO podrá suspender el servicio hasta que se ponga al día, sin perjuicio de las actuaciones urgentes necesarias para no afectar sus derechos.</p>
 <h2>CLÁUSULA NOVENA. CANALES DE ATENCIÓN</h2>
@@ -123,10 +123,10 @@ Los mensajes por WhatsApp sirven para coordinar la atención, pero los avisos de
 <button class="btn dark" id="firmar" type="button">Aceptar y firmar</button>
 </div>
 <div class="pago" id="paso3" style="display:none">
-<h2 style="margin:0;font-size:24px;color:#fff">3. ¡Contrato firmado! Ahora pague el anticipo</h2>
+<h2 style="margin:0;font-size:24px;color:#fff" id="t-pago">3. ¡Contrato firmado! Ahora pague el anticipo</h2>
 <p style="margin:0;color:#D5DAE2;line-height:1.6">Ya se descargó una copia en PDF de su contrato firmado. Pague por transferencia inmediata <strong>Bre-B</strong> desde la app de su banco o billetera:</p>
 <span style="font-size:14px;color:#C7CDD6">Llave Bre-B</span><span class="llave">@ARQTESSAROLOMATTEO</span>
-<span style="color:#D5DAE2">A nombre de Matteo Tessarolo Alvira · Valor del anticipo: <strong style="color:#fff" id="valor"></strong></span>
+<span style="color:#D5DAE2">A nombre de Matteo Tessarolo Alvira · <span id="l-valor">Valor del anticipo</span>: <strong style="color:#fff" id="valor"></strong></span>
 <div style="border-top:1px solid #2A3A52;padding-top:14px;display:flex;flex-direction:column;gap:10px">
 <span style="color:#fff;font-weight:600">Después de pagar, suba aquí su comprobante</span>
 <span style="color:#C7CDD6;font-size:14px">Una captura o PDF de la transferencia (máximo 8 MB). Apenas verifiquemos el pago le llega el acceso a su portal de cliente, donde podrá seguir su caso paso a paso.</span>
@@ -156,21 +156,22 @@ function textos(){var ant=K.anticipo,sal=K.honorarios-K.anticipo,pct=K.anticipoP
   var parte=K.tipo==='Empresa'?(val('empresa')||'[razón social]')+', sociedad identificada con NIT '+(val('nit')||'[NIT]')+', con domicilio en '+(val('ciudad')||'[ciudad]')+', representada legalmente por '+(val('nombre')||'[nombre]')+', identificado(a) con cédula de ciudadanía No. '+(val('documento')||'[cédula]')+', correo electrónico '+(val('correo')||'[correo]')+' y celular '+(val('celular')||'[celular]')+','
     :(val('nombre')||'[nombre]')+', mayor de edad, domiciliado(a) en '+(val('ciudad')||'[ciudad]')+', identificado(a) con cédula de ciudadanía No. '+(val('documento')||'[cédula]')+', correo electrónico '+(val('correo')||'[correo]')+' y celular '+(val('celular')||'[celular]')+',';
   return {parte:parte,objeto:K.asunto,honorarios:hon,consulta:K.consulta?'Los honorarios indicados ya tienen descontado el valor de la consulta inicial de $150.000.':'',
-    anticipo:pct>=100?'el ciento por ciento (100%) de los honorarios ('+fmt(ant)+') a la firma de este contrato.':'el '+pct+'% de los honorarios ('+fmt(ant)+') a la firma de este contrato.',
-    saldo:sal>0?'el '+(100-pct)+'% restante ('+fmt(sal)+') '+K.saldo+'.':'no hay saldo pendiente.',plazo:K.plazo||'el indicado en la cotización',
+    pago1:pct>=100?'Pago de contado: el ciento por ciento (100%) de los honorarios ('+fmt(ant)+') a la firma de este contrato.':'Anticipo: el '+pct+'% de los honorarios ('+fmt(ant)+') a la firma de este contrato.',
+    pago2:pct>=100?'':(sal>0?'Saldo: el '+(100-pct)+'% restante ('+fmt(sal)+') '+K.saldo+'.':'Saldo: no hay saldo pendiente.'),plazo:K.plazo||'el indicado en la cotización',
     correo:val('correo')||'[correo]',direccion:val('direccion')||'[dirección]',fecha:fecha,alcance:K.alcance||'Lo descrito en el objeto.',noincluye:K.noIncluye||'Cualquier actuación distinta de las descritas.'};}
-function pintar(){if(!K)return;var t=textos();document.querySelectorAll('.f').forEach(function(s){var k=s.getAttribute('data-k');s.textContent=t[k]!=null?t[k]:'';});}
+function pintar(){if(!K)return;var t=textos();document.querySelectorAll('.f').forEach(function(s){var k=s.getAttribute('data-k');s.textContent=t[k]!=null?t[k]:'';var li=s.closest('li');if(li)li.style.display=s.textContent?'':'none';});}
 function post(o){o.web=val('web');return fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),redirect:'follow'}).then(function(r){return r.json();}).then(function(j){if(!j.ok)throw new Error(j.error||'error');return j;});}
 post({accion:'verCotizacion',c:CID,k:KEY}).then(function(j){K=j.cotizacion;
   $('titulo').textContent=K.asunto;$('r-hon').textContent=fmt(K.honorarios)+(K.modalidad==='Por horas'?' (hasta '+K.horas+' h)':'')+(K.cuota?' + '+K.cuota+'% de éxito':'');
-  $('r-ant').textContent=fmt(K.anticipo)+' ('+K.anticipoPct+'%)';$('r-sal').textContent=K.honorarios-K.anticipo>0?fmt(K.honorarios-K.anticipo)+' '+K.saldo:'Sin saldo';
+  if(K.anticipoPct>=100){$('l-ant').textContent='Pago de contado al firmar';$('r-ant').textContent=fmt(K.anticipo);$('w-sal').style.display='none';$('s3').textContent='3. Pague';$('t-pago').textContent='3. ¡Contrato firmado! Ahora haga el pago';$('l-valor').textContent='Valor a pagar';}
+  else $('r-ant').textContent=fmt(K.anticipo)+' ('+K.anticipoPct+'%)';$('r-sal').textContent=K.honorarios-K.anticipo>0?fmt(K.honorarios-K.anticipo)+' '+K.saldo:'Sin saldo';
   $('r-pla').textContent=K.plazo||'Por definir';$('r-inc').textContent=K.alcance||'';if(K.noIncluye)$('r-noinc').textContent=K.noIncluye;else $('r-noinc-w').style.display='none';
   $('r-vig').textContent='Esta cotización está vigente hasta el '+fl(K.vigencia)+'.';
   $('nombre').value=K.nombre||'';$('correo').value=K.correo||'';
   if(K.tipo!=='Empresa')$('emp').style.display='none';else{$('l-nombre').firstChild.textContent='Nombre del representante legal';$('l-doc').firstChild.textContent='Cédula del representante legal';}
   $('cargando').style.display='none';$('todo').style.display='flex';pintar();size();
 }).catch(function(e){$('cargando').style.display='none';var n=$('nohay');n.style.display='block';
-  n.innerHTML=e.message==='aceptada'?'<h2 style="margin:0 0 8px">Esta cotización ya fue aceptada</h2><p style="margin:0">Si ya pagó el anticipo, le llegará el acceso a su portal apenas lo verifiquemos. Puede entrar en <a href="portal.html">tessarololegal.com/portal.html</a>.</p>'
+  n.innerHTML=e.message==='aceptada'?'<h2 style="margin:0 0 8px">Esta cotización ya fue aceptada</h2><p style="margin:0">Si ya hizo el pago, le llegará el acceso a su portal apenas lo verifiquemos. Puede entrar en <a href="portal.html">tessarololegal.com/portal.html</a>.</p>'
   :e.message==='vencida'?'<h2 style="margin:0 0 8px">Esta cotización ya no está vigente</h2><p style="margin:0">Escríbanos a <a href="mailto:matteo@tessarololegal.com">matteo@tessarololegal.com</a> y se la actualizamos.</p>'
   :'<h2 style="margin:0 0 8px">No encontramos esta cotización</h2><p style="margin:0">Revise que el enlace esté completo o escríbanos a <a href="mailto:matteo@tessarololegal.com">matteo@tessarololegal.com</a>.</p>';});
 document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',pintar);});
