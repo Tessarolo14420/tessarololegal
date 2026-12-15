@@ -30,19 +30,23 @@ h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600}
 .tl-menu{display:none;background:none;border:1px solid #5A6678;color:#FFFFFF;border-radius:6px;padding:9px 14px;font:inherit;font-size:15px;cursor:pointer}
 .tl-card{background:#FFFFFF;border:1px solid #E1E4E9;border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:#1E2633;transition:border-color .15s}
 a.tl-card:hover{border-color:#D9B26A;color:#1E2633}.tl-mas{margin-top:auto;padding-top:6px;color:#8A6420;font-weight:600;font-size:15px}
+@media(max-width:379px){.tl-logo{display:none}}
 @media(max-width:1020px){.tl-menu{display:inline-flex}.tl-nav{display:none;width:100%;flex-direction:column;align-items:flex-start;gap:16px;padding:8px 0 4px}.tl-nav.abierto{display:flex}}
-@media(max-width:640px){.tl-sub{letter-spacing:.06em!important;font-size:10.5px!important}h1{font-size:38px!important}h2{font-size:30px!important}}</style>
+@media(max-width:640px){.tl-hdr{gap:10px!important;padding:16px 18px!important}.tl-logo{width:28px;height:28px}.tl-dch{gap:8px!important}.tl-menu{padding:7px 11px;font-size:14px}.tl-sub{letter-spacing:.06em!important;font-size:10.5px!important}h1{font-size:38px!important}h2{font-size:30px!important}}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LegalService","name":"Tessarolo Legal","url":"https://tessarololegal.com/","image":"https://tessarololegal.com/og.jpg","description":"Abogado en Bogotá especialista en Derecho de Empresa: contratos, derecho comercial y societario, cobro de cartera, civil, penal y planes de asesoría mensual Respaldo Legal.","founder":{"@type":"Person","name":"Matteo Tessarolo Alvira","jobTitle":"Abogado"},"areaServed":{"@type":"Country","name":"Colombia"},"address":{"@type":"PostalAddress","addressLocality":"Bogotá","addressCountry":"CO"},"email":"matteo@tessarololegal.com","availableLanguage":["es","en"],"priceRange":"$$"}</script>
     </head>
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1E2633; background: #F4F5F7; min-width: 0">
 <header style="background: #0F1B2D; color: #FFFFFF">
-<div style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px">
+<div class="tl-hdr" style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px">
 <a href="index.html" style="display: flex; flex-direction: column; gap: 2px; color: #FFFFFF; text-decoration: none">
 <span style="font-family: Fraunces, Georgia, serif; font-size: 24px; font-weight: 600">Tessarolo Legal</span>
 <span class="tl-sub" style="font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #D9B26A">Matteo Tessarolo Alvira · Abogado</span>
 </a>
+<div class="tl-dch" style="display: flex; align-items: center; gap: 14px">
 <button class="tl-menu" type="button" aria-expanded="false">Menú</button>
+<svg class="tl-logo" width="46" height="46" viewBox="0 0 64 64" fill="none" stroke="#D9B26A" stroke-width="3" stroke-linecap="square" role="img" aria-label="Logo MT"><rect x="3" y="3" width="58" height="58" stroke-width="2"/><path d="M15 46 V17 L32 34 L49 17 V46"/><path d="M32 34 V54"/></svg>
+</div>
 <nav class="tl-nav">
 <a href="index.html" class="on">Inicio</a><a href="servicios.html">Servicios</a><a href="respaldo-legal.html">Respaldo Legal</a><a href="psicologia.html">Psicología</a><a href="nosotros.html">Nosotros</a><a href="guias.html">Guías</a><a href="preguntas.html">Preguntas</a><a href="contacto.html">Contacto</a>
 <a href="portal.html" style="color: #D9B26A; font-weight: 600">Portal clientes</a>
