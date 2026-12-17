@@ -125,9 +125,9 @@ Los avisos de terminación y las reclamaciones deben enviarse por correo electr�
 </div>
 <div class="pago" id="paso3" style="display:none">
 <h2 style="margin:0;font-size:24px;color:#fff" id="t-pago">3. ¡Contrato firmado! Ahora pague el anticipo</h2>
-<p style="margin:0;color:#D5DAE2;line-height:1.6">Ya se descargó una copia en PDF de su contrato firmado. Pague por transferencia inmediata <strong>Bre-B</strong> desde la app de su banco o billetera:</p>
+<p style="margin:0;color:#D5DAE2;line-height:1.6">Su contrato quedó firmado; con el botón de abajo puede descargar una copia en PDF. Pague por transferencia inmediata <strong>Bre-B</strong> desde la app de su banco o billetera:</p>
 <span style="font-size:14px;color:#C7CDD6">Llave Bre-B</span><span class="llave">@tessarololegal</span>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:4px 0"><img src="qr-breb.png" alt="Código QR Bre-B de Bancolombia, llave @tessarololegal" width="150" height="150" style="width:150px;height:150px;border-radius:8px;background:#fff;padding:6px"><span style="color:#C7CDD6;font-size:14px;line-height:1.5;max-width:260px">Escanee el código con la app de su banco o escriba la llave. Si está en el celular, <a href="qr-breb.png" download style="color:#D9B26A">descargue el QR</a> y súbalo desde la app.</span></div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:4px 0"><img src="qr-breb.png" alt="Código QR Bre-B de Bancolombia, llave @tessarololegal" width="150" height="150" style="width:150px;height:150px;border-radius:8px;background:#fff;padding:6px"><span style="color:#C7CDD6;font-size:14px;line-height:1.5;max-width:260px">Escanee el código con la app de su banco o escriba la llave. Si está en el celular, <a href="qr-breb.png" download target="_blank" rel="noopener" style="color:#D9B26A">descargue el QR</a> y súbalo desde la app.</span></div>
 <span style="color:#D5DAE2">A nombre de Matteo Tessarolo Alvira · <span id="l-valor">Valor del anticipo</span>: <strong style="color:#fff" id="valor"></strong></span>
 <div style="border-top:1px solid #2A3A52;padding-top:14px;display:flex;flex-direction:column;gap:10px">
 <span style="color:#fff;font-weight:600">Después de pagar, suba aquí su comprobante</span>
@@ -135,7 +135,7 @@ Los avisos de terminación y las reclamaciones deben enviarse por correo electr�
 <input type="file" id="comp" accept="image/*,application/pdf" style="color:#fff;font-size:15px">
 <input type="text" id="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
 <div style="display:flex;flex-wrap:wrap;gap:12px"><button class="btn" type="button" id="subir">Enviar comprobante</button>
-<button class="btn" type="button" id="redescargar" style="background:transparent;color:#fff;border:1px solid #5A6678">Descargar de nuevo el PDF</button></div>
+<button class="btn" type="button" id="redescargar" style="background:transparent;color:#fff;border:1px solid #5A6678">Descargar mi contrato (PDF)</button></div>
 <span id="estado" style="color:#D9B26A;min-height:20px;font-size:15px"></span>
 <span style="color:#C7CDD6;font-size:14px">¿Problemas para subirlo? Escríbanos a <a href="mailto:matteo@tessarololegal.com" style="color:#D9B26A">matteo@tessarololegal.com</a>.</span>
 </div></div>
@@ -197,8 +197,8 @@ function generarPDF(){var jsPDF=window.jspdf.jsPDF,doc=new jsPDF({unit:'pt',form
   y+=16;if(y>H-200){doc.addPage();y=M;}linea('FIRMA DE EL CLIENTE',11,true);doc.addImage(c.toDataURL('image/png'),'PNG',M,y,220,80);y+=92;
   linea((val('empresa')?val('empresa')+' - ':'')+val('nombre')+' · C.C. '+val('documento'),10,false);
   linea('Firmado electrónicamente en tessarololegal.com el '+hoy.toLocaleString('es-CO'),9,false);
-  pdfName='Contrato por caso - '+val('nombre')+'.pdf';pdfBlob=doc.output('blob');pdfB64=doc.output('datauristring').split(',')[1];descargar();}
-function descargar(){var a=document.createElement('a');a.href=URL.createObjectURL(pdfBlob);a.download=pdfName;document.body.appendChild(a);a.click();a.remove();}
+  pdfName='Contrato por caso - '+val('nombre')+'.pdf';pdfBlob=doc.output('blob');pdfB64=doc.output('datauristring').split(',')[1];}
+function descargar(){var a=document.createElement('a');a.href=URL.createObjectURL(pdfBlob);a.download=pdfName;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();}
 $('redescargar').addEventListener('click',function(){if(pdfBlob)descargar();});
 $('subir').addEventListener('click',function(){var est=$('estado'),f=$('comp').files[0],b=this;
   if(!f){est.textContent='Elija primero la captura o el PDF del comprobante.';return;}
