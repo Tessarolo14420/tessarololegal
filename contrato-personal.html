@@ -166,6 +166,7 @@ var hoy=new Date();
 var MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 var fecha=hoy.getDate()+' de '+MESES[hoy.getMonth()]+' de '+hoy.getFullYear();
 function val(id){var e=document.getElementById(id);return e?e.value.trim():'';}
+(function(){try{var q=new URLSearchParams(location.search);[['n','nombre'],['e','correo']].forEach(function(p){var v=q.get(p[0]),el=document.getElementById(p[1]);if(v&&el&&!el.value)el.value=v.slice(0,120);});}catch(e){}})();
 function modalidad(){return document.querySelector('input[name=modalidad]:checked').value;}
 function total(){return modalidad()==='Anual'?ANUAL:MENSUAL+EXTRA;}
 function pintar(){
