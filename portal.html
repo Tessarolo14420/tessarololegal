@@ -64,6 +64,7 @@ input[type=text],input[type=email],input[type=date],select{height:46px}textarea{
 </div>
 <div id="l2" class="hidden" style="display:flex;flex-direction:column;gap:12px">
 <label>Código que le llegó al correo<input type="text" id="codigo" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label>
+<label style="flex-direction:row;align-items:flex-start;gap:10px;font-weight:400"><input type="checkbox" id="recordar" checked style="width:auto;margin-top:4px"><span>Mantener mi sesión iniciada en este dispositivo<br><span class="m" style="font-size:13px">No la marque si está en un computador compartido.</span></span></label>
 <button class="btn" id="entrar" type="button">Entrar</button>
 <button class="btn line" id="otro" type="button">Usar otro correo</button>
 </div>
@@ -78,8 +79,8 @@ input[type=text],input[type=email],input[type=date],select{height:46px}textarea{
 (function(){
 var ENDPOINT='https://script.google.com/macros/s/AKfycbx7szW7LZAqyNOSj_pfYAUxrRC2HOzD6uUhlJlJIb5WBZHew_2OZEmhoAuG-zeNJGxyLw/exec';
 var S={token:'',rol:'',datos:null,tab:''};
-try{var g=JSON.parse(sessionStorage.getItem('tl_portal')||'null');if(g&&g.token){S.token=g.token;S.rol=g.rol;}}catch(e){}
-function guardar(){try{sessionStorage.setItem('tl_portal',JSON.stringify({token:S.token,rol:S.rol}));}catch(e){}}
+try{var g=JSON.parse(sessionStorage.getItem('tl_portal')||localStorage.getItem('tl_portal')||'null');if(g&&g.token){S.token=g.token;S.rol=g.rol;}}catch(e){}
+function guardar(rec){try{var v=JSON.stringify({token:S.token,rol:S.rol});sessionStorage.setItem('tl_portal',v);if(rec)localStorage.setItem('tl_portal',v);else localStorage.removeItem('tl_portal');}catch(e){}}
 var $=function(id){return document.getElementById(id);};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function cop(n){return '$'+Number(n||0).toLocaleString('es-CO');}
@@ -94,21 +95,24 @@ function bajar(id,btn){btn.disabled=true;api('descargar',{id:id}).then(function(
 function alerta(t){var el=$('aviso');if(el){el.textContent=t;setTimeout(function(){if(el.textContent===t)el.textContent='';},6000);}}
 
 /* ---- inicio de sesión ---- */
-function fuera(msg){S.token='';S.rol='';S.datos=null;try{sessionStorage.removeItem('tl_portal');}catch(e){}
+function fuera(msg){S.token='';S.rol='';S.datos=null;try{sessionStorage.removeItem('tl_portal');localStorage.removeItem('tl_portal');}catch(e){}
   $('app').classList.add('hidden');$('login').classList.remove('hidden');$('salir').classList.add('hidden');$('quien').textContent='';
   $('l1').classList.remove('hidden');$('l2').classList.add('hidden');$('lerr').textContent=msg||'';}
 $('pedir').onclick=function(){var c=$('correo').value.trim(),b=this;$('lerr').textContent='';
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c)){$('lerr').textContent='Escriba un correo válido.';return;}
+  try{localStorage.setItem('tl_correo',c);}catch(e){}
   b.disabled=true;api('codigo',{correo:c}).then(function(){$('l1').classList.add('hidden');$('l2').classList.remove('hidden');
     $('lerr').className='ok';$('lerr').textContent='Si ese correo tiene un plan activo, le llegó un código. Revise también la carpeta de spam.';$('codigo').focus();})
   .catch(function(e){$('lerr').className='err';$('lerr').textContent=e.code==='espera'?'Pidió muchos códigos. Espere una hora e inténtelo de nuevo.':'No pudimos enviar el código. Inténtelo de nuevo.';})
   .then(function(){b.disabled=false;});};
 $('entrar').onclick=function(){var b=this;$('lerr').className='err';$('lerr').textContent='';b.disabled=true;
-  api('entrar',{correo:$('correo').value.trim(),codigo:$('codigo').value.trim()}).then(function(j){S.token=j.token;S.rol=j.rol;guardar();cargar();})
+  var rec=$('recordar').checked;
+  api('entrar',{correo:$('correo').value.trim(),codigo:$('codigo').value.trim(),recordar:rec}).then(function(j){S.token=j.token;S.rol=j.rol;guardar(rec);cargar();})
   .catch(function(){$('lerr').textContent='El código no es correcto o ya venció.';}).then(function(){b.disabled=false;});};
 $('codigo').addEventListener('keydown',function(e){if(e.key==='Enter')$('entrar').click();});
 $('correo').addEventListener('keydown',function(e){if(e.key==='Enter')$('pedir').click();});
 $('otro').onclick=function(){fuera('');};
+try{var gc=localStorage.getItem('tl_correo');if(gc)$('correo').value=gc;}catch(e){}
 $('salir').onclick=function(){api('salir').catch(function(){});fuera('Cerraste sesión.');};
 
 function cargar(){$('login').classList.add('hidden');$('app').classList.remove('hidden');$('salir').classList.remove('hidden');
