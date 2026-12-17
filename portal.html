@@ -213,7 +213,7 @@ function pintarAdmin(d){
   var pend=d.preguntas.filter(function(q){return q.estado!=='Respondida';}).length, porVer=d.clientes.filter(function(c){return c.estado==='Pago por verificar';}).length;
   var citasP=(d.citas||[]).filter(function(c){return c.estado==='Pago por verificar';}).length, msjN=(d.mensajes||[]).filter(function(m){return m.estado==='Nuevo';}).length;
   var cotN=(d.cotizaciones||[]).filter(function(k){return k.estado==='Enviada';}).length;
-  var tabs=[['panel','Mi panel'],['cotizaciones','Cotizaciones'+(cotN?' ('+cotN+')':'')],['clientes','Clientes'+(porVer?' ('+porVer+')':'')],['procesos','Procesos'],['preguntas','Preguntas'+(pend?' ('+pend+')':'')],['documentos','Documentos'],['citas','Citas'+(citasP?' ('+citasP+')':'')],['mensajes','Mensajes'+(msjN?' ('+msjN+')':'')]];
+  var tabs=[['panel','Mi panel'],['cotizaciones','Cotizaciones'+(cotN?' ('+cotN+')':'')],['clientes','Clientes'+(porVer?' ('+porVer+')':'')],['procesos','Procesos'],['preguntas','Preguntas'+(pend?' ('+pend+')':'')],['documentos','Documentos'],['citas','Citas'+(citasP?' ('+citasP+')':'')],['mensajes','Mensajes'+(msjN?' ('+msjN+')':'')],['correos','Correos enviados']];
   $('app').innerHTML='<div class="card"><h1 style="font-size:30px">Panel de administración</h1><div class="grid">'+
     '<div><div class="m">Clientes web activos</div><b>'+d.clientes.filter(function(c){return c.estado==='Activo';}).length+'</b></div>'+
     '<div><div class="m">Pagos por verificar</div><b>'+porVer+'</b></div><div><div class="m">Preguntas pendientes</div><b>'+pend+'</b></div>'+
@@ -272,6 +272,10 @@ function pintarAdmin(d){
       '<div class="list">'+(M.length?M.map(function(m){return '<div class="item"><div class="row" style="justify-content:space-between"><b>'+esc(m.nombre)+'</b>'+pill(m.estado)+'</div><span class="m">'+fecha(m.fecha)+' · <a href="mailto:'+esc(m.correo)+'">'+esc(m.correo)+'</a>'+(m.celular?' · '+esc(m.celular):'')+'</span><div class="q">'+esc(m.mensaje)+'</div>'+
       '<div class="row"><button class="btn sm line" type="button" data-mest="'+esc(m.id)+'" data-v="Respondido">Marcar respondido</button><button class="btn sm line" type="button" data-mest="'+esc(m.id)+'" data-v="Archivado">Archivar</button></div></div>';}).join(''):'<p class="m">Aún no hay mensajes del formulario.</p>')+'</div>';
     document.querySelectorAll('[data-mest]').forEach(function(b){b.onclick=function(){b.disabled=true;api('estadoMensaje',{id:b.getAttribute('data-mest'),estado:b.getAttribute('data-v')}).then(function(){return cargar();}).catch(function(){b.disabled=false;});};});}
+  if(S.tab==='correos'){var cc=(d.clientes.filter(function(x){return x.id===S.cli;})[0]||{}).correo,ls=(d.correos||[]).filter(function(x){return !S.cli||x.para===String(cc||'').toLowerCase();});
+    p.innerHTML='<div class="card"><label>Cliente<select id="ecli">'+opcionesClientes(S.cli||'',false)+'</select></label><p class="m" style="margin:8px 0 0">Todo lo que el sistema le envía a sus clientes. También le llega una copia oculta a matteo@tessarololegal.com.</p></div><div class="list" style="margin-top:16px">'+
+    (ls.length?ls.map(function(x){return '<details class="item"><summary style="cursor:pointer"><b>'+esc(x.asunto)+'</b><br><span class="m">'+fecha(x.fecha)+' · Para '+esc(x.para)+(x.adjunto?' · Adjunto: '+esc(x.adjunto):'')+'</span></summary><p style="white-space:pre-wrap;margin:10px 0 0">'+esc(x.mensaje)+'</p></details>';}).join(''):'<p class="m">Aún no hay correos registrados.</p>')+'</div>';
+    $('ecli').onchange=function(){S.cli=this.value;pintar();};}
   if(S.tab==='documentos'){p.innerHTML='<div class="card"><label>Cliente<select id="dcli">'+opcionesClientes(S.cli||'',true)+'</select></label></div>'+subidor('x')+listaDocs(S.cli?d.documentos.filter(function(x){return x.cliente===S.cli;}):d.documentos,true);
     $('dcli').onchange=function(){S.cli=this.value;pintar();};conectarSubidor('');}
   tabsClick();}
